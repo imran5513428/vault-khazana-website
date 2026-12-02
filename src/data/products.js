@@ -346,4 +346,1864 @@ export const PRODUCTS = [
   },
 
   {
-    id: '3000ml-s
+    id: '3000ml-square',
+    categoryId: 'food-containers',
+    name: '3000ml Clear Square Food Container',
+    slug: '3000ml-square-container',
+    imageSlug: '3000ml-square-container',
+    dimensions: '3000ml capacity',
+    price: 1875,
+    pack: '25 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 75,
+    material: 'Polypropylene (PP)',
+    shape: 'Square',
+    lid: 'Included',
+    colour: 'Transparent',
+    overview: 'Massive square container for institutional and industrial food storage.',
+    description: 'Industrial-size container for bulk operations.',
+    suitableFor: 'Industrial food service, bulk storage, catering.',
+    idealFor: 'Large institutions, industrial food service.',
+    recommendation: 'For large-scale operations only.',
+    inStock: true,
+    stockCount: 200,
+    rating: 4.5,
+    reviews: 15
+  },
+
+  /* =========================================================
+     NEW FOOD CONTAINERS
+     ========================================================= */
+
+  {
+    id: 'b3p',
+    categoryId: 'food-containers',
+    name: '3-Compartment Black Base Plastic Container with Lid',
+    slug: 'b3p-3-compartment-black-container',
+    imageSlug: 'b3p',
+    price: 110,
+    pack: '10 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 110,
+    material: 'Plastic',
+    shape: 'Rectangular with 3 compartments',
+    lid: 'Included',
+    colour: 'Black',
+    overview: 'A practical three-section meal container that keeps different foods neatly separated during packing, delivery and storage.',
+    description: 'Our 3-Compartment Black Base Plastic Container with Lid is ideal for takeaway and delivery. It can even be used as a tiffin to prevent different food items from getting mixed together. The plastic frame ensures easy transportation of both solid as well as semi-solid food. You can also use our plastic containers to store portions and leftover food in your refrigerator at home. They are also useful for meal preparation.',
+    suitableFor: 'Rice, curries, condiments, meal prep and much more.',
+    idealFor: 'Takeaway, delivery, tiffin services, catering and home meal preparation.',
+    recommendation: 'A convenient choice for businesses serving complete meals with multiple components.'
+  },
+
+  {
+    id: 'b2p',
+    categoryId: 'food-containers',
+    name: '2-Compartment Black Base Plastic Container with Lid',
+    slug: 'b2p-2-compartment-black-container',
+    imageSlug: 'b2p',
+    price: 90,
+    pack: '10 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 90,
+    material: 'Plastic',
+    shape: 'Rectangular with 2 compartments',
+    lid: 'Included',
+    colour: 'Black',
+    overview: 'A two-section meal container designed to keep different foods separated for a tidy takeaway presentation.',
+    description: 'Our 2-Compartment Black Base Plastic Container with Lid is ideal for takeaway and delivery. It can even be used as a tiffin to prevent different food items from getting mixed together. The plastic frame ensures easy transportation of both solid as well as semi-solid food. You can also use our plastic containers to store portions and leftover food in your refrigerator at home. They are also useful for meal preparation.',
+    suitableFor: 'Rice, curries, condiments, meal prep and much more.',
+    idealFor: 'Takeaway, delivery, tiffin meals, catering and refrigerator storage.',
+    recommendation: 'A useful everyday option for portioned meals with separate food sections.'
+  },
+
+  {
+    id: '480ml-round',
+    categoryId: 'food-containers',
+    name: '480ml R16 Transparent Round Plastic Container with Lid',
+    slug: '480ml-r16-transparent-round-container',
+    imageSlug: '480ml-round',
+    dimensions: '480ml capacity',
+    capacity: '480ml',
+    price: 22,
+    pack: '50 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 22,
+    material: 'Polypropylene (PP)',
+    shape: 'Round',
+    lid: 'Included',
+    colour: 'Transparent',
+    overview: 'A sturdy 480ml round transparent container with lid for neatly packed portions and clear product presentation in takeaway and delivery orders.',
+    description: 'Our 480ML R16 Plastic Container with Lid (Round) is ideal for both takeaway and delivery. The plastic frame ensures easy transportation of both solid as well as semi-solid food. You can also use the container to store portions and leftover food in your refrigerator at home.',
+    suitableFor: 'Rice, curries, frozen food, ice cream, brownies, mithai and much more.',
+    idealFor: 'Takeaway, food delivery, dessert businesses, restaurants and meal preparation.',
+    recommendation: 'A versatile round option for both savoury and sweet food portions.'
+  },
+
+  {
+    id: '480ml-round-black',
+    categoryId: 'food-containers',
+    name: '480ml R16 Black Round Plastic Container with Lid',
+    slug: '480ml-r16-black-round-container',
+    imageSlug: '480ml-round',
+    imageFolder: '480ml-round--black',
+    dimensions: '480ml capacity',
+    capacity: '480ml',
+    price: 30,
+    pack: '50 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 30,
+    material: 'Polypropylene (PP)',
+    shape: 'Round',
+    lid: 'Included',
+    colour: 'Black',
+    overview: 'A sturdy 480ml round container with lid for neatly packed portions and a clean presentation in takeaway and delivery orders.',
+    description: 'Our 480ML R16 Plastic Container with Lid (Round) is ideal for both takeaway and delivery. The plastic frame ensures easy transportation of both solid as well as semi-solid food. You can also use the container to store portions and leftover food in your refrigerator at home.',
+    suitableFor: 'Rice, curries, frozen food, ice cream, brownies, mithai and much more.',
+    idealFor: 'Takeaway, food delivery, dessert businesses, restaurants and meal preparation.',
+    recommendation: 'A versatile round option for both savoury and sweet food portions.'
+  },
+
+  {
+    id: 'C10',
+    categoryId: 'food-containers',
+    name: 'C10 Plastic Box with Folding Lid',
+    slug: 'c10-plastic-box-folding-lid',
+    imageSlug: 'C10',
+    price: 12,
+    pack: '100 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 12,
+    material: 'Plastic',
+    shape: 'Rectangular',
+    lid: 'Folding lid included',
+    overview: 'Compact plastic box with an integrated folding lid, suited to small food portions and everyday takeaway packaging.',
+    description: 'Our C10 Plastic Box with Folding Lid is ideal for takeaway and delivery of a range of savoury and sweet food items. You can also use it to store portions and leftover food in your refrigerator at home.',
+    suitableFor: 'Condiments, biscuits, cakes, frozen food and much more.',
+    idealFor: 'Takeaway, delivery, bakeries, dessert businesses and refrigerator storage.',
+    recommendation: 'A practical everyday box for smaller food and bakery portions.'
+  },
+
+  {
+    id: '179',
+    categoryId: 'food-containers',
+    name: '179 Clear Hinged Container',
+    slug: '179-clear-hinged-container',
+    imageSlug: '179',
+    price: 22,
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 22,
+    material: 'Food-grade PET or Polypropylene',
+    shape: 'Rectangular',
+    lid: 'Integrated hinged snap-lock lid',
+    colour: 'Transparent',
+    overview: 'Crystal-clear one-piece hinged food container with secure snap-lock closure and excellent product visibility.',
+    description: 'Clear one-piece hinged plastic takeout and food container with a secure snap-lock lid. Made from food-grade PET or polypropylene, it provides excellent product visibility and a neat presentation. Its stackable design and leak-resistant perimeter seal make it suitable for cold or room-temperature foods.',
+    suitableFor: 'Sandwiches, salads, desserts, prepared meals and bakery items.',
+    idealFor: 'Takeaway counters, bakeries, cafés, restaurants and food delivery.',
+    recommendation: 'A clean presentation-focused container for foods where product visibility matters.'
+  },
+
+  {
+    id: 'G35',
+    categoryId: 'food-containers',
+    name: 'G-35 Clear Round Hinged Container',
+    slug: 'g35-clear-round-hinged-container',
+    imageSlug: 'G35',
+    price: 40,
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 40,
+    material: 'Food-grade PET or PS',
+    shape: 'Round',
+    lid: 'Matching hinged lid',
+    colour: 'Transparent',
+    model: 'G-35',
+    overview: 'Clear round hinged packaging designed to present bakery and dessert items attractively while keeping the contents protected.',
+    description: 'Disposable round plastic packaging designed in a clamshell-style or base-and-matching-lid format for cakes, tarts, pies, pastries and similar bakery items. The crystal-clear material provides excellent product visibility, while the integrated or matching lid keeps the contents protected.',
+    suitableFor: 'Cakes, tarts, pies, pastries and other bakery products.',
+    idealFor: 'Bakeries, dessert shops, cafés, home bakers and takeaway counters.',
+    recommendation: 'A presentation-friendly choice for individual bakery and dessert packaging.'
+  },
+
+  {
+    id: 'h6',
+    categoryId: 'food-containers',
+    name: 'H6 Clear Hinged Plastic Container',
+    slug: 'h6-clear-hinged-plastic-container',
+    imageSlug: 'h6',
+    dimensions: '9 × 6 × 2.5 inches',
+    capacity: '750ml',
+    price: 13,
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 13,
+    material: 'Clear plastic',
+    shape: 'Rectangular',
+    lid: 'Integrated hinged lid',
+    colour: 'Transparent',
+    overview: 'Large clear hinged container offering generous space for food portions while keeping the contents visible.',
+    description: 'Our H6 Plastic Box with Folding Lid is ideal for takeaway and delivery of a range of savoury and sweet food items. You can also use it to store portions and leftover food in your refrigerator at home.',
+    suitableFor: 'Condiments, biscuits, cakes, frozen food and much more.',
+    idealFor: 'Takeaway, delivery, bakeries, restaurants and refrigerator storage.',
+    recommendation: 'A spacious hinged option for businesses handling larger portions.'
+  },
+
+  {
+    id: 'h2',
+    categoryId: 'food-containers',
+    name: 'H2 Clear Hinged Plastic Container',
+    slug: 'h2-clear-hinged-plastic-container',
+    imageSlug: 'h2',
+    dimensions: '6 × 4 × 2 inches',
+    price: 8,
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 8,
+    material: 'Clear plastic',
+    shape: 'Rectangular',
+    lid: 'Integrated hinged lid',
+    colour: 'Transparent',
+    overview: 'Compact clear hinged container designed for convenient packing of smaller food portions and bakery items.',
+    description: 'Our H2 Plastic Box with Folding Lid is ideal for takeaway and delivery of a range of savoury and sweet food items. You can also use it to store portions and leftover food in your refrigerator at home.',
+    suitableFor: 'Condiments, biscuits, cakes, frozen food and much more.',
+    idealFor: 'Takeaway, delivery, bakeries, cafés and refrigerator storage.',
+    recommendation: 'A simple and economical choice for smaller food portions.'
+  },
+
+  {
+    id: 'snd',
+    categoryId: 'food-containers',
+    name: 'SND Clear Hinged Box',
+    slug: 'snd-clear-hinged-box',
+    imageSlug: 'snd',
+    price: 13,
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 13,
+    material: 'Food-grade PET',
+    shape: 'Rectangular hinged clamshell',
+    lid: 'Integrated hinged snap-lock lid',
+    colour: 'Transparent',
+    overview: 'Clear hinged clamshell box designed for neat food presentation, easy handling and secure everyday takeaway packaging.',
+    description: 'This clear plastic hinged clamshell is a one-piece takeout container, typically made from food-grade PET. It features an integrated hinged lid, crystal-clear material for excellent product visibility, a contoured curved top section for additional height, ribbed or fluted sidewalls for added strength, and secure snap-lock closures. The one-piece construction means there is no separate lid to lose, and the container can be stacked when empty or filled.',
+    suitableFor: 'Sandwiches, prepared foods, bakery items and other takeaway portions.',
+    idealFor: 'Cafés, bakeries, restaurants, takeaway counters and food delivery.',
+    recommendation: 'A practical clear clamshell for businesses that want both visibility and convenient packing.'
+  },
+
+  /* =========================================================
+     DIPS & SAUCE CUPS
+     ========================================================= */
+
+  {
+    id: 'disposable-dip-sauce-30ml',
+    categoryId: 'dips-sauce-cups',
+    name: 'Disposable Dip Sauce Cup — 30 ML with Attached Lid',
+    slug: 'disposable-dip-sauce-30ml',
+    price: 150,
+    pack: '50 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 50,
+    pricePerUnit: 150,
+    lid: 'Attached lid',
+    capacity: '30 ML (approximately 1 Oz)',
+    overview: 'A convenient disposable dip sauce cup with an attached lid and approximately 30 ML capacity. Ideal for serving sauces, dips and condiments with takeaway and food-service orders.',
+    description: 'A convenient disposable dip sauce cup with an attached lid and approximately 30 ML capacity. Supplied in a pack of 50 pieces.',
+    suitableFor: 'Sauces, dips, ketchup, mayonnaise, chutneys and condiments.',
+    idealFor: 'Takeaway, food delivery, restaurants, cafés and fast-food businesses.',
+    inStock: true
+  },
+
+  {
+    id: 'disposable-dip-sauce-60ml',
+    categoryId: 'dips-sauce-cups',
+    name: 'Disposable Dip Sauce Cup — 60 ML with Attached Lid',
+    slug: 'disposable-dip-sauce-60ml',
+    price: 225,
+    pack: '50 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 50,
+    pricePerUnit: 225,
+    lid: 'Attached lid',
+    capacity: '60 ML (approximately 2 Oz)',
+    overview: 'A convenient disposable dip sauce cup with an attached lid and approximately 60 ML capacity. Ideal for serving sauces, dips and condiments with takeaway and food-service orders.',
+    description: 'A convenient disposable dip sauce cup with an attached lid and approximately 60 ML capacity. Supplied in a pack of 50 pieces.',
+    suitableFor: 'Sauces, dips, ketchup, mayonnaise, chutneys and condiments.',
+    idealFor: 'Takeaway, food delivery, restaurants, cafés and fast-food businesses.',
+    inStock: true
+  },
+
+  {
+    id: 'disposable-dip-sauce-90ml',
+    categoryId: 'dips-sauce-cups',
+    name: 'Disposable Dip Sauce Cup — 90 ML with Attached Lid',
+    slug: 'disposable-dip-sauce-90ml',
+    price: 400,
+    pack: '50 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 50,
+    pricePerUnit: 400,
+    lid: 'Attached lid',
+    capacity: '90 ML (approximately 3 Oz)',
+    overview: 'A convenient disposable dip sauce cup with an attached lid and approximately 90 ML capacity. Ideal for serving sauces, dips and condiments with takeaway and food-service orders.',
+    description: 'A convenient disposable dip sauce cup with an attached lid and approximately 90 ML capacity. Supplied in a pack of 50 pieces.',
+    suitableFor: 'Sauces, dips, ketchup, mayonnaise, chutneys and condiments.',
+    idealFor: 'Takeaway, food delivery, restaurants, cafés and fast-food businesses.',
+    inStock: true
+  },
+
+  /* =========================================================
+     BAGS & PACKAGING
+     ========================================================= */
+
+  {
+    id: 'clear-press-seal-storage-bags',
+    categoryId: 'bags',
+    name: 'Zip Lock Sealed Bags',
+    slug: 'clear-press-seal-storage-bags',
+    imageSlug: 'clear-press-seal-storage-bags',
+    price: 70,
+    pack: 'pack of 25',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 25,
+    pricePerUnit: 70,
+    material: 'Transparent plastic',
+    shape: 'Flat storage bag',
+    closure: 'Secure press-seal zip closure',
+    colour: 'Clear',
+    variants: [
+      {
+        id: '2x2-5-inch',
+        label: '2 × 2.5 in',
+        dimensions: '2 × 2.5 inches',
+        price: 70,
+        pricePerUnit: 70
+      },
+      {
+        id: '3x4-inch',
+        label: '3 × 4 in',
+        dimensions: '3 × 4 inches',
+        price: 90,
+        pricePerUnit: 90
+      },
+      {
+        id: '4x5-inch',
+        label: '4 × 5 in',
+        dimensions: '4 × 5 inches',
+        price: 120,
+        pricePerUnit: 120
+      },
+      {
+        id: '5x7-inch',
+        label: '5 × 7 in',
+        dimensions: '5 × 7 inches',
+        price: 150,
+        pricePerUnit: 150
+      },
+      {
+        id: '6x8-inch',
+        label: '6 × 8 in',
+        dimensions: '6 × 8 inches',
+        price: 180,
+        pricePerUnit: 180
+      },
+      {
+        id: '6x10-inch',
+        label: '6 × 10 in',
+        dimensions: '6 × 10 inches',
+        price: 200,
+        pricePerUnit: 200
+      },
+      {
+        id: '8x10-inch',
+        label: '8 × 10 in',
+        dimensions: '8 × 10 inches',
+        price: 250,
+        pricePerUnit: 250
+      },
+      {
+        id: '10x12-inch',
+        label: '10 × 12 in',
+        dimensions: '10 × 12 inches',
+        price: 350,
+        pricePerUnit: 350
+      },
+      {
+        id: '10x14-inch',
+        label: '10 × 14 in',
+        dimensions: '10 × 14 inches',
+        price: 450,
+        pricePerUnit: 450
+      }
+    ],
+    overview: 'Clear, resealable bags designed for neat storage, organization and everyday packaging. The transparent material keeps contents visible, while the secure zip closure makes the bags easy to open, close and reuse.',
+    description: 'Transparent plastic bags. Secure press-seal zip closure. Clear finish for easy identification of contents. Multiple sizes available for different storage and packaging needs.',
+    suitableFor: 'Dry foods, snacks, spices, freezer items, small accessories, stationery, jewellery, clothing organization and general retail packaging.',
+    idealFor: 'Households, retailers, food businesses, storage and everyday organization.',
+    recommendation: 'A practical choice when visibility and quick access are important.',
+    inStock: true
+  },
+
+  {
+    id: 'clear-self-seal-garment-bags',
+    categoryId: 'bags',
+    name: 'Clear Self-Seal Garment Bags',
+    slug: 'clear-self-seal-garment-bags',
+    imageSlug: 'clear-self-seal-garment-bags',
+    price: 70,
+    pack: '25 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 25,
+    pricePerUnit: 70,
+    material: 'Clear BOPP plastic',
+    shape: 'Garment packaging bag',
+    closure: 'Peel-and-seal adhesive flap',
+    colour: 'Transparent',
+    variants: [
+      {
+        id: '3x4-inch',
+        label: '3 × 4 in',
+        dimensions: '3 × 4 inches',
+        price: 70,
+        pricePerUnit: 70
+      },
+      {
+        id: '4x5-inch',
+        label: '4 × 5 in',
+        dimensions: '4 × 5 inches',
+        price: 90,
+        pricePerUnit: 90
+      },
+      {
+        id: '5x7-inch',
+        label: '5 × 7 in',
+        dimensions: '5 × 7 inches',
+        price: 120,
+        pricePerUnit: 120
+      },
+      {
+        id: '6x8-inch',
+        label: '6 × 8 in',
+        dimensions: '6 × 8 inches',
+        price: 150,
+        pricePerUnit: 150
+      },
+      {
+        id: '7x10-inch',
+        label: '7 × 10 in',
+        dimensions: '7 × 10 inches',
+        price: 180,
+        pricePerUnit: 180
+      },
+      {
+        id: '9x12-inch',
+        label: '9 × 12 in',
+        dimensions: '9 × 12 inches',
+        price: 200,
+        pricePerUnit: 200
+      },
+      {
+        id: '11x14-inch',
+        label: '11 × 14 in',
+        dimensions: '11 × 14 inches',
+        price: 250,
+        pricePerUnit: 250
+      },
+      {
+        id: '12x16-inch',
+        label: '12 × 16 in',
+        dimensions: '12 × 16 inches',
+        price: 300,
+        pricePerUnit: 300
+      },
+      {
+        id: '14x18-inch',
+        label: '14 × 18 in',
+        dimensions: '14 × 18 inches',
+        price: 350,
+        pricePerUnit: 350
+      },
+      {
+        id: '18x24-inch',
+        label: '18 × 24 in',
+        dimensions: '18 × 24 inches',
+        price: 450,
+        pricePerUnit: 450
+      }
+    ],
+    overview: 'A neat and practical way to pack clothing for retail, delivery and storage. The clear construction keeps garments visible, while the peel-and-seal adhesive flap provides a clean finish and keeps the packed item securely enclosed.',
+    description: 'Clear garment packaging bags designed for clothing retail, delivery and storage. Insert the garment, remove the protective strip from the adhesive flap, fold the flap over and press it closed.',
+    suitableFor: 'Shirts, T-shirts, dresses, children’s clothing, uniforms, suits, linens and other garments.',
+    idealFor: 'Clothing stores, boutiques, online fashion sellers, garment businesses and organized home storage.',
+    recommendation: 'A clean retail-ready packaging option when product visibility and presentation matter.',
+    inStock: true
+  },
+
+  {
+    id: 'self-seal-courier-bags-document-pocket',
+    categoryId: 'bags',
+    name: 'Self-Seal Courier Bags with Document Pocket',
+    slug: 'self-seal-courier-bags-document-pocket',
+    imageSlug: 'self-seal-courier-bags-document-pocket',
+    price: 200,
+    pack: '20 bags',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 20,
+    pricePerUnit: 200,
+    material: 'Durable plastic',
+    closure: 'Self-adhesive peel-and-seal closure',
+    features: [
+      'Built-in transparent document pocket',
+      'Water-resistant design',
+      'Self-adhesive secure closure',
+      'Lightweight and easy to handle'
+    ],
+    variants: [
+      {
+        id: '8x11-inch',
+        label: '8 × 11 in',
+        dimensions: '8 × 11 inches',
+        price: 200,
+        pricePerUnit: 200
+      },
+      {
+        id: '12x16-inch',
+        label: '12 × 16 in',
+        dimensions: '12 × 16 inches',
+        price: 350,
+        pricePerUnit: 350
+      },
+      {
+        id: '14x19-inch',
+        label: '14 × 19 in',
+        dimensions: '14 × 19 inches',
+        price: 600,
+        pricePerUnit: 600
+      },
+      {
+        id: '18x24-inch',
+        label: '18 × 24 in',
+        dimensions: '18 × 24 inches',
+        price: 700,
+        pricePerUnit: 700
+      }
+    ],
+    overview: 'Lightweight shipping bags designed for secure order dispatch, with a built-in transparent pocket for invoices, waybills and shipping labels. The self-adhesive closure creates a clean, secure seal without requiring additional tape.',
+    description: 'Practical courier bags for business dispatches and e-commerce orders. The front transparent pocket keeps shipping paperwork visible and attached to the parcel.',
+    suitableFor: 'E-commerce orders, courier shipments, clothing and accessories, documents, cosmetics, small electronics, retail products and samples.',
+    idealFor: 'Online sellers, courier operations, retail businesses, offices and professional dispatch.',
+    recommendation: 'A convenient shipping solution for businesses that need attached and visible order paperwork.',
+    inStock: true
+  },
+
+  {
+    id: 'heavy-duty-black-waste-bags',
+    categoryId: 'bags',
+    name: 'Heavy-Duty Black Waste Bags',
+    slug: 'heavy-duty-black-waste-bags',
+    imageSlug: 'heavy-duty-black-waste-bags',
+    price: 250,
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    material: 'Black plastic',
+    colour: 'Black',
+    variants: [
+      {
+        id: '18x24-inch',
+        label: '18 × 24 in',
+        dimensions: '18 × 24 inches',
+        quantity: 'Approx. 25–30 pieces',
+        price: 250,
+        pricePerUnit: 250
+      },
+      {
+        id: '20x30-inch',
+        label: '20 × 30 in',
+        dimensions: '20 × 30 inches',
+        quantity: 'Approx. 20–25 pieces',
+        price: 250,
+        pricePerUnit: 250
+      },
+      {
+        id: '24x36-inch',
+        label: '24 × 36 in',
+        dimensions: '24 × 36 inches',
+        quantity: 'Approx. 15–20 pieces',
+        price: 250,
+        pricePerUnit: 250
+      },
+      {
+        id: '30x50-inch',
+        label: '30 × 50 in',
+        dimensions: '30 × 50 inches',
+        quantity: 'Approx. 10–15 pieces',
+        price: 250,
+        pricePerUnit: 250
+      }
+    ],
+    overview: 'Strong black waste bags for everyday rubbish collection, available in four sizes ranging from smaller household bins to larger commercial waste containers.',
+    description: 'Practical black waste bags for collecting and disposing of everyday rubbish. The available sizes make them suitable for household, office, commercial and larger cleanup requirements.',
+    suitableFor: 'Household and kitchen bins, bathroom and bedroom bins, offices, shops, restaurants, hotels, commercial kitchens, events and general cleanup.',
+    idealFor: 'Homes, offices, shops, restaurants, commercial spaces and cleanup operations.',
+    recommendation: 'Choose the size according to your bin or waste-collection requirement.',
+    inStock: true
+  },
+
+  {
+    id: 'off-white-waste-bags',
+    categoryId: 'bags',
+    name: 'Off-White Waste Bags',
+    slug: 'off-white-waste-bags',
+    imageSlug: 'off-white-waste-bags',
+    price: 525,
+    sellingUnit: 'kg',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 525,
+    material: 'Plastic',
+    colour: 'Off-white',
+    variants: [
+      {
+        id: '18x24-inch',
+        label: '18 × 24 in',
+        dimensions: '18 × 24 inches',
+        price: 525,
+        pricePerUnit: 525
+      },
+      {
+        id: '20x30-inch',
+        label: '20 × 30 in',
+        dimensions: '20 × 30 inches',
+        price: 525,
+        pricePerUnit: 525
+      },
+      {
+        id: '24x36-inch',
+        label: '24 × 36 in',
+        dimensions: '24 × 36 inches',
+        price: 525,
+        pricePerUnit: 525
+      },
+      {
+        id: '30x50-inch',
+        label: '30 × 50 in',
+        dimensions: '30 × 50 inches',
+        price: 525,
+        pricePerUnit: 525
+      }
+    ],
+    overview: 'Practical off-white waste bags for everyday rubbish collection, available in four useful sizes and sold by weight.',
+    description: 'Off-white plastic waste bags designed for routine waste collection and disposal in homes, workplaces and commercial environments.',
+    suitableFor: 'Household bins, kitchen waste, offices, shops, restaurants, commercial spaces, events and general cleanup.',
+    idealFor: 'Homes, offices, shops, restaurants and commercial waste collection.',
+    recommendation: 'A straightforward everyday waste-bag option sold by the kilogram.',
+    inStock: true
+  },
+
+  {
+    id: 'everyday-shopping-bags',
+    categoryId: 'bags',
+    name: 'Everyday Shopping Bags',
+    slug: 'everyday-shopping-bags',
+    imageSlug: 'everyday-shopping-bags',
+    price: 133,
+    sellingUnit: '250g',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 133,
+    material: 'Plastic',
+    variants: [
+      {
+        id: '8x11-inch',
+        label: '8 × 11 in',
+        dimensions: '8 × 11 inches',
+        capacity: 'Approx. ½ KG',
+        orderQuantity: '250g',
+        price: 133,
+        pricePerUnit: 133
+      },
+      {
+        id: '10x14-inch',
+        label: '10 × 14 in',
+        dimensions: '10 × 14 inches',
+        capacity: 'Approx. 1 KG',
+        orderQuantity: '500g',
+        price: 265,
+        pricePerUnit: 265
+      },
+      {
+        id: '12x16-inch',
+        label: '12 × 16 in',
+        dimensions: '12 × 16 inches',
+        capacity: 'Approx. 2 KG',
+        orderQuantity: '1kg',
+        price: 530,
+        pricePerUnit: 530
+      },
+      {
+        id: '14x18-inch',
+        label: '14 × 18 in',
+        dimensions: '14 × 18 inches',
+        capacity: 'Approx. 3–5 KG',
+        orderQuantity: '1.25kg',
+        price: 663,
+        pricePerUnit: 663
+      },
+      {
+        id: '17x23-inch',
+        label: '17 × 23 in',
+        dimensions: '17 × 23 inches',
+        capacity: 'Approx. 8–10 KG',
+        orderQuantity: '1.5kg',
+        price: 795,
+        pricePerUnit: 795
+      }
+    ],
+    overview: 'Practical shopping bags for groceries and everyday purchases, available in multiple sizes with different approximate carrying capacities.',
+    description: 'Everyday plastic shopping bags designed for convenient retail and grocery use. Options range from smaller bags for lighter purchases to larger sizes for heavier shopping.',
+    suitableFor: 'Groceries, convenience stores, retail purchases, takeaway items and everyday shopping.',
+    idealFor: 'Grocery stores, convenience stores, markets, retail shops and everyday business use.',
+    recommendation: 'A flexible everyday shopping-bag range with sizes suited to different purchase loads.',
+    inStock: true
+  },
+
+  {
+    id: 'large-handle-shopping-bags',
+    categoryId: 'bags',
+    name: 'Large Handle Shopping Bags',
+    slug: 'large-handle-shopping-bags',
+    imageSlug: 'large-handle-shopping-bags',
+    price: 200,
+    pack: '10 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 10,
+    pricePerUnit: 200,
+    material: 'Plastic',
+    features: [
+      'Large shopping format',
+      'Comfortable integrated handles',
+      'Designed for heavier and bulky purchases',
+      'Available in four sizes'
+    ],
+    variants: [
+      {
+        id: '18x26-inch',
+        label: '18 × 26 in',
+        dimensions: '18 × 26 inches',
+        capacity: 'Up to 10 KG',
+        price: 200,
+        pricePerUnit: 200
+      },
+      {
+        id: '20x30-inch',
+        label: '20 × 30 in',
+        dimensions: '20 × 30 inches',
+        capacity: 'Up to 15 KG',
+        price: 300,
+        pricePerUnit: 300
+      },
+      {
+        id: '24x36-inch',
+        label: '24 × 36 in',
+        dimensions: '24 × 36 inches',
+        capacity: 'Up to 20 KG',
+        price: 400,
+        pricePerUnit: 400
+      },
+      {
+        id: '30x40-inch',
+        label: '30 × 40 in',
+        dimensions: '30 × 40 inches',
+        capacity: 'Up to 25 KG',
+        price: 600,
+        pricePerUnit: 600
+      }
+    ],
+    overview: 'Large shopping bags with comfortable handles, designed for groceries, retail purchases and larger or heavier items.',
+    description: 'Large plastic shopping bags with integrated handles for convenient carrying. Available in four sizes for different shopping loads and larger purchases.',
+    suitableFor: 'Groceries, bulky purchases, heavier retail items, market shopping and household shopping.',
+    idealFor: 'Grocery stores, supermarkets, markets, retail shops and businesses handling larger purchases.',
+    recommendation: 'A useful choice when customers need more carrying capacity than a standard shopping bag.',
+    inStock: true
+  },
+
+  /* =========================================================
+     FOIL & WRAP
+     ========================================================= */
+
+  {
+    id: 'aluminum-foil-sheet',
+    categoryId: 'foil-wrap',
+    name: 'Aluminum Foil Sheet',
+    slug: 'aluminum-foil-sheet',
+    imageSlug: 'aluminum-foil-sheet',
+    imageFolder: 'aluminum-foil',
+    price: 250,
+    sellingUnit: 'roll',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 250,
+    variants: [
+      {
+        id: '30x3-meter',
+        label: '30 × 3 Meter',
+        dimensions: '30 × 3 Meter',
+        price: 250,
+        pricePerUnit: 250
+      },
+      {
+        id: '45x3-meter',
+        label: '45 × 3 Meter',
+        dimensions: '45 × 3 Meter',
+        price: 350,
+        pricePerUnit: 350
+      }
+    ],
+    overview: 'Food-grade aluminum foil available in two practical roll sizes for cooking, baking, roasting, grilling and food wrapping.',
+    description: 'Aluminum foil sheet available in 30 × 3 Meter and 45 × 3 Meter options. Choose the required size before adding the product to your cart.',
+    suitableFor: 'Cooking, baking, roasting, grilling, BBQ, food wrapping and food storage.',
+    idealFor: 'Home kitchens, restaurants, BBQ businesses, catering and food-service operations.',
+    inStock: true
+  },
+
+  {
+    id: 'food-cling-wrap-sheet',
+    categoryId: 'foil-wrap',
+    name: 'Food Cling Wrap Sheet',
+    slug: 'food-cling-wrap-sheet',
+    imageSlug: 'food-cling-wrap-sheet',
+    imageFolder: 'cling-sheet',
+    price: 350,
+    sellingUnit: 'roll',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 350,
+    variants: [
+      {
+        id: '30x30-meter',
+        label: '30 × 30 m',
+        dimensions: '30 × 30 m',
+        price: 350,
+        pricePerUnit: 350
+      },
+      {
+        id: '30x50-meter',
+        label: '30 × 50 m',
+        dimensions: '30 × 50 m',
+        price: 500,
+        pricePerUnit: 500
+      },
+      {
+        id: '45x50-meter',
+        label: '45 × 50 m',
+        dimensions: '45 × 50 m',
+        price: 650,
+        pricePerUnit: 650
+      }
+    ],
+    overview: 'Food cling wrap available in practical sizes for covering, wrapping and protecting food from water, dust and other exposure.',
+    description: 'Food cling wrap sheet available in multiple size options. Choose the required size before adding the product to your cart.',
+    suitableFor: 'Covering food, wrapping sandwiches and snacks, protecting prepared meals, refrigerator storage and food preparation.',
+    idealFor: 'Home kitchens, restaurants, cafés, bakeries, catering and food-service operations.',
+    inStock: true
+  },
+
+  /* =========================================================
+     DISPOSABLE CUTLERY
+     ========================================================= */
+
+  {
+    id: 'black-disposable-spoon',
+    categoryId: 'disposable-cutlery',
+    name: 'Heavy-Duty Black Plastic Table Spoons',
+    slug: 'heavy-duty-black-plastic-table-spoons',
+    imageSlug: 'black-disposable-spoon',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'detail',
+      'use',
+      'pack'
+    ],
+    price: 250,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 250,
+    material: 'Polystyrene (PS)',
+    suitableFor: 'Soup, rice, ice cream & more',
+    overview: 'Made from sturdy Polystyrene (PS), these heavy-duty black table spoons are designed for everyday takeaway, delivery and food-service use.',
+    description: 'Their strong construction makes them suitable for a wide range of meals, from soups and rice to ice cream and desserts.',
+    idealFor: 'Takeaway, delivery and everyday food-service use.',
+    inStock: true
+  },
+
+  {
+    id: 'clear-plastic-spoon',
+    categoryId: 'disposable-cutlery',
+    name: 'Clear Plastic Table Spoons',
+    slug: 'clear-plastic-table-spoons',
+    imageSlug: 'clear-plastic-spoon',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'detail',
+      'use',
+      'pack'
+    ],
+    price: 150,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 150,
+    material: 'Plastic',
+    suitableFor: 'Desserts, snacks, rice & more',
+    overview: 'Clear plastic table spoons designed for convenient everyday food-service, takeaway and delivery use.',
+    description: 'A simple and practical choice for serving desserts, snacks, rice and a variety of everyday foods.',
+    idealFor: 'Takeaway, delivery, parties and everyday food service.',
+    inStock: true
+  },
+
+  {
+    id: 'black-disposable-fork',
+    categoryId: 'disposable-cutlery',
+    name: 'Heavy-Duty Black Plastic Table Forks',
+    slug: 'heavy-duty-black-plastic-table-forks',
+    imageSlug: 'black-disposable-fork',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'detail',
+      'use',
+      'pack'
+    ],
+    price: 250,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 250,
+    material: 'Plastic',
+    suitableFor: 'Rice, pasta, salads & more',
+    overview: 'Heavy-duty black plastic table forks designed for reliable everyday takeaway, delivery and food-service use.',
+    description: 'Strong and practical forks suitable for a wide range of meals, including rice, pasta, salads and other takeaway foods.',
+    idealFor: 'Takeaway, delivery and everyday food-service use.',
+    inStock: true
+  },
+
+  {
+    id: 'white-disposable-spoon',
+    categoryId: 'disposable-cutlery',
+    name: 'Heavy-Duty White Plastic Table Spoons',
+    slug: 'heavy-duty-white-plastic-table-spoons',
+    imageSlug: 'white-disposable-spoon',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'detail',
+      'use',
+      'pack'
+    ],
+    price: 250,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 250,
+    material: 'Plastic',
+    suitableFor: 'Soup, rice, desserts & more',
+    overview: 'Heavy-duty white plastic table spoons designed for dependable everyday food-service, takeaway and delivery use.',
+    description: 'Their sturdy construction makes them suitable for soups, rice, desserts and a variety of everyday meals.',
+    idealFor: 'Takeaway, delivery, catering and food-service use.',
+    inStock: true
+  },
+
+  {
+    id: 'white-disposable-knife',
+    categoryId: 'disposable-cutlery',
+    name: 'Heavy-Duty White Plastic Table Knives',
+    slug: 'heavy-duty-white-plastic-table-knives',
+    imageSlug: 'white-disposable-knife',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'detail',
+      'use',
+      'pack'
+    ],
+    price: 250,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 250,
+    material: 'Plastic',
+    suitableFor: 'Meals, bakery items & more',
+    overview: 'Heavy-duty white plastic table knives designed for convenient food-service, takeaway and delivery use.',
+    description: 'Practical disposable knives for cutting and serving a variety of meals, bakery items and other foods.',
+    idealFor: 'Takeaway, delivery, catering and everyday food service.',
+    inStock: true
+  },
+
+  {
+    id: 'white-disposable-fork',
+    categoryId: 'disposable-cutlery',
+    name: 'Heavy-Duty White Plastic Table Forks',
+    slug: 'heavy-duty-white-plastic-table-forks',
+    imageSlug: 'white-disposable-fork',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'detail',
+      'use',
+      'pack'
+    ],
+    price: 250,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 250,
+    material: 'Plastic',
+    suitableFor: 'Rice, pasta, salads & more',
+    overview: 'Heavy-duty white plastic table forks designed for reliable everyday food-service use.',
+    description: 'Strong and practical forks suitable for rice, pasta, salads and a wide range of takeaway and served meals.',
+    idealFor: 'Takeaway, delivery, catering and everyday food service.',
+    inStock: true
+  },
+
+  {
+    id: 'color-plastic-spoon',
+    categoryId: 'disposable-cutlery',
+    name: 'Color Plastic Spoons',
+    slug: 'color-plastic-spoons',
+    imageSlug: 'color-plastic-spoon',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'detail',
+      'use',
+      'pack'
+    ],
+    price: 150,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 150,
+    material: 'Plastic',
+    suitableFor: 'Desserts, snacks, parties & more',
+    overview: 'Color plastic spoons offering a practical and convenient option for parties, food service and everyday use.',
+    description: 'A colorful disposable spoon option for serving desserts, snacks and other everyday foods.',
+    idealFor: 'Parties, events, takeaway and everyday food service.',
+    inStock: true
+  },
+
+
+  /* =========================================================
+     CUPS & DRINKWARE — refreshed catalogue
+     ========================================================= */
+
+  {
+    id: 'ripple-double-wall-cup-lid',
+    categoryId: 'cups-drinkware',
+    name: 'Ripple Double-Wall Paper Cup with Lid',
+    slug: 'ripple-double-wall-cup-lid',
+    imageSlug: '8oz-ripple-double-wall-cup-lid',
+    imageFolder: '8oz-ripple-double-wall-cup-lid',
+    capacity: '8OZ / 12OZ',
+    price: 10,
+    pack: 'Per piece',
+    sellingUnit: 'piece',
+    moq: 25,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 10,
+    material: 'Food-grade brown kraft paper — ripple double wall',
+    lid: 'Black plastic lid included',
+    colour: 'Natural brown kraft',
+    suitableFor: 'Espresso, short black, flat white, latte, cappuccino, tea, hot chocolate',
+    overview: 'Insulated ripple double-wall paper cup with matching lid for comfortable hot takeaway service. Available in 8OZ and 12OZ.',
+    description: 'Double-wall kraft cup with natural ripple grip and secure black lid. Keeps drinks hot and hands comfortable without a separate sleeve. Choose 8OZ for smaller servings or 12OZ for regular café volumes.',
+    idealFor: 'Cafés, coffee shops, offices, events and everyday hot-beverage takeaway.',
+    variants: [
+      {
+        id: '8oz',
+        label: '8OZ (Approx. 240ML)',
+        capacity: '8OZ (Approx. 240ML)',
+        price: 10,
+        pricePerUnit: 10
+      },
+      {
+        id: '12oz',
+        label: '12OZ (Approx. 350ML)',
+        capacity: '12OZ (Approx. 350ML)',
+        price: 14,
+        pricePerUnit: 14
+      }
+    ],
+    inStock: true
+  },
+
+  {
+    id: '7oz-star-pattern-paper-cup',
+    categoryId: 'cups-drinkware',
+    name: '7OZ Star Pattern Paper Cup',
+    slug: '7oz-star-pattern-paper-cup',
+    imageSlug: '7oz-star-pattern-paper-cup',
+    imageFolder: '7oz-star-pattern-paper-cup',
+    capacity: '7OZ (Approx. 180ML)',
+    dimensions: 'Rim 70mm · Height 79mm · Base 49mm',
+    price: 7,
+    pack: 'Per piece',
+    sellingUnit: 'piece',
+    moq: 25,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 7,
+    material: 'Food-grade printed paper',
+    colour: 'Star pattern print',
+    suitableFor: 'Filter coffee, latte, tea, light hot and cold drinks',
+    overview: 'Compact printed paper cup with a clean star motif for attractive everyday beverage presentation.',
+    description: 'A 7OZ (180ml) star-pattern cup sized for smaller servings. Lightweight, practical and suitable for both hot and cold drinks in café and takeaway settings.',
+    idealFor: 'Coffee shops, takeaway counters, offices and light beverage service.',
+    inStock: true
+  },
+
+  {
+    id: '8oz-single-wall-paper-cup',
+    categoryId: 'cups-drinkware',
+    name: '8OZ Single-Wall Paper Cup (Plain / Printed)',
+    slug: '8oz-single-wall-paper-cup',
+    imageSlug: '8oz-single-wall-paper-cup',
+    imageFolder: '8oz-single-wall-paper-cup',
+    capacity: '8OZ (Approx. 240ML)',
+    price: 7,
+    pack: 'Per piece',
+    sellingUnit: 'piece',
+    moq: 25,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 7,
+    material: '1PE coated board, 210gsm — food grade',
+    colour: 'Plain or generic printed designs',
+    suitableFor: 'Hot and cold tea, coffee and everyday beverages',
+    overview: 'Affordable single-wall paper cup for everyday hot and cold drinks in homes, offices and small food businesses.',
+    description: 'An 8OZ PE-coated paper cup suitable for warm and cold beverages. Hygienic, lightweight and practical for parties, offices, travel and professional counters.',
+    idealFor: 'Private events, offices, cafés, travel and general beverage service.',
+    inStock: true
+  },
+
+  {
+    id: 'disposable-plastic-soft-drink-glass',
+    categoryId: 'cups-drinkware',
+    name: 'Disposable Plastic Soft Drink Glass',
+    slug: 'disposable-plastic-soft-drink-glass',
+    imageSlug: 'disposable-plastic-soft-drink-glass',
+    imageFolder: 'disposable-plastic-soft-drink-glass',
+    capacity: 'Standard soft-drink size',
+    price: 320,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: 100,
+    pricePerUnit: 320,
+    material: 'Food-grade plastic',
+    colour: 'Crystal clear',
+    suitableFor: 'Cold drinks, juices, soft drinks and party beverages',
+    overview: 'Clear, durable disposable plastic glasses supplied in a value pack for everyday cold-drink service.',
+    description: 'Strong, leak-resistant and lightweight plastic glasses with a professional clear finish. Designed for single-use hygiene at home, office, restaurants and events.',
+    idealFor: 'Parties, events, restaurants, offices and daily cold-drink service.',
+    inStock: true
+  },
+
+  {
+    id: 'plastic-glass-dome-lid',
+    categoryId: 'cups-drinkware',
+    name: 'Plastic Glass with Dome Lid',
+    slug: 'plastic-glass-dome-lid',
+    imageSlug: '12oz-plastic-glass-dome-lid',
+    imageFolder: '12oz-plastic-glass-dome-lid',
+    capacity: '12OZ / 16OZ',
+    price: 15,
+    pack: 'Per piece',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 20,
+    packSize: 50,
+    pricePerUnit: 15,
+    material: 'Transparent plastic',
+    lid: 'Dome lid included',
+    colour: 'Clear',
+    suitableFor: 'Fresh juice, milkshakes, smoothies, slushes, falooda',
+    overview: 'Clear plastic glass with dome lid for attractive presentation of cold beverages and desserts. Available in 12OZ and 16OZ.',
+    description: 'Transparent cup paired with a dome lid for secure, eye-catching takeaway of juices, shakes and frozen drinks. Choose 12OZ for standard portions or 16OZ for larger servings.',
+    idealFor: 'Juice bars, cafés, dessert shops and beverage takeaway.',
+    variants: [
+      {
+        id: '12oz',
+        label: '12OZ (Approx. 350ML)',
+        capacity: '12OZ (Approx. 350ML)',
+        price: 15,
+        pricePerUnit: 15
+      },
+      {
+        id: '16oz',
+        label: '16OZ (Approx. 480ML)',
+        capacity: '16OZ (Approx. 480ML)',
+        price: 19,
+        pricePerUnit: 19
+      }
+    ],
+    inStock: true
+  },
+
+  /* =========================================================
+     TISSUES & KITCHEN
+     ========================================================= */
+
+  {
+    id: 'rahat-silk-soft-tissue',
+    categoryId: 'tissues-kitchen',
+    name: 'Rahat Silk-Soft Tissue — 2 Ply, 200 Tissues',
+    slug: 'rahat-silk-soft-tissue',
+    price: 210,
+    pack: '1 unit — 200 tissues',
+    sellingUnit: 'piece',
+    moq: 4,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 210,
+    overview: 'Rahat Silk-Soft Tissue offers a soft, smooth feel for comfortable everyday use. This red and white pack features Arabic-language packaging and contains 200 tissues with a 2-ply construction.',
+    description: 'Rahat Silk-Soft Tissue offers a soft, smooth feel for comfortable everyday use. The pack contains 200 tissues with a 2-ply construction.',
+    suitableFor: 'Home use, office use, personal hygiene and everyday use.',
+    idealFor: 'Everyday facial tissue use at home, in offices and other personal-care settings.',
+    inStock: true
+  },
+
+  {
+    id: 'klienex-soft-tissue',
+    categoryId: 'tissues-kitchen',
+    name: 'Klienex Soft High Quality Tissue',
+    slug: 'klienex-soft-tissue',
+    price: 180,
+    pack: '1 unit — up to 300 sheets',
+    sellingUnit: 'piece',
+    moq: 4,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 180,
+    overview: 'Premium-quality folded facial tissues in attractive red rose-design packaging. Made in Pakistan and designed for convenient everyday cleaning and personal hygiene.',
+    description: 'Premium-quality folded facial tissues designed for convenient everyday cleaning and personal hygiene.',
+    suitableFor: 'Home use, office use, personal hygiene and everyday cleaning.',
+    idealFor: 'Everyday facial tissue use and convenient personal hygiene.',
+    inStock: true
+  },
+
+  {
+    id: 'tux-premium-tissues-550',
+    categoryId: 'tissues-kitchen',
+    name: 'Tux Premium Tissues — Ultra Soft, Hypo-Allergenic, 2 Ply, 550 Sheets',
+    slug: 'tux-premium-tissues-550',
+    price: 440,
+    pack: '1 unit — 550 sheets',
+    sellingUnit: 'piece',
+    moq: 2,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 440,
+    material: '100% virgin wood pulp',
+    overview: 'Tux Ultra Soft Premium Tissues are made from 100% virgin wood pulp and designed to provide a luxuriously soft feel with reliable strength and absorbency. Their hypo-allergenic formulation makes them suitable for all skin types and everyday hygiene.',
+    description: 'Tux Ultra Soft Premium Tissues feature a 2-ply construction, hypo-allergenic formulation and easy-pull design for everyday hygiene.',
+    suitableFor: 'Home use, office use, personal hygiene, everyday cleaning and all skin types.',
+    idealFor: 'Everyday facial tissue use where softness and absorbency are important.',
+    inStock: true
+  },
+
+  {
+    id: 'tux-pop-up-tissues',
+    categoryId: 'tissues-kitchen',
+    name: 'Tux Premium Tissues — Pop Up Box, 150 Soft Pulls',
+    slug: 'tux-pop-up-tissues',
+    price: 210,
+    pack: '1 unit — 150 soft pulls',
+    sellingUnit: 'piece',
+    moq: 4,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 210,
+    overview: 'Tux Pop Up Premium Tissues come in a convenient dispenser box with soft tissues designed for easy everyday use. The box is marked Hypo-Allergenic and Certified Skin Safe.',
+    description: 'Convenient pop-up tissue box with soft tissues marked Hypo-Allergenic and Certified Skin Safe for easy everyday use.',
+    suitableFor: 'Home use, office use, personal hygiene and everyday use.',
+    idealFor: 'Convenient facial tissue use at desks, counters, homes and offices.',
+    inStock: true
+  },
+
+  {
+    id: 'flora-vanilla-magic-tissues',
+    categoryId: 'tissues-kitchen',
+    name: 'Flora Perfumed Facial Tissues — Vanilla Magic, 2 Ply, 550 Tissues',
+    slug: 'flora-vanilla-magic-tissues',
+    price: 260,
+    pack: '1 unit — 550 tissues',
+    sellingUnit: 'piece',
+    moq: 4,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 260,
+    material: '100% virgin pulp',
+    overview: 'Flora Vanilla Magic is a premium perfumed facial tissue with a silky-soft feel, made from 100% virgin pulp. Its Vanilla Magic fragrance and 2-ply construction make it suitable for comfortable everyday use.',
+    description: 'Flora Vanilla Magic features a Vanilla Magic fragrance, 2-ply construction and a silky-soft feel for comfortable everyday use.',
+    suitableFor: 'Home use, office use, personal hygiene and everyday use.',
+    idealFor: 'Everyday facial tissue use for customers who prefer a perfumed tissue.',
+    inStock: true
+  },
+
+  {
+    id: 'rose-petal-smart-pack',
+    categoryId: 'tissues-kitchen',
+    name: 'Rose Petal Smart Pack — Ultra Soft Tissue, 2 Ply, 550 Tissues',
+    slug: 'rose-petal-smart-pack',
+    price: 440,
+    pack: '1 unit — 550 tissues',
+    sellingUnit: 'piece',
+    moq: 2,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 440,
+    overview: 'Rose Petal Ultra Soft Smart Pack tissues are designed to provide a soft and gentle feel for comfortable everyday use. The convenient pack contains 550 tissues, making it a practical choice for home and on-the-go use.',
+    description: 'Ultra-soft 2-ply facial tissues in a convenient Smart Pack format for everyday use.',
+    suitableFor: 'Home use, office use, personal hygiene, travel and on-the-go use.',
+    idealFor: 'Everyday facial tissue use at home, work or while travelling.',
+    inStock: true
+  },
+
+  {
+    id: 'jasmine-party-pack',
+    categoryId: 'tissues-kitchen',
+    name: 'Jasmine Tissues — Party Pack, Pink',
+    slug: 'jasmine-party-pack',
+    price: 220,
+    pack: '1 unit — Party Pack',
+    sellingUnit: 'piece',
+    moq: 4,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 220,
+    overview: 'Jasmine Party Pack is a convenient pink, napkin-style tissue pack with square-folded tissues. The pack is manufactured by Zamoung Textile Company and also identifies International Marketing Company and Deans Industries Pakistan.',
+    description: 'A pink Party Pack of square-folded, napkin-style tissues for convenient table and everyday use.',
+    suitableFor: 'Home use, everyday use, parties, gatherings and table use.',
+    idealFor: 'Table settings, gatherings and everyday household use.',
+    inStock: true
+  },
+
+  /* =========================================================
+     ALUMINUM CONTAINERS
+     ========================================================= */
+
+  {
+    id: 'f1-aluminum-container',
+    categoryId: 'aluminum-containers',
+    name: 'F1 Aluminum Container with Lid',
+    slug: 'f1-aluminum-container-with-lid',
+    imageSlug: 'f1-aluminum-container-with-lid',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'dimension',
+      'cinematic',
+      'catalogue'
+    ],
+    dimensions: '5 × 4 × 2 inches',
+    capacity: 'Approximately 450ml',
+    price: 20,
+    unitPrice: 20,
+    packPrice: 990,
+    pack: '50 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 20,
+    material: 'Food-grade aluminum foil',
+    lid: 'Secure-fitting lid included',
+    shape: 'Rectangular',
+    weight: 'Approximately 5.7–6g',
+    suitableFor: 'Rice, pasta, lasagna, curries, brownies, desserts, salads and frozen meals',
+    overview: 'Compact single-serve aluminum container with lid, designed for everyday takeaway portions, baking and food storage.',
+    description: 'A practical foil container for individual servings and smaller portions. Suitable for takeaway, delivery, meal preparation, baking and food storage.',
+    idealFor: 'Restaurants, cafés, cloud kitchens, home cooks and catering of small portions.',
+    inStock: true
+  },
+
+  {
+    id: 'f2-aluminum-container',
+    categoryId: 'aluminum-containers',
+    name: 'F2 Aluminum Container with Lid',
+    slug: 'f2-aluminum-container-with-lid',
+    imageSlug: 'f2-aluminum-container-with-lid',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'dimension',
+      'cinematic',
+      'catalogue'
+    ],
+    dimensions: '8 × 4 × 2.5 inches',
+    capacity: 'Approximately 750–900ml',
+    price: 30,
+    unitPrice: 30,
+    packPrice: 1475,
+    pack: '50 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 30,
+    material: 'Food-grade aluminum foil',
+    lid: 'Secure-fitting lid included',
+    shape: 'Rectangular',
+    weight: 'Approximately 8–9g',
+    suitableFor: 'Rice, pasta, lasagna, biryani, baked goods, frozen meals and side dishes',
+    overview: 'Medium versatile foil container designed for generous single servings and everyday takeaway use.',
+    description: 'A practical aluminum container for takeaway, baking, meal preparation and food storage.',
+    idealFor: 'Restaurants, cafés, cloud kitchens, caterers and home cooks.',
+    inStock: true
+  },
+
+  {
+    id: 'f3-aluminum-container',
+    categoryId: 'aluminum-containers',
+    name: 'F3 Aluminum Container with Lid',
+    slug: 'f3-aluminum-container-with-lid',
+    imageSlug: 'f3-aluminum-container-with-lid',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'dimension',
+      'cinematic',
+      'catalogue'
+    ],
+    dimensions: '8.5 × 6 × 2 inches',
+    capacity: 'Approximately 1100–1500ml',
+    price: 41,
+    unitPrice: 41,
+    packPrice: 2040,
+    pack: '50 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 41,
+    material: 'Food-grade aluminum foil',
+    lid: 'Secure-fitting lid included',
+    shape: 'Rectangular',
+    weight: 'Approximately 12g',
+    suitableFor: 'Family portions, sharing meals, lasagna, pasta bakes, curries, roasted dishes, brownies and bulk frozen storage',
+    overview: 'Large family-style foil tray for generous portions, catering and meal preparation.',
+    description: 'A strong aluminum container with reinforced walls, suitable for baking, takeaway, food storage and catering.',
+    idealFor: 'Family meals, catering, restaurants, cloud kitchens and meal-prep businesses.',
+    inStock: true
+  },
+
+  {
+    id: 'f4-aluminum-container',
+    categoryId: 'aluminum-containers',
+    name: 'F4 Aluminum Container with Lid',
+    slug: 'f4-aluminum-container-with-lid',
+    imageSlug: 'f4-aluminum-container-with-lid',
+    imageSuffixes: [
+      'main',
+      'food',
+      'open',
+      'dimension',
+      'cinematic',
+      'catalogue'
+    ],
+    dimensions: '9.5 × 9.5 × 2 inches',
+    capacity: 'Approximately 1750ml',
+    price: 84,
+    unitPrice: 84,
+    packPrice: 4200,
+    pack: '50 pieces',
+    sellingUnit: 'piece',
+    moq: 20,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 84,
+    material: 'Food-grade aluminum foil',
+    lid: 'Secure-fitting lid included',
+    shape: 'Rectangular',
+    weight: 'Approximately 17g',
+    suitableFor: 'Family meals, party platters, catering trays, lasagna, pasta, rice, roasted meats, desserts and bulk freezing',
+    overview: 'Extra-large foil container designed for maximum capacity, sharing and catering.',
+    description: 'A heavy-duty aluminum container suitable for large meals, catering, baking, takeaway and freezer storage.',
+    idealFor: 'Catering businesses, restaurants, cloud kitchens, events and large family portions.',
+    inStock: true
+  },
+  {
+    id: 'green-disposable-hair-caps',
+    categoryId: 'food-service-essentials',
+    name: 'Green Disposable Hair Caps — Pack of 100',
+    slug: 'green-disposable-hair-caps-pack-100',
+    imageSlug: 'green-disposable-hair-caps',
+    price: 250,
+    pack: '100 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 250,
+    material: 'Lightweight disposable material',
+    overview: 'Green disposable hair caps with an elasticated edge for a comfortable fit.',
+    description: 'Green disposable hair caps with an elasticated edge for a comfortable fit. Suitable for food preparation, catering, kitchens, food-service operations, and other hygiene-sensitive workplaces.',
+    suitableFor: 'Food preparation, catering, kitchens and hygiene-sensitive workplaces',
+    idealFor: 'Food service, kitchens, catering and hygiene use',
+    inStock: true
+  },
+  {
+    id: 'wooden-bbq-shashlik-skewers',
+    categoryId: 'food-service-essentials',
+    name: 'Wooden BBQ Skewers — Pack of 30',
+    slug: 'wooden-bbq-shashlik-skewers-pack-30',
+    imageSlug: 'wooden-bbq-shashlik-skewers',
+    price: 90,
+    pack: '30 pieces',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 90,
+    material: 'Wood',
+    overview: 'Wooden skewers for BBQ, shashlik, kebabs, grilling and food presentation.',
+    description: 'Wooden skewers for BBQ, shashlik, kebabs, grilling, and food presentation. Available in four sizes to suit different preparation and serving requirements. Each pack contains 30 skewers.',
+    suitableFor: 'BBQ, shashlik, kebabs, grilling and food presentation',
+    idealFor: 'Outdoor cooking, catering and home use',
+    variants: [
+      {
+        id: '6-inch',
+        label: '6 inches',
+        dimensions: '6 inches',
+        price: 90,
+        pricePerUnit: 90
+      },
+      {
+        id: '8-inch',
+        label: '8 inches',
+        dimensions: '8 inches',
+        price: 110,
+        pricePerUnit: 110
+      },
+      {
+        id: '10-inch',
+        label: '10 inches',
+        dimensions: '10 inches',
+        price: 130,
+        pricePerUnit: 130
+      },
+      {
+        id: '12-inch',
+        label: '12 inches',
+        dimensions: '12 inches',
+        price: 170,
+        pricePerUnit: 170
+      }
+    ],
+    inStock: true
+  },
+  {
+    id: 'silicone-cleaning-gloves',
+    categoryId: 'food-service-essentials',
+    name: 'Silicone Cleaning Gloves with Scrubber',
+    slug: 'reusable-silicone-cleaning-gloves-scrubber',
+    imageSlug: 'silicone-cleaning-gloves',
+    price: 230,
+    pack: '1 pair',
+    sellingUnit: 'pair',
+    moq: 1,
+    step: 1,
+    packSize: 1,
+    pricePerUnit: 230,
+    material: 'Silicone',
+    overview: 'Reusable silicone cleaning gloves with built-in scrubbers.',
+    description: 'Reusable silicone cleaning gloves with built-in scrubbers for dishwashing, kitchen cleaning, washing fruits and vegetables, bathroom cleaning, dusting, removing pet hair, and car washing. Follow the manufacturer\'s instructions for temperature limits and suitable uses.',
+    suitableFor: 'Dishwashing, kitchen cleaning, fruits & vegetables, bathroom, dusting and car washing',
+    idealFor: 'Home and professional cleaning',
+    inStock: true
+  },
+  {
+    id: 'mini-sauce-condiment-bottles',
+    categoryId: 'food-service-essentials',
+    name: 'Mini Sauce Bottles — Pack of 2',
+    slug: 'mini-sauce-condiment-bottles-pack-2',
+    imageSlug: 'mini-sauce-condiment-bottles',
+    price: 120,
+    pack: '2 bottles',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 120,
+    capacity: '100 ml per bottle',
+    material: 'Plastic',
+    overview: 'Compact, clear, refillable bottles with secure caps.',
+    description: 'Compact, clear, refillable bottles with secure caps for sauces, dressings, oils, vinegar, and other suitable condiments. Convenient for lunchboxes, picnics, travel, and portioning sauces.',
+    suitableFor: 'Sauces, dressings, oils, vinegar and condiments',
+    idealFor: 'Lunchboxes, picnics, travel and portioning',
+    inStock: true
+  },
+  {
+    id: 'elastic-food-storage-covers',
+    categoryId: 'food-service-essentials',
+    name: 'Elastic Food Covers — Pack of 100',
+    slug: 'elastic-food-storage-covers-pack-100',
+    imageSlug: 'elastic-food-storage-covers',
+    price: 220,
+    pack: '100 covers',
+    sellingUnit: 'pack',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 220,
+    overview: 'Transparent food storage covers with elastic edges.',
+    description: 'Transparent food storage covers with elastic edges designed to fit over bowls, dishes, and suitable containers. Useful for covering prepared food and leftovers. Confirm the manufacturer\'s instructions before using with heat or in a microwave.',
+    suitableFor: 'Covering bowls, dishes and containers',
+    idealFor: 'Prepared food and leftovers',
+    inStock: true
+  },
+  {
+    id: 'small-hand-face-towels',
+    categoryId: 'food-service-essentials',
+    name: 'Hand & Face Towels — Set of 6',
+    slug: 'small-hand-face-towels-set-6',
+    imageSlug: 'small-hand-face-towels',
+    price: 220,
+    pack: '6 towels',
+    sellingUnit: 'set',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 220,
+    dimensions: 'Approximately 15 × 12 inches per towel',
+    overview: 'Small, practical towels for everyday use.',
+    description: 'Small, practical towels suitable for everyday hand and face care, personal use, guest bathrooms, and general household needs.',
+    suitableFor: 'Hand and face care, guest bathrooms and household use',
+    idealFor: 'Everyday personal and guest use',
+    inStock: true
+  },
+  {
+    id: 'insulated-roti-chapati-warmer',
+    categoryId: 'food-service-essentials',
+    name: 'Insulated Roti & Chapati Warmer',
+    slug: 'insulated-roti-chapati-warmer',
+    imageFolder: 'insulated-roti-chapati-warmer',
+    imageSlug: 'insulated-roti-chapati-warmer',
+    price: 190,
+    pack: '1 piece',
+    sellingUnit: 'piece',
+    moq: 1,
+    step: 1,
+    packSize: null,
+    pricePerUnit: 190,
+    material: 'Insulated fabric with zip closure',
+    shape: 'Round — foldable',
+    colour: 'Assorted printed designs',
+    overview: 'Keep Every Roti Ready to Serve',
+    description:
+      'Make serving fresh rotis and chapatis easier with this insulated fabric warmer. Its spacious, round design provides room for everyday flatbreads, while the insulated lining helps retain warmth for longer. The zip closure helps keep the contents covered, and the lightweight, foldable design makes the warmer easy to store when not in use. Its printed fabric exterior and sturdy stitching make it a practical addition to everyday meals, family gatherings, picnics and travel.',
+    suitableFor:
+      'Rotis, chapatis, parathas, naan and similar flatbreads',
+    idealFor:
+      'Everyday home use, family gatherings, picnics and travel',
+    recommendation:
+      'Practical insulated warmer for households that serve fresh breads.',
+    features: [
+      'Insulated lining to help retain warmth',
+      'Spacious round shape for rotis, chapatis, parathas and naan',
+      'Zip closure to keep the contents covered',
+      'Foldable and space-saving design',
+      'Lightweight and portable',
+      'Printed fabric exterior with sturdy stitching',
+      'Suitable for everyday home use and gatherings'
+    ],
+    care:
+      'Follow the care instructions supplied with the product. Do not machine-wash or expose to high heat unless the supplier confirms it is safe.',
+    pairOffer: {
+      unitPrice: 190,
+      pairPrice: 360,
+      additionalUnitPrice: 180,
+      label: 'Special Offer: 2 Pieces for Rs 360',
+      note: '1 piece = Rs 190. 2 or more pieces = Rs 180 each (2 pieces = Rs 360).'
+    },
+    inStock: true
+  },
+
+];
+
+/* =========================================================
+   APPROVED STORE STANDARD
+   All products are shown as In Stock.
+   No individual inventory quantities are used.
+   ========================================================= */
+
+PRODUCTS.forEach((product) => {
+  product.inStock = true;
+
+  product.images = getProductImages(
+    product.imageFolder || product.id,
+    getLegacyProductImages(
+      product.imageSlug,
+      product.imageSuffixes
+    )
+  );
+});
+
+/* ===== UTILITY FUNCTIONS ===== */
+
+export const getProductById = (productId) => {
+  return PRODUCTS.find((product) => product.id === productId);
+};
+
+export const getProductsByCategory = (categoryId) => {
+  return PRODUCTS.filter(
+    (product) => product.categoryId === categoryId
+  );
+};
+
+export const getCategoryById = (categoryId) => {
+  return CATEGORIES.find(
+    (category) => category.id === categoryId
+  );
+};
+
+export const getCategoryBySlug = (slug) => {
+  return CATEGORIES.find(
+    (category) => category.slug === slug
+  );
+};
+
+
+/**
+ * Line subtotal for a product quantity.
+ * Supports pairOffer: Math.floor(qty/2)*pairPrice + (qty%2)*unitPrice
+ * Delivery is never included.
+ */
+export const getProductLineTotal = (product, quantity) => {
+  const qty = Number(quantity) || 0;
+  if (!product || qty <= 0) return 0;
+
+  if (product.pairOffer) {
+    // Verified totals:
+    // 1 → 190 | 2 → 360 | 3 → 540 | 4 → 720 | 5 → 900 | 6 → 1080
+    // Rule: 1 piece = unitPrice; 2 or more = qty × additionalUnitPrice (180)
+    const unit = Number(
+      product.pairOffer.unitPrice ?? product.pricePerUnit ?? product.price
+    ) || 0;
+
+    let additional = Number(product.pairOffer.additionalUnitPrice);
+    if (!Number.isFinite(additional) || additional <= 0) {
+      const pair = Number(product.pairOffer.pairPrice);
+      additional = Number.isFinite(pair) && pair > 0 ? pair / 2 : 180;
+    }
+
+    if (qty === 1) return unit;
+    return qty * additional;
+  }
+
+  const unitPrice = Number(product.pricePerUnit ?? product.price) || 0;
+  return unitPrice * qty;
+};
+
+export const formatPrice = (price) => {
+  return new Intl.NumberFormat('en-PK', {
+    style: 'currency',
+    currency: 'PKR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  }).format(Math.round(price));
+};
+
+export const searchProducts = (query) => {
+  const lowerQuery = query.toLowerCase();
+
+  return PRODUCTS.filter((product) => {
+    const name = (product.name || '').toLowerCase();
+    const description = (product.description || '').toLowerCase();
+    const overview = (product.overview || '').toLowerCase();
+    return (
+      name.includes(lowerQuery) ||
+      description.includes(lowerQuery) ||
+      overview.includes(lowerQuery)
+    );
+  });
+};
