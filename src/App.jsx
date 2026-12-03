@@ -1,5 +1,4 @@
-
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   BrowserRouter as Router,
   Routes,
@@ -25,6 +24,9 @@ import ShippingPolicyPage from './pages/ShippingPolicyPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 import NotFoundPage from './pages/NotFoundPage';
+
+import useCartStore from './store/cartStore';
+import trackEvent from './utils/analytics';
 
 import {
   getProductById,
@@ -244,6 +246,8 @@ function getPageMetadata(pathname) {
 
 function RouteMetadata() {
   const location = useLocation();
+  const cartItems = useCartStore((state) => state.items);
+  const checkoutTrackedRef = useRef(false);
 
   useEffect(() => {
     const metadata = getPageMetadata(location.pathname);
@@ -304,6 +308,47 @@ function RouteMetadata() {
       });
     }
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (location.pathname !== '/checkout') {
+      checkoutTrackedRef.current = false;
+      return;
+    }
+
+    if (
+      checkoutTrackedRef.current ||
+      !Array.isArray(cartItems) ||
+      cartItems.length === 0
+    ) {
+      return;
+    }
+
+    const analyticsItems = cartItems.map((item) => {
+      const product = getProductById(item.productId);
+
+      return {
+        item_id: item.productId || 'special-offer',
+        item_name:
+          item.displayName ||
+          product?.name ||
+          'Special offer',
+        item_variant: item.variantLabel || undefined,
+        price: Number(
+          item.pricePerUnit ??
+          product?.pricePerUnit ??
+          product?.price
+        ) || 0,
+        quantity: Number(item.quantity) || 1
+      };
+    });
+
+    trackEvent('begin_checkout', {
+      currency: 'PKR',
+      items: analyticsItems
+    });
+
+    checkoutTrackedRef.current = true;
+  }, [location.pathname, cartItems]);
 
   return null;
 }
