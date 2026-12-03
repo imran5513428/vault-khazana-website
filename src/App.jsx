@@ -67,6 +67,66 @@ function updateCanonicalLink(url) {
   element.setAttribute('href', url);
 }
 
+/* Add Organization and WebSite structured data for search engines. */
+function updateStructuredData() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        description: DEFAULT_DESCRIPTION,
+        slogan: 'From Packaging to Brand',
+        telephone: '+923335513428',
+        areaServed: [
+          {
+            '@type': 'City',
+            name: 'Islamabad',
+            containedInPlace: {
+              '@type': 'Country',
+              name: 'Pakistan'
+            }
+          },
+          {
+            '@type': 'City',
+            name: 'Rawalpindi',
+            containedInPlace: {
+              '@type': 'Country',
+              name: 'Pakistan'
+            }
+          }
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: SITE_NAME,
+        description: DEFAULT_DESCRIPTION,
+        publisher: {
+          '@id': `${SITE_URL}/#organization`
+        },
+        inLanguage: 'en'
+      }
+    ]
+  };
+
+  let script = document.getElementById(
+    'vault-khazana-structured-data'
+  );
+
+  if (!script) {
+    script = document.createElement('script');
+    script.id = 'vault-khazana-structured-data';
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+
+  script.textContent = JSON.stringify(structuredData);
+}
+
 function getPageMetadata(pathname) {
   if (pathname === '/') {
     return {
@@ -231,6 +291,9 @@ function RouteMetadata() {
     updateMetaTag('name', 'twitter:title', metadata.title);
     updateMetaTag('name', 'twitter:description', description);
     updateMetaTag('name', 'twitter:image', SOCIAL_IMAGE);
+
+    // Keep Organization and WebSite structured data available.
+    updateStructuredData();
 
     // Track each page view in Google Analytics 4.
     if (typeof window.gtag === 'function') {
