@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './footer.css';
@@ -143,8 +144,8 @@ function Footer() {
               </p>
 
               <p>
-                <strong>Location:</strong>{' '}
-                Islamabad, Pakistan
+                <strong>Service Area:</strong>{' '}
+                Islamabad &amp; Rawalpindi, Pakistan
               </p>
             </div>
           </div>
