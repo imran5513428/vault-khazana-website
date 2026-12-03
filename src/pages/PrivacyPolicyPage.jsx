@@ -1,8 +1,9 @@
+
 import React from 'react';
 import './shipping-policy.css';
 
 function PrivacyPolicyPage() {
-  const lastUpdated = '15 October 2026';
+  const lastUpdated = '3 December 2026';
 
   const contactMessage = encodeURIComponent(
     'Hello VAULT KHAZANA, I have a question about your Privacy Policy or personal information connected with my order.'
@@ -55,6 +56,10 @@ function PrivacyPolicyPage() {
               WhatsApp, email or other contact methods.
             </li>
             <li>
+              Artwork, logos, design files and printing specifications
+              that you choose to share for a custom printing enquiry.
+            </li>
+            <li>
               Basic technical information processed by website
               hosting or browsing services.
             </li>
@@ -76,6 +81,11 @@ function PrivacyPolicyPage() {
             <li>Confirm orders, product availability and prices.</li>
             <li>Arrange delivery and communicate delivery charges.</li>
             <li>Coordinate order fulfilment and customer support.</li>
+            <li>
+              Review custom printing enquiries and communicate
+              requirements to the independent printing partner
+              where necessary.
+            </li>
             <li>
               Resolve reported shortages, damaged items or other
               order issues.
@@ -111,13 +121,28 @@ function PrivacyPolicyPage() {
               their services process website-related information.
             </li>
             <li>
+              Our independent printing partner in Islamabad, when
+              you request custom printing or branding services.
+              This may include the contact details, artwork, logo,
+              design files and specifications needed to review
+              your request and prepare a quotation.
+            </li>
+            <li>
               Relevant authorities where disclosure is required by law.
             </li>
           </ul>
 
           <p>
-            We aim to limit shared information to what is reasonably
-            needed for the relevant purpose.
+            For custom printing enquiries, the printing partner
+            reviews the requirements, provides its quotation and
+            handles payment directly with the customer. We aim to
+            share only the information reasonably needed for that
+            specific enquiry.
+          </p>
+
+          <p>
+            We do not share custom artwork or contact details with
+            the printing partner for unrelated purposes.
           </p>
         </section>
 
@@ -126,9 +151,11 @@ function PrivacyPolicyPage() {
 
           <p>
             Payment arrangements depend on the order, delivery method
-            and conditions confirmed by VAULT KHAZANA. Please do not
-            send card PINs, passwords or one-time passcodes through
-            our contact channels.
+            and conditions confirmed by VAULT KHAZANA. For custom
+            printing services arranged through an independent partner,
+            the partner provides the quotation and receives payment
+            directly. Please do not send card PINs, passwords or
+            one-time passcodes through our contact channels.
           </p>
 
           <p>
