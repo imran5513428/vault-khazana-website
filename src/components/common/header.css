@@ -109,7 +109,8 @@
   z-index: var(--z-dropdown);
 }
 
-.nav-dropdown:hover .dropdown-menu {
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -128,6 +129,16 @@
   background-color: var(--primary-navy-light);
   color: var(--secondary-orange);
   padding-left: var(--spacing-xl);
+}
+
+/* Visible keyboard focus */
+
+.nav-link:focus-visible,
+.dropdown-item:focus-visible,
+.header-logo:focus-visible {
+  outline: 3px solid var(--secondary-orange);
+  outline-offset: 4px;
+  border-radius: 3px;
 }
 
 /* ===== HEADER ACTIONS ===== */
