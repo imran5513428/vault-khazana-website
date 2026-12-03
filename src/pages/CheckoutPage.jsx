@@ -1,27 +1,27 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
-import { getProductById } from '../data/products';
+import {
+  getProductById,
+  getProductLineTotal
+} from '../data/products';
 import '../styles/checkout.css';
 
 const ROTI_WARMER_ID = 'insulated-roti-chapati-warmer';
 const ROTI_WARMER_FIRST_PRICE = 190;
 const ROTI_WARMER_ADDITIONAL_PRICE = 180;
 
-const PAYMENT_DEADLINE_HOURS = 48;
-
 const PAYMENT_DEADLINE_TEXT =
-  'Payment deadline: Please complete the bank transfer within 48 hours of receiving this payment request.';
+  'Please complete the bank transfer within 48 hours of receiving the payment request.';
 
 const PAYMENT_REFERENCE_TEXT =
-  'Please include your Order Reference in the bank transfer transaction reference or notes field, where available. If your banking app does not provide this field, you may share the transaction receipt with us.';
+  'Please include your Order Reference in the bank transfer reference or notes field, where available.';
 
 const PAYMENT_VERIFICATION_TEXT =
-  'A transfer receipt or screenshot alone does not confirm payment. Payment is confirmed only after VAULT KHAZANA verifies that the funds have been received in its bank account.';
+  'A receipt or screenshot alone does not confirm payment. Payment is confirmed only after VAULT KHAZANA verifies receipt of funds in its bank account.';
 
 const PAYMENT_EXPIRY_TEXT =
-  'If payment is not received within 48 hours of your receiving this payment request, VAULT KHAZANA may contact you to confirm whether you still wish to proceed before taking any cancellation action, subject to applicable policies and consumer protection requirements.';
+  'If payment is not received within 48 hours, VAULT KHAZANA may contact you to confirm whether you still wish to proceed before taking any cancellation action, subject to applicable policies and consumer protection requirements.';
 
 const formatPrice = (value) => {
   const amount = Number(value) || 0;
@@ -35,35 +35,49 @@ const formatPrice = (value) => {
 const getPackSize = (product) => {
   if (product?.packSize) return product.packSize;
 
-  const packText = String(product?.pack || '');
-  const match = packText.match(/(\d+)\s*pieces?/i);
-
+  const match = String(product?.pack || '').match(/(\d+)\s*pieces?/i);
   return match ? Number(match[1]) : null;
 };
+
+const getSellingUnit = (product, item = null) =>
+  item?.sellingUnit || product?.sellingUnit || 'piece';
 
 const getProductPriceBasis = (product, item = null) => {
   if (!product) return 'per unit';
 
-  const sellingUnit = item?.sellingUnit || product.sellingUnit || 'piece';
+  const unit = getSellingUnit(product, item);
   const packSize = getPackSize(product);
 
-  if (sellingUnit === 'roll') return 'per roll';
-
-  if (sellingUnit === 'pack') {
+  if (unit === 'roll') return 'per roll';
+  if (unit === 'pack') {
     return packSize ? `per pack of ${packSize} pieces` : 'per pack';
   }
-
-  if (sellingUnit === 'set') {
+  if (unit === 'set') {
     return product.pack ? `per set of ${product.pack}` : 'per set';
   }
-
-  if (sellingUnit === 'kg') return 'per kg';
-  if (sellingUnit === 'carton') return 'per carton';
+  if (unit === 'kg') return 'per kg';
+  if (unit === 'carton') return 'per carton';
+  if (unit === 'pair') return 'per pair';
+  if (unit === '250g') return 'per 250g pack';
 
   return 'per piece';
 };
 
-// Displays the correct singular or plural quantity label everywhere.
+const getUnitLabel = (unit) => {
+  const labels = {
+    piece: 'pieces',
+    pack: 'packs',
+    roll: 'rolls',
+    set: 'sets',
+    kg: 'kg',
+    carton: 'cartons',
+    pair: 'pairs',
+    '250g': '250g packs'
+  };
+
+  return labels[unit] || 'units';
+};
+
 const formatQuantity = (quantity, unitLabel) => {
   const amount = Number(quantity) || 0;
 
@@ -75,6 +89,8 @@ const formatQuantity = (quantity, unitLabel) => {
     rolls: 'roll',
     sets: 'set',
     cartons: 'carton',
+    pairs: 'pair',
+    '250g packs': '250g pack',
     units: 'unit'
   };
 
@@ -86,54 +102,16 @@ const formatQuantity = (quantity, unitLabel) => {
   return `${amount} ${label}`;
 };
 
-const getProductUnitLabel = (product, item = null) => {
-  if (!product) return 'units';
-
-  const sellingUnit = item?.sellingUnit || product.sellingUnit || 'piece';
-
-  if (sellingUnit === 'pack') return 'packs';
-  if (sellingUnit === 'kg') return 'kg';
-  if (sellingUnit === 'carton') return 'cartons';
-  if (sellingUnit === 'roll') return 'rolls';
-  if (sellingUnit === 'set') return 'sets';
-
-  return 'pieces';
-};
-
 const getItemName = (item) =>
   item.displayName || item.product?.name || 'Product';
 
 const getItemUnitLabel = (item) => {
-  if (item.isSpecialOffer) {
-    if (item.sellingUnit === 'carton') return 'cartons';
-    if (item.sellingUnit === 'kg') return 'kg';
-    if (item.sellingUnit === 'pack') return 'packs';
-    if (item.sellingUnit === 'roll') return 'rolls';
-    if (item.sellingUnit === 'set') return 'sets';
-  }
+  const unit = item.isSpecialOffer
+    ? item.sellingUnit || 'piece'
+    : getSellingUnit(item.product, item);
 
-  return getProductUnitLabel(item.product, item);
+  return getUnitLabel(unit);
 };
-
-const getItemPriceBasis = (item) => {
-  if (!item.isSpecialOffer && item.product?.id === ROTI_WARMER_ID) {
-    return 'first piece Rs 190; each additional piece Rs 180';
-  }
-
-  if (item.isSpecialOffer) {
-    if (item.priceBasis) return item.priceBasis;
-    if (item.sellingUnit === 'carton') return 'per carton';
-    if (item.sellingUnit === 'kg') return 'per kg';
-    if (item.sellingUnit === 'pack') return 'per pack';
-    if (item.sellingUnit === 'roll') return 'per roll';
-    if (item.sellingUnit === 'set') return 'per set';
-  }
-
-  return getProductPriceBasis(item.product, item);
-};
-
-const getItemImage = (item) =>
-  item.image || item.product?.images?.[0] || '';
 
 const getItemPrice = (item) => {
   if (item.isSpecialOffer) {
@@ -142,13 +120,31 @@ const getItemPrice = (item) => {
 
   return Number(
     item.pricePerUnit ??
-      item.product?.pricePerUnit ??
-      item.product?.price
+    item.product?.pricePerUnit ??
+    item.product?.price
   ) || 0;
 };
 
-// Calculates the full line total, applying the warmer's special pricing
-// only to this product. Every other product retains its existing pricing.
+const getItemPriceBasis = (item) => {
+  if (!item.isSpecialOffer && item.product?.id === ROTI_WARMER_ID) {
+    return 'first piece Rs 190; each additional piece Rs 180';
+  }
+
+  if (item.isSpecialOffer && item.priceBasis) {
+    return item.priceBasis;
+  }
+
+  return getProductPriceBasis(item.product, item);
+};
+
+const getItemPriceDescription = (item) => {
+  if (!item.isSpecialOffer && item.product?.id === ROTI_WARMER_ID) {
+    return 'First piece Rs 190; each additional piece Rs 180';
+  }
+
+  return `${formatPrice(getItemPrice(item))} ${getItemPriceBasis(item)}`;
+};
+
 const getItemLineTotal = (item) => {
   const quantity = Number(item.quantity) || 0;
 
@@ -161,16 +157,15 @@ const getItemLineTotal = (item) => {
     );
   }
 
+  if (!item.isSpecialOffer && item.product?.pairOffer) {
+    return getProductLineTotal(item.product, quantity);
+  }
+
   return getItemPrice(item) * quantity;
 };
 
-const getItemPriceDescription = (item) => {
-  if (!item.isSpecialOffer && item.product?.id === ROTI_WARMER_ID) {
-    return 'First piece Rs 190; each additional piece Rs 180';
-  }
-
-  return `${formatPrice(getItemPrice(item))} ${getItemPriceBasis(item)}`;
-};
+const getItemImage = (item) =>
+  item.image || item.product?.images?.[0] || '';
 
 const createOrderReference = () => {
   const now = new Date();
@@ -196,6 +191,7 @@ function CheckoutPage() {
     notes: ''
   });
 
+  const [paymentMethod, setPaymentMethod] = useState('');
   const [advancePaymentConfirmed, setAdvancePaymentConfirmed] =
     useState(false);
   const [error, setError] = useState('');
@@ -235,9 +231,10 @@ function CheckoutPage() {
     (item) => item.isSpecialOffer && item.requiresAdvancePayment
   );
 
-  const subtotal = cartItems.reduce((total, item) => {
-    return total + getItemLineTotal(item);
-  }, 0);
+  const subtotal = cartItems.reduce(
+    (total, item) => total + getItemLineTotal(item),
+    0
+  );
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -247,9 +244,7 @@ function CheckoutPage() {
       [name]: value
     }));
 
-    if (name === 'city') {
-      setError('');
-    }
+    if (name === 'city') setError('');
   };
 
   const handleSubmit = async (event) => {
@@ -276,6 +271,11 @@ function CheckoutPage() {
       return;
     }
 
+    if (!paymentMethod) {
+      setError('Please select your preferred payment method.');
+      return;
+    }
+
     if (cartItems.length === 0) {
       setError('Your cart is empty.');
       return;
@@ -294,23 +294,34 @@ function CheckoutPage() {
       return;
     }
 
+    if (hasBusinessOffer && paymentMethod !== 'advance') {
+      setError(
+        'Special business offers require full advance payment before dispatch. Please select bank transfer.'
+      );
+      return;
+    }
+
     if (hasBusinessOffer && !advancePaymentConfirmed) {
       setError(
-        'Please confirm that you understand the advance-payment and dispatch terms for business offers.'
+        'Please confirm that you understand the advance-payment terms for the special business offer.'
       );
       return;
     }
 
     const reference = createOrderReference();
+    const isAdvancePayment = paymentMethod === 'advance';
+
+    const paymentMethodText = isAdvancePayment
+      ? 'Bank transfer — full advance payment required before dispatch'
+      : 'Cash on Delivery requested — subject to VAULT KHAZANA confirmation and own/trusted rider availability';
 
     const orderDetails = cartItems
       .map((item, index) => {
         const quantity = Number(item.quantity) || 0;
         const lineTotal = getItemLineTotal(item);
-        const name = getItemName(item);
 
         const details = [
-          `${index + 1}. ${name}`,
+          `${index + 1}. ${getItemName(item)}`,
           item.variantLabel
             ? `Selected option: ${item.variantLabel}`
             : null,
@@ -331,16 +342,15 @@ function CheckoutPage() {
       })
       .join('\n');
 
-    const paymentMethod =
-      'Bank transfer — full advance payment for products required before dispatch';
-
     const orderNotes = [
       formData.notes.trim(),
-      'Order submitted online. Full payment for products must be received and verified before dispatch. Shipping arrangements will be confirmed separately.',
-      PAYMENT_DEADLINE_TEXT,
-      PAYMENT_REFERENCE_TEXT,
-      PAYMENT_VERIFICATION_TEXT,
-      PAYMENT_EXPIRY_TEXT,
+      isAdvancePayment
+        ? 'Customer selected bank transfer. Full product payment must be received and verified before dispatch. Delivery arrangements and charges will be confirmed separately.'
+        : 'Customer requested Cash on Delivery. COD is NOT confirmed by this order submission. VAULT KHAZANA must first confirm address eligibility and availability of its own or trusted rider. If third-party dispatch is required, advance payment will be requested before dispatch.',
+      isAdvancePayment ? PAYMENT_DEADLINE_TEXT : '',
+      isAdvancePayment ? PAYMENT_REFERENCE_TEXT : '',
+      isAdvancePayment ? PAYMENT_VERIFICATION_TEXT : '',
+      isAdvancePayment ? PAYMENT_EXPIRY_TEXT : '',
       hasBusinessOffer
         ? 'Customer confirmed the special business-offer advance-payment terms.'
         : ''
@@ -354,21 +364,21 @@ function CheckoutPage() {
       timeZone: 'Asia/Karachi'
     });
 
-    const receiptItems = cartItems.map((item) => {
-      return {
-        name: getItemName(item),
-        variantLabel: item.variantLabel || '',
-        quantity: Number(item.quantity) || 0,
-        unitLabel: getItemUnitLabel(item),
-        priceBasis: getItemPriceDescription(item),
-        unitPrice: getItemPrice(item),
-        lineTotal: getItemLineTotal(item)
-      };
-    });
+    const receiptItems = cartItems.map((item) => ({
+      name: getItemName(item),
+      variantLabel: item.variantLabel || '',
+      quantity: Number(item.quantity) || 0,
+      unitLabel: getItemUnitLabel(item),
+      priceBasis: getItemPriceDescription(item),
+      lineTotal: getItemLineTotal(item)
+    }));
 
     const receiptSnapshot = {
       reference,
       orderDate,
+      paymentMethod,
+      paymentMethodText,
+      isAdvancePayment,
       customer: {
         fullName: formData.fullName.trim(),
         phone: formData.phone.trim(),
@@ -389,7 +399,7 @@ function CheckoutPage() {
       email: formData.email.trim(),
       city: formData.city.trim(),
       address: formData.address.trim(),
-      payment_method: paymentMethod,
+      payment_method: paymentMethodText,
       order_reference: reference,
       order_subtotal: formatPrice(subtotal),
       order_details: orderDetails,
@@ -423,7 +433,7 @@ function CheckoutPage() {
     } catch (submissionError) {
       setError(
         submissionError.message ||
-          'Unable to submit your order. Please try again.'
+        'Unable to submit your order. Please try again.'
       );
     } finally {
       setIsSubmitting(false);
@@ -435,11 +445,11 @@ function CheckoutPage() {
 
     const lines = [
       'VAULT KHAZANA',
-      'ORDER SUMMARY & PAYMENT REQUEST',
+      'ORDER SUMMARY',
       '',
       `Order Reference: ${receiptData.reference}`,
       `Order Date: ${receiptData.orderDate}`,
-      'Order Status: AWAITING FULL PAYMENT',
+      `Payment Method: ${receiptData.paymentMethodText}`,
       '',
       'CUSTOMER DETAILS',
       `Name: ${receiptData.customer.fullName}`,
@@ -451,35 +461,43 @@ function CheckoutPage() {
       `Address: ${receiptData.customer.address}`,
       '',
       'ORDERED PRODUCTS',
-      ...receiptData.items.flatMap((item, index) =>
-        [
-          `${index + 1}. ${item.name}`,
-          item.variantLabel ? `   Option: ${item.variantLabel}` : '',
-          `   Quantity: ${formatQuantity(item.quantity, item.unitLabel)}`,
-          `   Price: ${item.priceBasis}`,
-          `   Line total: ${formatPrice(item.lineTotal)}`
-        ].filter(Boolean)
-      ),
+      ...receiptData.items.flatMap((item, index) => [
+        `${index + 1}. ${item.name}`,
+        item.variantLabel ? `   Option: ${item.variantLabel}` : '',
+        `   Quantity: ${formatQuantity(item.quantity, item.unitLabel)}`,
+        `   Price: ${item.priceBasis}`,
+        `   Line total: ${formatPrice(item.lineTotal)}`
+      ].filter(Boolean)),
       '',
       `PRODUCT SUBTOTAL: ${formatPrice(receiptData.subtotal)}`,
       '',
-      'BANK TRANSFER PAYMENT DETAILS',
-      'Bank: Meezan Bank Limited',
-      'Account Title: Raja Imran Yousaf',
-      'IBAN: PK76MEZN0003360111492134',
-      `Amount Payable: ${formatPrice(receiptData.subtotal)} (product subtotal; delivery charges confirmed separately)`,
+      receiptData.isAdvancePayment
+        ? 'BANK TRANSFER PAYMENT DETAILS'
+        : 'CASH ON DELIVERY REQUEST',
+      ...(receiptData.isAdvancePayment
+        ? [
+            'Bank: Meezan Bank Limited',
+            'Account Title: Raja Imran Yousaf',
+            'IBAN: PK76MEZN0003360111492134',
+            `Amount Payable: ${formatPrice(receiptData.subtotal)} (delivery charges confirmed separately)`,
+            '',
+            'IMPORTANT PAYMENT TERMS',
+            '1. Full payment for products is required before dispatch.',
+            '2. This is an order summary and payment request, not proof of payment.',
+            `3. ${PAYMENT_VERIFICATION_TEXT}`,
+            `4. ${PAYMENT_DEADLINE_TEXT}`,
+            `5. ${PAYMENT_REFERENCE_TEXT}`,
+            `6. ${PAYMENT_EXPIRY_TEXT}`,
+            '7. Products will be dispatched only after payment is verified and availability is confirmed.'
+          ]
+        : [
+            'COD has been requested but is NOT yet confirmed.',
+            'VAULT KHAZANA must confirm address eligibility and own/trusted rider availability.',
+            'If third-party dispatch is required, advance payment will be requested before dispatch.',
+            'Do not treat this order summary as confirmation of COD, dispatch or delivery.'
+          ]),
       '',
-      'IMPORTANT TERMS',
-      '1. Full payment for the products is required before dispatch.',
-      '2. This document is an order summary and payment request, not proof of payment.',
-      '3. Payment is confirmed only after VAULT KHAZANA verifies receipt of funds in its bank account.',
-      `4. ${PAYMENT_DEADLINE_TEXT}`,
-      `5. ${PAYMENT_REFERENCE_TEXT}`,
-      `6. ${PAYMENT_VERIFICATION_TEXT}`,
-      `7. ${PAYMENT_EXPIRY_TEXT}`,
-      '8. Products will be dispatched only after payment is verified and product availability is confirmed.',
-      '9. Shipping arrangements and delivery charges will be confirmed separately.',
-      '10. Order changes, cancellations and other issues are handled according to applicable VAULT KHAZANA policies and relevant consumer protection requirements.',
+      'Delivery arrangements and charges will be confirmed separately.',
       '',
       'VAULT KHAZANA — Packaging & Food-Service Supplies'
     ];
@@ -487,8 +505,6 @@ function CheckoutPage() {
     return lines.filter((line) => line !== '').join('\n');
   };
 
-  // Opens a direct chat with VAULT KHAZANA and prepares a short order message.
-  // The customer must review and send the message in WhatsApp.
   const handleShareReceipt = () => {
     if (!receiptData) return;
 
@@ -497,20 +513,26 @@ function CheckoutPage() {
       return `${index + 1}. ${item.name}${option} — ${formatQuantity(item.quantity, item.unitLabel)} — ${formatPrice(item.lineTotal)}`;
     });
 
+    const paymentMessage = receiptData.isAdvancePayment
+      ? 'I selected bank transfer and understand that full payment must be received and verified before dispatch.'
+      : 'I requested Cash on Delivery. I understand COD is not confirmed until VAULT KHAZANA checks my address and confirms own/trusted rider availability.';
+
     const message = [
       'Hello VAULT KHAZANA,',
       '',
       'I have submitted an order through your website.',
       `Order Reference: ${receiptData.reference}`,
       `Name: ${receiptData.customer.fullName}`,
+      `Phone: ${receiptData.customer.phone}`,
       '',
       'Items:',
       ...productLines,
       '',
       `Product Subtotal: ${formatPrice(receiptData.subtotal)}`,
+      `Payment preference: ${receiptData.paymentMethodText}`,
       '',
-      'Please confirm receipt of my order and advise me about delivery charges and shipping arrangements.',
-      'I understand that this order is awaiting full payment and that payment is confirmed only after the funds are received and verified.',
+      paymentMessage,
+      'Please confirm my order and advise me about delivery charges and arrangements.',
       '',
       'Thank you.'
     ].join('\n');
@@ -534,9 +556,8 @@ function CheckoutPage() {
             <h1>Your Order Summary</h1>
 
             <p className="checkout-success-text">
-              We have received your order request. This document is not proof
-              of payment. Please complete payment within 48 hours of receiving
-              this payment request.
+              Your order request has been received. VAULT KHAZANA will review
+              your order and confirm availability and delivery arrangements.
             </p>
           </section>
 
@@ -546,13 +567,17 @@ function CheckoutPage() {
           >
             <header className="checkout-receipt-header">
               <p className="checkout-eyebrow">VAULT KHAZANA</p>
-              <h2>Order Summary &amp; Payment Request</h2>
+              <h2>Order Summary</h2>
               <p>Packaging &amp; Food-Service Supplies</p>
             </header>
 
             <div className="checkout-receipt-status">
               <span>Order Status</span>
-              <strong>AWAITING FULL PAYMENT</strong>
+              <strong>
+                {receiptData.isAdvancePayment
+                  ? 'AWAITING ADVANCE PAYMENT'
+                  : 'COD REQUEST — PENDING CONFIRMATION'}
+              </strong>
             </div>
 
             <div className="checkout-receipt-meta">
@@ -569,27 +594,15 @@ function CheckoutPage() {
 
             <section className="checkout-receipt-section">
               <h3>Customer Details</h3>
-              <p>
-                <strong>Name:</strong> {receiptData.customer.fullName}
-              </p>
-              <p>
-                <strong>Mobile / WhatsApp:</strong>{' '}
-                {receiptData.customer.phone}
-              </p>
+              <p><strong>Name:</strong> {receiptData.customer.fullName}</p>
+              <p><strong>Mobile / WhatsApp:</strong> {receiptData.customer.phone}</p>
 
               {receiptData.customer.email && (
-                <p>
-                  <strong>Email:</strong> {receiptData.customer.email}
-                </p>
+                <p><strong>Email:</strong> {receiptData.customer.email}</p>
               )}
 
-              <p>
-                <strong>City:</strong> {receiptData.customer.city}
-              </p>
-              <p>
-                <strong>Delivery Address:</strong>{' '}
-                {receiptData.customer.address}
-              </p>
+              <p><strong>City:</strong> {receiptData.customer.city}</p>
+              <p><strong>Delivery Address:</strong> {receiptData.customer.address}</p>
             </section>
 
             <section className="checkout-receipt-section">
@@ -611,20 +624,10 @@ function CheckoutPage() {
                       <tr key={`${item.name}-${index}`}>
                         <td>
                           <strong>{item.name}</strong>
-
-                          {item.variantLabel && (
-                            <small>{item.variantLabel}</small>
-                          )}
+                          {item.variantLabel && <small>{item.variantLabel}</small>}
                         </td>
-
-                        <td>
-                          {formatQuantity(item.quantity, item.unitLabel)}
-                        </td>
-
-                        <td>
-                          <small>{item.priceBasis}</small>
-                        </td>
-
+                        <td>{formatQuantity(item.quantity, item.unitLabel)}</td>
+                        <td><small>{item.priceBasis}</small></td>
                         <td>{formatPrice(item.lineTotal)}</td>
                       </tr>
                     ))}
@@ -638,108 +641,84 @@ function CheckoutPage() {
               </div>
             </section>
 
-            <section className="checkout-receipt-section checkout-receipt-bank-details">
-              <h3>Bank Transfer Payment Details</h3>
-              <p>
-                <strong>Bank:</strong> Meezan Bank Limited
-              </p>
-              <p>
-                <strong>Account Title:</strong> Raja Imran Yousaf
-              </p>
-              <p>
-                <strong>IBAN:</strong> PK76MEZN0003360111492134
-              </p>
-              <p>
-                <strong>Amount Payable:</strong>{' '}
-                {formatPrice(receiptData.subtotal)}{' '}
-                <small>
-                  (product subtotal; delivery charges confirmed separately)
-                </small>
-              </p>
-              <p>
-                Please verify the account title before transferring. Your
-                order remains awaiting full payment until VAULT KHAZANA
-                verifies receipt of funds.
-              </p>
-              <p>
-                <strong>Payment deadline:</strong> Complete the bank transfer
-                within 48 hours of receiving this payment request.
-              </p>
-              <p>
-                <strong>Transfer reference:</strong> Include your Order
-                Reference in the bank transfer reference or notes field, where
-                available. If your banking app does not provide this field, you
-                may share the transaction receipt.
-              </p>
-              <p>
-                A transaction receipt or screenshot alone is not confirmation
-                of payment. Payment is confirmed only after the funds are
-                verified in VAULT KHAZANA's bank account.
-              </p>
-              <p>{PAYMENT_EXPIRY_TEXT}</p>
+            <section className="checkout-receipt-section">
+              <h3>Selected Payment Method</h3>
+              <p>{receiptData.paymentMethodText}</p>
+
+              {receiptData.isAdvancePayment ? (
+                <div className="checkout-receipt-bank-details">
+                  <h3>Bank Transfer Payment Details</h3>
+                  <p><strong>Bank:</strong> Meezan Bank Limited</p>
+                  <p><strong>Account Title:</strong> Raja Imran Yousaf</p>
+                  <p><strong>IBAN:</strong> PK76MEZN0003360111492134</p>
+                  <p>
+                    <strong>Amount Payable:</strong>{' '}
+                    {formatPrice(receiptData.subtotal)}
+                    {' '}(product subtotal; delivery charges confirmed separately)
+                  </p>
+                  <p>
+                    Please verify the account title before transferring.
+                    Your order remains awaiting payment until VAULT KHAZANA
+                    verifies receipt of funds.
+                  </p>
+                  <p>{PAYMENT_DEADLINE_TEXT}</p>
+                  <p>{PAYMENT_REFERENCE_TEXT}</p>
+                  <p>{PAYMENT_VERIFICATION_TEXT}</p>
+                  <p>{PAYMENT_EXPIRY_TEXT}</p>
+                </div>
+              ) : (
+                <p>
+                  Your COD request is not yet confirmed. It depends on your
+                  address, eligibility and the availability of our own or
+                  trusted rider. If third-party dispatch is required, advance
+                  payment will be requested before dispatch.
+                </p>
+              )}
             </section>
 
             <section className="checkout-receipt-section checkout-receipt-terms">
               <h3>Important Terms &amp; Conditions</h3>
-
               <ol>
                 <li>
-                  <strong>Advance payment:</strong> Full payment for the
-                  products is required before dispatch.
+                  This document confirms receipt of an order request. It is
+                  not proof of payment, dispatch or delivery.
                 </li>
-
                 <li>
-                  <strong>Payment verification:</strong> Placing an order or
-                  receiving this document does not mean payment has been
-                  received. Payment is confirmed separately by VAULT KHAZANA
-                  after funds are verified in its bank account.
+                  Product availability and delivery arrangements are subject
+                  to confirmation by VAULT KHAZANA.
                 </li>
-
+                {receiptData.isAdvancePayment ? (
+                  <>
+                    <li>
+                      Full product payment must be received and verified
+                      before dispatch.
+                    </li>
+                    <li>
+                      Bank-transfer payment should be completed within
+                      48 hours of receiving the payment request.
+                    </li>
+                  </>
+                ) : (
+                  <li>
+                    COD is only a request at this stage. VAULT KHAZANA must
+                    confirm eligibility and own/trusted rider availability.
+                    Third-party dispatch requires advance payment.
+                  </li>
+                )}
                 <li>
-                  <strong>Payment deadline:</strong> Bank-transfer payment
-                  must be completed within 48 hours of the customer receiving
-                  this payment request.
+                  Delivery charges and arrangements will be confirmed
+                  separately before dispatch.
                 </li>
-
                 <li>
-                  <strong>Transfer reference:</strong> Include the Order
-                  Reference in the bank transfer reference or notes field,
-                  where available. If unavailable, the customer may share the
-                  transaction receipt. A screenshot or receipt alone is not
-                  proof that funds have been received.
-                </li>
-
-                <li>
-                  <strong>Late payment:</strong> If payment is not received
-                  within 48 hours, VAULT KHAZANA may contact the customer to
-                  confirm whether they still wish to proceed before taking
-                  cancellation action, subject to applicable policies and
+                  Changes, cancellations and refunds are handled according
+                  to VAULT KHAZANA's applicable policies and relevant
                   consumer protection requirements.
-                </li>
-
-                <li>
-                  <strong>Dispatch:</strong> Products will be dispatched only
-                  after full product payment is verified and product
-                  availability is confirmed.
-                </li>
-
-                <li>
-                  <strong>Shipping arrangements:</strong> Shipping availability,
-                  arrangements and delivery charges will be confirmed
-                  separately with the customer.
-                </li>
-
-                <li>
-                  <strong>Order changes:</strong> Changes, cancellations,
-                  refunds and other order issues are handled according to
-                  VAULT KHAZANA's applicable policies and relevant consumer
-                  protection requirements.
                 </li>
               </ol>
 
               <p className="checkout-receipt-disclaimer">
-                This document records the products requested and their product
-                cost only. It is not proof of payment, dispatch or delivery.
+                This document records the products requested and their
+                product cost only. Delivery charges are separate.
               </p>
             </section>
 
@@ -770,9 +749,8 @@ function CheckoutPage() {
             </Link>
 
             <p className="checkout-whatsapp-note">
-              WhatsApp will open with a prepared message to VAULT KHAZANA.
-              Please tap Send to contact us. Your website order has already
-              been submitted.
+              WhatsApp will open with a prepared message. Please review it
+              and tap Send to contact VAULT KHAZANA.
             </p>
           </div>
         </div>
@@ -787,11 +765,7 @@ function CheckoutPage() {
           <section className="checkout-empty">
             <p className="checkout-eyebrow">Checkout</p>
             <h1>Your Cart Is Empty</h1>
-
-            <p>
-              Add some products to your cart before proceeding to checkout.
-            </p>
-
+            <p>Add some products to your cart before proceeding to checkout.</p>
             <Link to="/" className="checkout-primary-button">
               Continue Shopping
             </Link>
@@ -808,9 +782,8 @@ function CheckoutPage() {
           <p className="checkout-eyebrow">Secure Checkout</p>
           <h1>Complete Your Order</h1>
           <p>
-            Enter your details to submit your order request. Full product
-            payment is required before dispatch. For bank transfers, payment
-            must be completed within 48 hours of receiving the payment request.
+            Enter your details and select your preferred payment method.
+            All orders and delivery arrangements are subject to confirmation.
           </p>
         </div>
 
@@ -934,10 +907,11 @@ function CheckoutPage() {
 
               {hasBusinessOffer && (
                 <div className="checkout-business-terms">
-                  <h3>Business Offer Terms</h3>
+                  <h3>Special Business Offer Terms</h3>
                   <p>
-                    Full payment for these business offers is required before
-                    dispatch. Shipping arrangements will be confirmed separately.
+                    This offer requires full advance payment before dispatch.
+                    COD is not available for this offer. Shipping arrangements
+                    and charges will be confirmed separately.
                   </p>
 
                   <label className="checkout-business-confirmation">
@@ -949,8 +923,8 @@ function CheckoutPage() {
                       }
                     />
                     <span>
-                      I understand and accept the advance-payment and dispatch
-                      terms for these business offers.
+                      I understand and accept the advance-payment and
+                      dispatch terms for this special offer.
                     </span>
                   </label>
                 </div>
@@ -1015,24 +989,55 @@ function CheckoutPage() {
 
             <div className="checkout-payment">
               <div className="checkout-payment-header">
-                <span>Payment Terms</span>
+                <span>Choose Payment Method</span>
               </div>
 
-              <div className="checkout-payment-option">
-                <span aria-hidden="true">✓</span>
+              {!hasBusinessOffer && (
+                <label className="checkout-payment-option">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="cod"
+                    checked={paymentMethod === 'cod'}
+                    onChange={(event) => setPaymentMethod(event.target.value)}
+                  />
+                  <span>
+                    <strong>Request Cash on Delivery (COD)</strong>
+                    <small>
+                      Available only when your address is eligible and our
+                      own or trusted rider is available. COD is not confirmed
+                      until VAULT KHAZANA approves your request. If third-party
+                      dispatch is needed, advance payment will be required.
+                    </small>
+                  </span>
+                </label>
+              )}
+
+              <label className="checkout-payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="advance"
+                  checked={paymentMethod === 'advance'}
+                  onChange={(event) => setPaymentMethod(event.target.value)}
+                />
                 <span>
-                  <strong>Full Advance Payment</strong>
+                  <strong>Bank Transfer — Full Advance Payment</strong>
                   <small>
-                    Full payment for the products is required and must be
-                    verified before dispatch. Complete bank-transfer payment
-                    within 48 hours of receiving the payment request. Include
-                    your Order Reference in the transfer reference field where
-                    available. A transfer receipt alone does not confirm
-                    payment. Payment instructions and shipping arrangements
-                    will be confirmed with you.
+                    Full payment for products is required and must be verified
+                    before dispatch. Payment instructions will appear after
+                    you submit your order. Complete payment within 48 hours
+                    of receiving the payment request.
                   </small>
                 </span>
-              </div>
+              </label>
+
+              {hasBusinessOffer && (
+                <p className="checkout-payment-note">
+                  A special business offer is in your cart. Bank transfer
+                  advance payment is required for this order.
+                </p>
+              )}
             </div>
 
             <div className="checkout-totals">
