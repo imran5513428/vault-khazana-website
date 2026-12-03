@@ -1,9 +1,10 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './shipping-policy.css';
 
 function TermsOfServicePage() {
-  const lastUpdated = '21 October 2026';
+  const lastUpdated = '3 December 2026';
 
   const contactMessage = encodeURIComponent(
     'Hello VAULT KHAZANA, I have a question about your terms of service or an order. Could you please help me?'
@@ -216,9 +217,9 @@ function TermsOfServicePage() {
 
           <p>
             For further details, please read our{' '}
-            <a href="#/shipping-policy">
+            <Link to="/shipping-policy">
               Delivery &amp; Shipping Policy
-            </a>.
+            </Link>.
           </p>
         </section>
 
@@ -281,23 +282,32 @@ function TermsOfServicePage() {
           <h2>8. Custom Packaging and Business Services</h2>
 
           <p>
-            Custom packaging, printing and branding services
-            may require separate discussions, quotations,
-            design approval, production timelines and payment
-            arrangements.
+            VAULT KHAZANA can help customers explore custom
+            packaging, printing and branding requirements.
+            Printing and branding production is arranged through
+            an independent printing partner in Islamabad.
           </p>
 
           <p>
-            Production will proceed according to the
-            specifications and terms agreed with the customer.
+            The printing partner reviews the customer's
+            requirements, provides the quotation and handles
+            payment directly with the customer. VAULT KHAZANA
+            does not collect payment on behalf of the printing
+            partner.
+          </p>
+
+          <p>
+            Custom printing services may require separate
+            discussions, quotations, design approval, production
+            timelines and payment arrangements.
+          </p>
+
+          <p>
             Customers should carefully review and approve
             artwork, text, sizes, quantities and other
-            specifications before production begins.
-          </p>
-
-          <p>
-            Custom-service pricing and arrangements will be
-            confirmed separately before the work proceeds.
+            specifications before production begins. Production
+            will proceed according to the specifications and
+            terms agreed directly with the printing partner.
           </p>
         </section>
 
@@ -345,9 +355,12 @@ function TermsOfServicePage() {
           <p>
             We use customer information to confirm orders,
             arrange deliveries, respond to enquiries and
-            operate our services. Please read our Privacy
-            Policy for further information about how
-            information is handled.
+            operate our services. Please read our{' '}
+            <Link to="/privacy-policy">
+              Privacy Policy
+            </Link>{' '}
+            for further information about how information
+            is handled.
           </p>
         </section>
 
