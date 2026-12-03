@@ -1,7 +1,11 @@
+
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
-import { getProductById } from '../data/products';
+import {
+  getProductById,
+  getProductLineTotal
+} from '../data/products';
 import '../styles/cart.css';
 
 const BAG_OPTIONS = [
@@ -12,11 +16,12 @@ const BAG_OPTIONS = [
 ];
 
 const ROTI_WARMER_ID = 'insulated-roti-chapati-warmer';
-const ROTI_WARMER_FIRST_PRICE = 190;
-const ROTI_WARMER_ADDITIONAL_PRICE = 180;
 
 function formatPrice(value) {
-  return Math.round(Number(value) || 0).toLocaleString('en-PK');
+  return Number(value || 0).toLocaleString('en-PK', {
+    minimumFractionDigits: Number.isInteger(Number(value)) ? 0 : 2,
+    maximumFractionDigits: 2
+  });
 }
 
 function getItemName(item) {
@@ -25,215 +30,212 @@ function getItemName(item) {
     : item.product?.name || 'Product';
 }
 
+function getVariant(item) {
+  if (!item?.product?.variants || !item.variantKey) return null;
+
+  return item.product.variants.find(
+    (variant) => variant.id === item.variantKey
+  ) || null;
+}
+
+function getSellingUnit(item) {
+  if (item.isSpecialOffer) {
+    return item.sellingUnit || 'piece';
+  }
+
+  const variant = getVariant(item);
+
+  return variant?.orderQuantity ||
+    item.sellingUnit ||
+    item.product?.sellingUnit ||
+    'piece';
+}
+
 function getPackSize(product) {
   if (product?.packSize) return product.packSize;
 
-  const packText = String(product?.pack || '');
-  const match = packText.match(/(\d+)\s*pieces?/i);
+  const match = String(product?.pack || '').match(/(\d+)\s*pieces?/i);
 
   return match ? Number(match[1]) : null;
 }
 
-function getSellingUnit(item) {
-  return item.sellingUnit || item.product?.sellingUnit || 'piece';
-}
-
 function getUnitLabel(item) {
-  const sellingUnit = getSellingUnit(item);
+  const unit = getSellingUnit(item);
 
-  if (sellingUnit === 'pack') return 'packs';
-  if (sellingUnit === 'kg') return 'kg';
-  if (sellingUnit === 'carton') return 'cartons';
-  if (sellingUnit === 'roll') return 'rolls';
-  if (sellingUnit === 'set') return 'sets';
+  if (unit === 'kg') return 'kg';
+  if (unit === 'pack') return 'packs';
+  if (unit === 'carton') return 'cartons';
+  if (unit === 'roll') return 'rolls';
+  if (unit === 'set') return 'sets';
+  if (unit === 'pair') return 'pairs';
+
+  if (/^\d+(?:\.\d+)?\s*(?:g|kg)$/i.test(unit)) {
+    return `${unit.replace(/\s/g, '')} packs`;
+  }
 
   return 'pieces';
 }
 
 function getQuantityUnit(item, quantity) {
-  const sellingUnit = getSellingUnit(item);
+  const unit = getSellingUnit(item);
   const singular = Number(quantity) === 1;
 
-  if (sellingUnit === 'kg') return 'kg';
-  if (sellingUnit === 'pack') return singular ? 'pack' : 'packs';
-  if (sellingUnit === 'carton') return singular ? 'carton' : 'cartons';
-  if (sellingUnit === 'roll') return singular ? 'roll' : 'rolls';
-  if (sellingUnit === 'set') return singular ? 'set' : 'sets';
+  if (unit === 'kg') return 'kg';
+  if (unit === 'pack') return singular ? 'pack' : 'packs';
+  if (unit === 'carton') return singular ? 'carton' : 'cartons';
+  if (unit === 'roll') return singular ? 'roll' : 'rolls';
+  if (unit === 'set') return singular ? 'set' : 'sets';
+  if (unit === 'pair') return singular ? 'pair' : 'pairs';
+
+  if (/^\d+(?:\.\d+)?\s*(?:g|kg)$/i.test(unit)) {
+    return `${unit.replace(/\s/g, '')} ${singular ? 'pack' : 'packs'}`;
+  }
 
   return singular ? 'piece' : 'pieces';
 }
 
-function getPriceBasis(item) {
-  const price = Number(
-    item.pricePerUnit ?? item.product?.pricePerUnit ?? item.product?.price
-  ) || 0;
-
+function getPrice(item) {
   if (item.isSpecialOffer) {
-    if (item.priceBasis) {
-      return `Rs ${formatPrice(price)} ${item.priceBasis}`;
-    }
-
-    return `Rs ${formatPrice(price)} per ${item.sellingUnit || 'unit'}`;
+    return Number(item.pricePerUnit) || 0;
   }
 
+  return Number(
+    item.pricePerUnit ??
+    getVariant(item)?.pricePerUnit ??
+    getVariant(item)?.price ??
+    item.product?.pricePerUnit ??
+    item.product?.price
+  ) || 0;
+}
+
+function getPriceBasis(item) {
+  const price = getPrice(item);
+  const unit = getSellingUnit(item);
   const product = item.product;
-  const sellingUnit = getSellingUnit(item);
   const packSize = getPackSize(product);
 
-  if (product?.id === ROTI_WARMER_ID) {
+  if (item.isSpecialOffer && item.priceBasis) {
+    return `Rs ${formatPrice(price)} ${item.priceBasis}`;
+  }
+
+  if (!item.isSpecialOffer && product?.pairOffer) {
     return 'First piece Rs 190 · Each additional piece Rs 180';
   }
 
-  if (sellingUnit === 'roll') {
-    return `Rs ${formatPrice(price)} / roll`;
-  }
-
-  if (sellingUnit === 'pack') {
+  if (unit === 'kg') return `Rs ${formatPrice(price)} / kg`;
+  if (unit === 'pack') {
     return packSize
       ? `Rs ${formatPrice(price)} / pack of ${packSize} pieces`
       : `Rs ${formatPrice(price)} / pack`;
   }
+  if (unit === 'carton') return `Rs ${formatPrice(price)} / carton`;
+  if (unit === 'roll') return `Rs ${formatPrice(price)} / roll`;
+  if (unit === 'set') return `Rs ${formatPrice(price)} / set`;
+  if (unit === 'pair') return `Rs ${formatPrice(price)} / pair`;
 
-  if (sellingUnit === 'set') {
-    return `Rs ${formatPrice(price)} / ${
-      product?.pack ? `set of ${product.pack}` : 'set'
-    }`;
-  }
-
-  if (sellingUnit === 'kg') {
-    return `Rs ${formatPrice(price)} / kg`;
-  }
-
-  if (sellingUnit === 'carton') {
-    return `Rs ${formatPrice(price)} / carton`;
+  if (/^\d+(?:\.\d+)?\s*(?:g|kg)$/i.test(unit)) {
+    return `Rs ${formatPrice(price)} / ${unit.replace(/\s/g, '')} pack`;
   }
 
   return `Rs ${formatPrice(price)} / piece`;
 }
 
-/**
- * Calculates the cart line total.
- * The special first-piece/additional-piece pricing applies only
- * to the Insulated Roti & Chapati Warmer.
- * All other products keep their existing pricing behaviour.
- */
 function getItemSubtotal(item, quantity) {
   const qty = Number(quantity) || 0;
 
   if (qty <= 0) return 0;
 
-  if (
-    !item.isSpecialOffer &&
-    item.product?.id === ROTI_WARMER_ID
-  ) {
-    return (
-      ROTI_WARMER_FIRST_PRICE +
-      (qty - 1) * ROTI_WARMER_ADDITIONAL_PRICE
-    );
-  }
-
-  const pricePerUnit = item.isSpecialOffer
-    ? Number(item.pricePerUnit) || 0
-    : Number(
-        item.pricePerUnit ??
-          item.product?.pricePerUnit ??
-          item.product?.price
-      ) || 0;
-
-  return pricePerUnit * qty;
-}
-
-function getQuantityDescription(item) {
   if (item.isSpecialOffer) {
-    if (item.sellingUnit === 'carton') {
-      return 'Sold by the carton';
-    }
-
-    if (item.sellingUnit === 'kg') {
-      return 'Sold by the kilogram';
-    }
-
-    return item.variantLabel || 'Special offer';
+    return (Number(item.pricePerUnit) || 0) * qty;
   }
 
-  const product = item.product;
-  const sellingUnit = getSellingUnit(item);
-  const moq = Number(product?.moq) || 1;
-  const step = Number(product?.step) || 1;
-  const packSize = getPackSize(product);
-  const minimumUnit = getQuantityUnit(item, moq);
-
-  if (product?.id === ROTI_WARMER_ID) {
-    return 'First piece Rs 190; each additional piece Rs 180. Minimum 1 piece.';
+  if (item.product?.pairOffer) {
+    return getProductLineTotal(item.product, qty);
   }
 
-  if (sellingUnit === 'roll') {
-    return `Sold by the roll · Minimum ${moq} ${minimumUnit}`;
-  }
-
-  if (sellingUnit === 'pack') {
-    return packSize
-      ? `1 pack = ${packSize} pieces`
-      : `Minimum ${moq} ${minimumUnit}`;
-  }
-
-  if (sellingUnit === 'set') {
-    return `Sold as ${
-      product?.pack ? `a set of ${product.pack}` : 'a set'
-    } · Minimum ${moq} ${minimumUnit}`;
-  }
-
-  if (sellingUnit === 'kg') {
-    return `Minimum ${moq} kg`;
-  }
-
-  if (sellingUnit === 'carton') {
-    return `Sold by the carton · Minimum ${moq} ${minimumUnit}`;
-  }
-
-  if (step > 1) {
-    return `Minimum ${moq} ${minimumUnit} • Add in quantities of ${step}`;
-  }
-
-  return `Minimum ${moq} ${minimumUnit}`;
+  return getPrice(item) * qty;
 }
 
 function getItemRules(item) {
-  if (item.isSpecialOffer) {
-    return {
-      moq: Number(item.moq) || 1,
-      step: Number(item.step) || 1,
-      sellingUnit: item.sellingUnit || 'piece'
-    };
-  }
+  const product = item.product;
 
   return {
-    moq: Number(item.product?.moq) || 1,
-    step: Number(item.product?.step) || 1,
-    sellingUnit: getSellingUnit(item)
+    moq: Number(item.isSpecialOffer ? item.moq : product?.moq) || 1,
+    step: Number(item.isSpecialOffer ? item.step : product?.step) || 1
   };
 }
 
 function validateQuantity(quantity, item) {
   const rules = getItemRules(item);
   const value = Number(quantity);
+  const unit = getQuantityUnit(item, rules.moq);
 
   if (!Number.isFinite(value) || !Number.isInteger(value)) {
     return 'Please enter a valid whole-number quantity.';
   }
-
-  const unit = getQuantityUnit(item, rules.moq);
 
   if (value < rules.moq) {
     return `Minimum order is ${rules.moq} ${unit}.`;
   }
 
   if ((value - rules.moq) % rules.step !== 0) {
-    const stepUnit = getQuantityUnit(item, rules.step);
-    return `Quantity must increase in steps of ${rules.step} ${stepUnit}.`;
+    return `Quantity must increase in steps of ${rules.step} ${getQuantityUnit(item, rules.step)}.`;
   }
 
   return '';
+}
+
+function getQuantityDescription(item) {
+  const unit = getSellingUnit(item);
+  const rules = getItemRules(item);
+  const minimum = getQuantityUnit(item, rules.moq);
+
+  if (item.isSpecialOffer) {
+    if (unit === 'kg') return 'Sold by the kilogram';
+    if (unit === 'carton') return 'Sold by the carton';
+    return item.variantLabel || 'Special offer';
+  }
+
+  if (item.product?.pairOffer) {
+    return 'Sold by the pair or individual piece as listed · Minimum 1 piece';
+  }
+
+  if (unit === 'pack') {
+    const size = getPackSize(item.product);
+    return size
+      ? `1 pack = ${size} pieces`
+      : `Minimum ${rules.moq} ${minimum}`;
+  }
+
+  if (unit === 'pair') {
+    return `Sold as a pair · Minimum ${rules.moq} ${minimum}`;
+  }
+
+  if (unit === 'kg') {
+    return `Minimum ${rules.moq} kg`;
+  }
+
+  if (unit === 'carton') {
+    return `Sold by the carton · Minimum ${rules.moq} ${minimum}`;
+  }
+
+  if (unit === 'roll') {
+    return `Sold by the roll · Minimum ${rules.moq} ${minimum}`;
+  }
+
+  if (unit === 'set') {
+    return `Sold as a set · Minimum ${rules.moq} ${minimum}`;
+  }
+
+  if (/^\d+(?:\.\d+)?\s*(?:g|kg)$/i.test(unit)) {
+    return `Sold in ${unit.replace(/\s/g, '')} packs · Minimum ${rules.moq} ${minimum}`;
+  }
+
+  if (rules.step > 1) {
+    return `Minimum ${rules.moq} ${minimum} · Add in quantities of ${rules.step}`;
+  }
+
+  return `Minimum ${rules.moq} ${minimum}`;
 }
 
 function CartPage() {
@@ -242,9 +244,6 @@ function CartPage() {
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const addOfferToCart = useCartStore((state) => state.addOfferToCart);
   const clearCart = useCartStore((state) => state.clearCart);
-  const getQuantityError = useCartStore(
-    (state) => state.getQuantityError
-  );
 
   const [draftQuantities, setDraftQuantities] = useState({});
   const [quantityErrors, setQuantityErrors] = useState({});
@@ -258,17 +257,11 @@ function CartPage() {
 
       if (!product) return null;
 
-      const completeItem = {
-        ...item,
-        product
-      };
+      const completeItem = { ...item, product };
 
       return {
         ...completeItem,
-        subtotal: getItemSubtotal(
-          { ...completeItem, product },
-          item.quantity
-        )
+        subtotal: getItemSubtotal(completeItem, item.quantity)
       };
     })
     .filter(Boolean);
@@ -278,24 +271,15 @@ function CartPage() {
     0
   );
 
-  // This creates a WhatsApp draft only; it does not place an order.
+  const getItemKey = (item) => item.lineId || item.productId;
+
   const whatsappCartMessage = [
     'Hello VAULT KHAZANA, I have a question about my cart:',
     '',
     ...cartItemsWithDetails.map((item, index) => {
-      const itemName = getItemName(item);
-      const option = item.variantLabel
-        ? ` — ${item.variantLabel}`
-        : '';
-      const quantityUnit = getQuantityUnit(item, item.quantity);
+      const option = item.variantLabel ? ` — ${item.variantLabel}` : '';
 
-      const pricingNote =
-        !item.isSpecialOffer &&
-        item.product?.id === ROTI_WARMER_ID
-          ? ' | First piece Rs 190; each additional piece Rs 180'
-          : '';
-
-      return `${index + 1}. ${itemName}${option} | Quantity: ${item.quantity} ${quantityUnit}${pricingNote} | Subtotal: Rs ${formatPrice(item.subtotal)}`;
+      return `${index + 1}. ${getItemName(item)}${option} | Quantity: ${item.quantity} ${getQuantityUnit(item, item.quantity)} | Subtotal: Rs ${formatPrice(item.subtotal)}`;
     }),
     '',
     `Subtotal before delivery: Rs ${formatPrice(cartTotal)}`,
@@ -305,18 +289,27 @@ function CartPage() {
   const whatsappCartUrl =
     `https://wa.me/923335513428?text=${encodeURIComponent(whatsappCartMessage)}`;
 
-  const getItemKey = (item) => item.lineId || item.productId;
+  const setItemError = (key, message) => {
+    setQuantityErrors((current) => ({
+      ...current,
+      [key]: message
+    }));
+  };
 
-  const getItemQuantityError = (item, quantity) => {
-    if (item.isSpecialOffer) {
-      return validateQuantity(quantity, item);
-    }
+  const clearItemError = (key) => {
+    setQuantityErrors((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+  };
 
-    return getQuantityError(
-      item.productId,
-      quantity,
-      item.variantKey || null
-    );
+  const clearDraft = (key) => {
+    setDraftQuantities((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
   };
 
   const handleQuantityChange = (item, value) => {
@@ -328,135 +321,85 @@ function CartPage() {
     }));
 
     if (value === '') {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: 'Please enter a quantity.'
-      }));
+      setItemError(key, 'Please enter a quantity.');
       return;
     }
 
-    const error = getItemQuantityError(item, Number(value));
+    const error = validateQuantity(value, item);
 
     if (error) {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: error
-      }));
+      setItemError(key, error);
       return;
     }
 
-    const updated = updateQuantity(key, Number(value));
-
-    if (!updated) {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: 'Unable to update this quantity. Please try again.'
-      }));
+    if (!updateQuantity(key, Number(value))) {
+      setItemError(key, 'Unable to update this quantity. Please try again.');
       return;
     }
 
-    setQuantityErrors((current) => {
-      const next = { ...current };
-      delete next[key];
-      return next;
-    });
-
-    setDraftQuantities((current) => {
-      const next = { ...current };
-      delete next[key];
-      return next;
-    });
+    clearItemError(key);
+    clearDraft(key);
   };
 
   const handleQuantityBlur = (item) => {
     const key = getItemKey(item);
-    const draftValue = draftQuantities[key];
+    const draft = draftQuantities[key];
 
-    if (draftValue === undefined) return;
+    if (draft === undefined) return;
 
-    if (draftValue === '') {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: 'Please enter a quantity.'
-      }));
+    if (draft === '') {
+      setItemError(key, 'Please enter a quantity.');
       return;
     }
 
-    const error = getItemQuantityError(item, Number(draftValue));
+    const error = validateQuantity(draft, item);
 
     if (error) {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: error
-      }));
-
-      setDraftQuantities((current) => {
-        const next = { ...current };
-        delete next[key];
-        return next;
-      });
-
+      setItemError(key, error);
+      clearDraft(key);
       return;
     }
 
-    const updated = updateQuantity(key, Number(draftValue));
-
-    if (!updated) {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: 'Unable to update this quantity. Please try again.'
-      }));
+    if (!updateQuantity(key, Number(draft))) {
+      setItemError(key, 'Unable to update this quantity. Please try again.');
       return;
     }
 
-    setDraftQuantities((current) => {
-      const next = { ...current };
-      delete next[key];
-      return next;
-    });
-
-    setQuantityErrors((current) => {
-      const next = { ...current };
-      delete next[key];
-      return next;
-    });
+    clearItemError(key);
+    clearDraft(key);
   };
 
   const handleDecrease = (item) => {
     const key = getItemKey(item);
     const rules = getItemRules(item);
-    const newQuantity = Number(item.quantity) - rules.step;
+    const nextQuantity = Number(item.quantity) - rules.step;
 
-    if (newQuantity < rules.moq) return;
+    if (nextQuantity < rules.moq) return;
 
-    const error = getItemQuantityError(item, newQuantity);
+    const error = validateQuantity(nextQuantity, item);
 
     if (error) {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: error
-      }));
+      setItemError(key, error);
       return;
     }
 
-    updateQuantity(key, newQuantity);
+    updateQuantity(key, nextQuantity);
+    clearItemError(key);
   };
 
   const handleIncrease = (item) => {
     const key = getItemKey(item);
     const rules = getItemRules(item);
-    const newQuantity = Number(item.quantity) + rules.step;
-    const error = getItemQuantityError(item, newQuantity);
+    const nextQuantity = Number(item.quantity) + rules.step;
+    const error = validateQuantity(nextQuantity, item);
 
     if (error) {
-      setQuantityErrors((current) => ({
-        ...current,
-        [key]: error
-      }));
+      setItemError(key, error);
       return;
     }
 
-    updateQuantity(key, newQuantity);
+    updateQuantity(key, nextQuantity);
+    clearItemError(key);
   };
 
   const handleAddAnotherBagSize = () => {
@@ -507,13 +450,13 @@ function CartPage() {
       'Are you sure you want to remove all products from your cart?'
     );
 
-    if (confirmed) {
-      clearCart();
-      setDraftQuantities({});
-      setQuantityErrors({});
-      setBagAddMessage('');
-      setBagAddError('');
-    }
+    if (!confirmed) return;
+
+    clearCart();
+    setDraftQuantities({});
+    setQuantityErrors({});
+    setBagAddMessage('');
+    setBagAddError('');
   };
 
   if (cartItemsWithDetails.length === 0) {
@@ -522,12 +465,10 @@ function CartPage() {
         <div className="container">
           <div className="empty-cart">
             <h1>Your Cart is Empty</h1>
-
             <p>
               No products added yet. Start shopping to add items
               to your cart.
             </p>
-
             <Link to="/" className="btn btn-primary btn-lg">
               ← Continue Shopping
             </Link>
@@ -538,9 +479,7 @@ function CartPage() {
   }
 
   const hasBusinessOffers = cartItemsWithDetails.some(
-    (item) =>
-      item.isSpecialOffer &&
-      item.requiresAdvancePayment
+    (item) => item.isSpecialOffer && item.requiresAdvancePayment
   );
 
   const hasGarbageBagOffer = cartItemsWithDetails.some(
@@ -557,9 +496,7 @@ function CartPage() {
             <h1 className="cart-title">Shopping Cart</h1>
             <p className="cart-count">
               {cartItemsWithDetails.length}{' '}
-              {cartItemsWithDetails.length === 1
-                ? 'product'
-                : 'products'}
+              {cartItemsWithDetails.length === 1 ? 'product' : 'products'}
             </p>
           </div>
         </div>
@@ -585,15 +522,11 @@ function CartPage() {
                 <h3 style={{ marginTop: 0 }}>
                   Add another garbage-bag size
                 </h3>
-
                 <p>
                   Choose another size without leaving your cart.
                   Each size has its own quantity and subtotal.
                 </p>
-
-                <p>
-                  <strong>Rs 525 per kg</strong>
-                </p>
+                <p><strong>Rs 525 per kg</strong></p>
 
                 <div
                   style={{
@@ -606,7 +539,6 @@ function CartPage() {
                   <label htmlFor="additional-garbage-bag-size">
                     Bag size
                   </label>
-
                   <select
                     id="additional-garbage-bag-size"
                     value={additionalBagSize}
@@ -631,7 +563,6 @@ function CartPage() {
                       </option>
                     ))}
                   </select>
-
                   <button
                     type="button"
                     className="btn btn-primary"
@@ -646,7 +577,6 @@ function CartPage() {
                     {bagAddError}
                   </p>
                 )}
-
                 {bagAddMessage && (
                   <p role="status" style={{ marginBottom: 0 }}>
                     {bagAddMessage}
@@ -664,19 +594,14 @@ function CartPage() {
                 ? item.image || product.images?.[0]
                 : product.images?.[0];
 
-              const hasQuantityError =
-                Boolean(quantityErrors[itemKey]);
-
+              const hasQuantityError = Boolean(quantityErrors[itemKey]);
               const draftValue =
                 draftQuantities[itemKey] !== undefined
                   ? draftQuantities[itemKey]
                   : item.quantity;
 
               return (
-                <div
-                  key={itemKey}
-                  className="cart-item"
-                >
+                <div key={itemKey} className="cart-item">
                   <div className="item-image">
                     {image ? (
                       <img src={image} alt={itemName} />
@@ -689,9 +614,7 @@ function CartPage() {
 
                   <div className="item-details">
                     {item.isSpecialOffer ? (
-                      <p className="item-name">
-                        {itemName}
-                      </p>
+                      <p className="item-name">{itemName}</p>
                     ) : (
                       <Link
                         to={`/product/${item.productId}`}
@@ -702,21 +625,14 @@ function CartPage() {
                     )}
 
                     {item.variantLabel && (
-                      <p className="item-specs">
-                        {item.variantLabel}
-                      </p>
+                      <p className="item-specs">{item.variantLabel}</p>
                     )}
 
                     {!item.isSpecialOffer && product.dimensions && (
-                      <p className="item-specs">
-                        {product.dimensions}
-                      </p>
+                      <p className="item-specs">{product.dimensions}</p>
                     )}
 
-                    <p className="item-price">
-                      {getPriceBasis(item)}
-                    </p>
-
+                    <p className="item-price">{getPriceBasis(item)}</p>
                     <p className="item-selling-info">
                       {getQuantityDescription(item)}
                     </p>
@@ -803,7 +719,6 @@ function CartPage() {
               <Link to="/" className="btn btn-secondary">
                 ← Continue Shopping
               </Link>
-
               <button
                 type="button"
                 onClick={handleClearCart}
@@ -899,7 +814,6 @@ function CartPage() {
 
             <div className="promo-card">
               <h3>Have a promo code?</h3>
-
               <div className="promo-input-group">
                 <input
                   type="text"
@@ -908,7 +822,6 @@ function CartPage() {
                   disabled
                   aria-label="Promo code"
                 />
-
                 <button
                   type="button"
                   className="btn btn-sm"
@@ -917,10 +830,7 @@ function CartPage() {
                   Apply
                 </button>
               </div>
-
-              <p className="promo-note">
-                Promo codes coming soon
-              </p>
+              <p className="promo-note">Promo codes coming soon</p>
             </div>
           </aside>
         </div>
