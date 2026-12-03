@@ -66,13 +66,13 @@ const processSteps = [
   ],
   [
     '02',
-    'Choose the direction',
-    'We discuss the packaging and printing options that fit the job.'
+    'Review the options and quote',
+    'Your printing requirements are reviewed by our independent printing partner in Islamabad, who provides the quotation.'
   ],
   [
     '03',
-    'Approve and produce',
-    'Final artwork and requirements are confirmed before production.'
+    'Approve and proceed',
+    'Once you approve the requirements and quotation, printing arrangements are handled directly with the printing partner.'
   ]
 ];
 
@@ -156,8 +156,8 @@ function BusinessSolutionsPage() {
 
             <p className="bs-hero-text">
               VAULT KHAZANA brings food-service packaging together
-              with access to a wider printing and branding setup,
-              so your business can build a more complete look.
+              with access to independent printing and branding
+              services, helping your business build a more complete look.
             </p>
 
             <div className="bs-hero-actions">
@@ -207,7 +207,7 @@ function BusinessSolutionsPage() {
             </div>
 
             <p>
-              A selection from our wider commercial printing
+              A selection from wider commercial printing
               and branding work. Use it as inspiration for what
               you could put on your own packaging.
             </p>
@@ -391,6 +391,8 @@ function BusinessSolutionsPage() {
               <p>
                 Whether you already have artwork or are still
                 deciding what you need, start with a conversation.
+                Printing quotations and payments are handled
+                directly by the independent printing partner.
               </p>
             </div>
 
@@ -424,7 +426,9 @@ function BusinessSolutionsPage() {
 
             <p>
               Send us your logo, artwork, packaging idea or
-              simply tell us what you are looking for.
+              simply tell us what you are looking for. We can
+              guide you on the next steps and connect you with
+              the printing partner where needed.
             </p>
 
             <div className="bs-cta-actions">
