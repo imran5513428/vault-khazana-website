@@ -15,7 +15,9 @@ const getProductRules = (product, variantId = null, cartItem = null) => {
   const isFoilRoll = product.id === 'aluminum-foil-sheet' && Boolean(variant);
 
   return {
-    sellingUnit: isFoilRoll ? 'roll' : (product.sellingUnit || 'piece'),
+    sellingUnit: isFoilRoll
+      ? 'roll'
+      : (variant?.orderQuantity || product.sellingUnit || 'piece'),
     moq: Number(product.moq) || 1,
     step: Number(product.step) || 1,
     packSize: product.packSize ?? null,
@@ -55,10 +57,30 @@ const isValidQuantity = (quantity, rules) => {
   return (qty - rules.moq) % rules.step === 0;
 };
 
+const getUnitName = (unit) => {
+  const names = {
+    piece: 'piece',
+    pack: 'pack',
+    roll: 'roll',
+    set: 'set',
+    kg: 'kg',
+    carton: 'carton',
+    pair: 'pair',
+    '250g': '250g pack',
+    '500g': '500g pack',
+    '1kg': '1kg pack',
+    '1.25kg': '1.25kg pack',
+    '1.5kg': '1.5kg pack'
+  };
+
+  return names[unit] || unit || 'unit';
+};
+
 const getQuantityError = (quantity, rules) => {
   if (!rules) return 'Product information is unavailable.';
 
   const qty = Number(quantity);
+  const unitName = getUnitName(rules.sellingUnit);
 
   if (!Number.isFinite(qty)) {
     return 'Please enter a valid quantity.';
@@ -67,34 +89,14 @@ const getQuantityError = (quantity, rules) => {
   if (qty < rules.moq) {
     if (rules.sellingUnit === 'pack' && rules.packSize) {
       const minimumPieces = rules.moq * Number(rules.packSize);
-
       return `Minimum order is ${minimumPieces} pieces (${rules.moq} pack).`;
     }
 
-    if (rules.sellingUnit === 'kg') {
-      return `Minimum order is ${rules.moq} kg.`;
-    }
-
-    if (rules.sellingUnit === 'carton') {
-      return `Minimum order is ${rules.moq} carton${rules.moq === 1 ? '' : 's'}.`;
-    }
-
-    return `Minimum order is ${rules.moq} ${
-      rules.moq === 1 ? 'piece' : 'pieces'
-    }.`;
+    return `Minimum order is ${rules.moq} ${unitName}${rules.moq === 1 ? '' : 's'}.`;
   }
 
   if ((qty - rules.moq) % rules.step !== 0) {
-    const unitLabel =
-      rules.sellingUnit === 'pack'
-        ? 'packs'
-        : rules.sellingUnit === 'kg'
-          ? 'kg'
-          : rules.sellingUnit === 'carton'
-            ? 'cartons'
-            : 'pieces';
-
-    return `Quantity must increase in steps of ${rules.step} ${unitLabel}.`;
+    return `Quantity must increase in steps of ${rules.step} ${unitName}${rules.step === 1 ? '' : 's'}.`;
   }
 
   return '';
@@ -125,11 +127,7 @@ const sanitizeCartItems = (items) => {
         const unitPrice = Number(item.pricePerUnit);
         const rules = getItemRules(item, product);
 
-        if (
-          !Number.isFinite(unitPrice) ||
-          unitPrice < 0 ||
-          !rules
-        ) {
+        if (!Number.isFinite(unitPrice) || unitPrice < 0 || !rules) {
           return null;
         }
 
@@ -182,7 +180,6 @@ const useCartStore = create(
     (set, get) => ({
       items: [],
 
-      // Standard catalogue items preserve the selected variant, price and unit.
       addToCart: (productId, quantity, variantId = null) => {
         const product = getProductById(productId);
         const rules = getProductRules(product, variantId);
@@ -256,9 +253,6 @@ const useCartStore = create(
         return { success: true, error: '' };
       },
 
-      // Special offers use their own price and a separate cart line.
-      // Expected options include productId, variantKey, variantLabel,
-      // quantity, unitPrice, sellingUnit, priceBasis and offerType.
       addOfferToCart: (options = {}) => {
         const {
           productId,
@@ -351,10 +345,7 @@ const useCartStore = create(
           set((state) => ({
             items: state.items.map((item) =>
               getLineKey(item) === lineId
-                ? {
-                    ...item,
-                    quantity: newQuantity
-                  }
+                ? { ...item, quantity: newQuantity }
                 : item
             )
           }));
@@ -364,20 +355,14 @@ const useCartStore = create(
           }));
         }
 
-        return {
-          success: true,
-          error: ''
-        };
+        return { success: true, error: '' };
       },
 
-      // Accepts a lineId for a specific offer variant, or a productId
-      // for the existing standard catalogue item.
       removeFromCart: (productIdOrLineId) => {
         set((state) => ({
           items: state.items.filter((item) => {
             if (getLineKey(item) === productIdOrLineId) return false;
 
-            // Preserve the old behaviour for standard product lines.
             if (
               item.productId === productIdOrLineId &&
               !item.isSpecialOffer
@@ -412,10 +397,7 @@ const useCartStore = create(
         set((state) => ({
           items: state.items.map((cartItem) =>
             getLineKey(cartItem) === key
-              ? {
-                  ...cartItem,
-                  quantity: newQuantity
-                }
+              ? { ...cartItem, quantity: newQuantity }
               : cartItem
           )
         }));
@@ -427,7 +409,6 @@ const useCartStore = create(
         set({ items: [] });
       },
 
-      // Cart badge = number of cart lines, not total pieces, packs or kg.
       getCartCount: () => get().items.length,
 
       getCartTotal: () => {
@@ -438,7 +419,6 @@ const useCartStore = create(
 
           if (!rules) return total;
 
-          // Pair / multi-buy offers (e.g. 2 for Rs 360)
           if (!item.isSpecialOffer && product?.pairOffer) {
             return total + getProductLineTotal(product, qty);
           }
