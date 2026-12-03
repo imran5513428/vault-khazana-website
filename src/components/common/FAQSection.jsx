@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './faq-section.css';
@@ -24,9 +25,9 @@ const FAQS = [
       'Check each product page for its listed price, selling unit, pack size and minimum order quantity. Some products are priced per piece, while others are sold in packs or by a specified weight or size.'
   },
   {
-    question: 'Can you create custom-printed packaging for my brand?',
+    question: 'Can you arrange custom-printed packaging for my brand?',
     answer:
-      'Our Business Solutions offering helps businesses explore custom packaging and printing with an experienced printing and branding team in Islamabad, backed by 22 years of industry experience. Options depend on the packaging type, quantity, artwork and your requirements.'
+      'Yes. VAULT KHAZANA can connect you with an independent printing and branding partner in Islamabad for custom packaging enquiries. The printing partner reviews your requirements, provides the quotation and receives payment directly. Options depend on the packaging type, quantity, artwork and your requirements.'
   },
   {
     question: 'What should I share for a custom packaging enquiry?',
