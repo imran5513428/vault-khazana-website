@@ -247,7 +247,9 @@ function getPageMetadata(pathname) {
 function RouteMetadata() {
   const location = useLocation();
   const cartItems = useCartStore((state) => state.items);
+
   const checkoutTrackedRef = useRef(false);
+  const checkoutItemsRef = useRef([]);
 
   useEffect(() => {
     const metadata = getPageMetadata(location.pathname);
@@ -312,6 +314,29 @@ function RouteMetadata() {
   useEffect(() => {
     if (location.pathname !== '/checkout') {
       checkoutTrackedRef.current = false;
+      checkoutItemsRef.current = [];
+      return;
+    }
+
+    // A successful order submission clears the cart.
+    // Track the request only if checkout was previously started.
+    if (
+      checkoutTrackedRef.current &&
+      Array.isArray(cartItems) &&
+      cartItems.length === 0
+    ) {
+      const submittedItems = checkoutItemsRef.current;
+
+      checkoutTrackedRef.current = false;
+      checkoutItemsRef.current = [];
+
+      if (submittedItems.length > 0) {
+        trackEvent('order_request', {
+          currency: 'PKR',
+          items: submittedItems
+        });
+      }
+
       return;
     }
 
@@ -341,6 +366,8 @@ function RouteMetadata() {
         quantity: Number(item.quantity) || 1
       };
     });
+
+    checkoutItemsRef.current = analyticsItems;
 
     trackEvent('begin_checkout', {
       currency: 'PKR',
