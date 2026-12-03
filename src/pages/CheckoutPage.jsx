@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
@@ -58,7 +59,12 @@ const getProductPriceBasis = (product, item = null) => {
   if (unit === 'kg') return 'per kg';
   if (unit === 'carton') return 'per carton';
   if (unit === 'pair') return 'per pair';
-  if (unit === '250g') return 'per 250g pack';
+
+  if (
+    ['250g', '500g', '1kg', '1.25kg', '1.5kg'].includes(unit)
+  ) {
+    return `per ${unit} pack`;
+  }
 
   return 'per piece';
 };
@@ -72,7 +78,11 @@ const getUnitLabel = (unit) => {
     kg: 'kg',
     carton: 'cartons',
     pair: 'pairs',
-    '250g': '250g packs'
+    '250g': '250g packs',
+    '500g': '500g packs',
+    '1kg': '1kg packs',
+    '1.25kg': '1.25kg packs',
+    '1.5kg': '1.5kg packs'
   };
 
   return labels[unit] || 'units';
@@ -91,6 +101,10 @@ const formatQuantity = (quantity, unitLabel) => {
     cartons: 'carton',
     pairs: 'pair',
     '250g packs': '250g pack',
+    '500g packs': '500g pack',
+    '1kg packs': '1kg pack',
+    '1.25kg packs': '1.25kg pack',
+    '1.5kg packs': '1.5kg pack',
     units: 'unit'
   };
 
@@ -281,13 +295,13 @@ function CheckoutPage() {
       return;
     }
 
-    const normalizedCity = formData.city
-      .trim()
-      .toLowerCase()
-      .split(',')[0]
-      .trim();
+    const normalizedCity = formData.city.trim().toLowerCase();
 
-    if (!['rawalpindi', 'islamabad'].includes(normalizedCity)) {
+    const isSupportedCity =
+      normalizedCity.includes('rawalpindi') ||
+      normalizedCity.includes('islamabad');
+
+    if (!isSupportedCity) {
       setError(
         'Delivery is currently available only in Islamabad and Rawalpindi. Please check your city.'
       );
