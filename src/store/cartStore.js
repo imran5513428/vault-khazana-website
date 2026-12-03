@@ -2,6 +2,7 @@
 import create from 'zustand';
 import { persist } from 'zustand/middleware';
 import { getProductById, getProductLineTotal } from '../data/products';
+import trackEvent from '../utils/analytics';
 
 const getVariant = (product, variantId) => {
   if (!product || !variantId || !Array.isArray(product.variants)) return null;
@@ -250,6 +251,24 @@ const useCartStore = create(
           }));
         }
 
+        const eventValue = product.pairOffer
+          ? getProductLineTotal(product, requestedQuantity)
+          : rules.pricePerUnit * requestedQuantity;
+
+        trackEvent('add_to_cart', {
+          currency: 'PKR',
+          value: Number(eventValue.toFixed(2)),
+          items: [
+            {
+              item_id: product.id,
+              item_name: product.name,
+              item_variant: rules.variantLabel || undefined,
+              price: rules.pricePerUnit,
+              quantity: requestedQuantity
+            }
+          ]
+        });
+
         return { success: true, error: '' };
       },
 
@@ -354,6 +373,20 @@ const useCartStore = create(
             items: [...state.items, offerLine]
           }));
         }
+
+        trackEvent('add_to_cart', {
+          currency: 'PKR',
+          value: Number((price * requestedQuantity).toFixed(2)),
+          items: [
+            {
+              item_id: product.id,
+              item_name: offerLine.displayName,
+              item_variant: offerLine.variantLabel || undefined,
+              price,
+              quantity: requestedQuantity
+            }
+          ]
+        });
 
         return { success: true, error: '' };
       },
