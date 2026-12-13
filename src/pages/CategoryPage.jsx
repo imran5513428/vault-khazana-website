@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
+import useSEO from '../hooks/useSEO';
 import {
   getCategoryBySlug,
   getProductsByCategory
@@ -11,6 +12,19 @@ function CategoryPage() {
   const products = category
     ? getProductsByCategory(category.id)
     : [];
+
+  // Unique per-category SEO: title, meta description and canonical URL,
+  // so each category ranks for its own products instead of sharing the
+  // site-wide homepage metadata.
+  useSEO({
+    title: category
+      ? `${category.name} | VAULT KHAZANA`
+      : 'Category Not Found | VAULT KHAZANA',
+    description:
+      category?.description ||
+      'Browse packaging and food-service supplies at VAULT KHAZANA.',
+    path: `/category/${slug}`
+  });
 
   if (!category) {
     return (
