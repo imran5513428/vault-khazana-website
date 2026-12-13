@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
@@ -18,8 +17,17 @@ function ProductDetailPage() {
     ? product.variants
     : [];
 
+  // Use the first gallery image as an absolute URL for search engines
+  // and social previews. The same image remains in the existing gallery.
+  const productImage = product?.images?.[0] || '';
+  const absoluteProductImage = productImage
+    ? productImage.startsWith('http')
+      ? productImage
+      : `https://vaultkhazana.com${productImage.startsWith('/') ? '' : '/'}${productImage}`
+    : undefined;
+
   // Unique per-product SEO: title, meta description, OG/Twitter tags,
-  // canonical URL and Product structured data (price, stock, rating).
+  // canonical URL and Product structured data (price, stock, image, rating).
   // Must run before the early "not found" return, like every other hook.
   useSEO({
     title: product
@@ -30,7 +38,7 @@ function ProductDetailPage() {
          product.description ||
          `Buy ${product.name} online with delivery in Islamabad and Rawalpindi.`)
       : 'The product you are looking for could not be found.',
-    image: product?.images?.[0],
+    image: absoluteProductImage,
     path: `/product/${id}`,
     jsonLd: product
       ? {
@@ -38,6 +46,7 @@ function ProductDetailPage() {
           '@type': 'Product',
           name: product.name,
           description: product.overview || product.description,
+          image: absoluteProductImage,
           sku: product.id,
           offers: {
             '@type': 'Offer',
