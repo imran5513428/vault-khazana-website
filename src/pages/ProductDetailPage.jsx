@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
+import useSEO from '../hooks/useSEO';
 import {
   getProductById,
   getCategoryById,
@@ -16,6 +17,49 @@ function ProductDetailPage() {
   const variants = Array.isArray(product?.variants)
     ? product.variants
     : [];
+
+  // Unique per-product SEO: title, meta description, OG/Twitter tags,
+  // canonical URL and Product structured data (price, stock, rating).
+  // Must run before the early "not found" return, like every other hook.
+  useSEO({
+    title: product
+      ? `${product.name} | VAULT KHAZANA`
+      : 'Product Not Found | VAULT KHAZANA',
+    description: product
+      ? (product.overview ||
+         product.description ||
+         `Buy ${product.name} online with delivery in Islamabad and Rawalpindi.`)
+      : 'The product you are looking for could not be found.',
+    image: product?.images?.[0],
+    path: `/product/${id}`,
+    jsonLd: product
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: product.name,
+          description: product.overview || product.description,
+          sku: product.id,
+          offers: {
+            '@type': 'Offer',
+            url: `https://vaultkhazana.com/product/${product.id}`,
+            priceCurrency: 'PKR',
+            price: product.pricePerUnit || product.price,
+            availability: product.inStock
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/OutOfStock'
+          },
+          ...(product.rating && product.reviews
+            ? {
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: product.rating,
+                  reviewCount: product.reviews
+                }
+              }
+            : {})
+        }
+      : null
+  });
 
   // All hooks must run before any conditional return.
   const [selectedImage, setSelectedImage] = useState(0);
