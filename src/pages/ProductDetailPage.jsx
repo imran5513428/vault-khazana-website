@@ -17,6 +17,43 @@ function ProductDetailPage() {
     ? product.variants
     : [];
 
+  // All hooks must run before any conditional return, in the same order
+  // every render.
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [selectedVariantId, setSelectedVariantId] = useState(
+    variants.length > 0 ? variants[0].id : null
+  );
+  const [selectedQuantity, setSelectedQuantity] = useState(
+    Number(product?.moq) || 1
+  );
+  const [isAdding, setIsAdding] = useState(false);
+  const [isAdded, setIsAdded] = useState(false);
+  const [quantityError, setQuantityError] = useState('');
+
+  const touchStartX = useRef(null);
+  const addToCart = useCartStore((state) => state.addToCart);
+  const getQuantity = useCartStore((state) => state.getQuantity);
+
+  useEffect(() => {
+    const nextVariants = Array.isArray(product?.variants)
+      ? product.variants
+      : [];
+
+    setSelectedVariantId(
+      nextVariants.length > 0 ? nextVariants[0].id : null
+    );
+    setSelectedQuantity(Number(product?.moq) || 1);
+    setSelectedImage(0);
+    setQuantityError('');
+    setIsAdded(false);
+  }, [product?.id]);
+
+  // Resolve the currently selected variant as a plain value (not a hook)
+  // so both the on-page price below and the structured data passed to
+  // useSEO use exactly the same figure.
+  const selectedVariant =
+    variants.find((variant) => variant.id === selectedVariantId) || null;
+
   // Use the first gallery image as an absolute URL for search engines
   // and social previews. The same image remains in the existing gallery.
   const productImage = product?.images?.[0] || '';
@@ -25,6 +62,20 @@ function ProductDetailPage() {
       ? productImage
       : `https://vaultkhazana.com${productImage.startsWith('/') ? '' : '/'}${productImage}`
     : undefined;
+
+  // The price of the variant currently selected on the page. Falls back
+  // to the base product price only when there is no variant selected.
+  // This is the single source of truth used for both the visible price
+  // and the structured data offer price below, so they can never drift
+  // apart, and it is recalculated whenever the shopper picks a different
+  // variant.
+  const structuredDataPrice = Number(
+    selectedVariant?.pricePerUnit ??
+    selectedVariant?.price ??
+    product?.pricePerUnit ??
+    product?.price ??
+    0
+  );
 
   // Unique per-product SEO: title, meta description, OG/Twitter tags,
   // canonical URL and Product structured data (price, stock, image).
@@ -59,53 +110,24 @@ function ProductDetailPage() {
             '@type': 'Offer',
             url: `https://vaultkhazana.com/product/${product.id}`,
             priceCurrency: 'PKR',
-            price: product.pricePerUnit || product.price,
+            // Always the price of the variant currently selected on the
+            // page (see structuredDataPrice above), so this stays correct
+            // as the shopper switches between sizes/variants.
+            price: structuredDataPrice,
             availability: product.inStock
               ? 'https://schema.org/InStock'
               : 'https://schema.org/OutOfStock',
-            // Same genuine return policy link as the site-wide Organization
-            // markup. Repeated on the Offer itself because Google's Merchant
-            // listing check evaluates the Offer in isolation. No return
-            // window or fee is stated here, since the actual policy does
-            // not specify one.
+            // References the single, site-wide return policy declared once
+            // on the Organization in App.jsx (by its stable @id), instead
+            // of repeating the policy's fields on every product. No return
+            // window, fee or change-of-mind terms are stated or implied.
             hasMerchantReturnPolicy: {
-              '@type': 'MerchantReturnPolicy',
-              merchantReturnLink: 'https://vaultkhazana.com/shipping-policy'
+              '@id': 'https://vaultkhazana.com/#return-policy'
             }
           }
         }
       : null
   });
-
-  // All hooks must run before any conditional return.
-  const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedVariantId, setSelectedVariantId] = useState(
-    variants.length > 0 ? variants[0].id : null
-  );
-  const [selectedQuantity, setSelectedQuantity] = useState(
-    Number(product?.moq) || 1
-  );
-  const [isAdding, setIsAdding] = useState(false);
-  const [isAdded, setIsAdded] = useState(false);
-  const [quantityError, setQuantityError] = useState('');
-
-  const touchStartX = useRef(null);
-  const addToCart = useCartStore((state) => state.addToCart);
-  const getQuantity = useCartStore((state) => state.getQuantity);
-
-  useEffect(() => {
-    const nextVariants = Array.isArray(product?.variants)
-      ? product.variants
-      : [];
-
-    setSelectedVariantId(
-      nextVariants.length > 0 ? nextVariants[0].id : null
-    );
-    setSelectedQuantity(Number(product?.moq) || 1);
-    setSelectedImage(0);
-    setQuantityError('');
-    setIsAdded(false);
-  }, [product?.id]);
 
   if (!product) {
     return (
@@ -124,21 +146,15 @@ function ProductDetailPage() {
   }
 
   const category = getCategoryById(product.categoryId);
-  const selectedVariant =
-    variants.find((variant) => variant.id === selectedVariantId) || null;
 
   const sellingUnit = product.sellingUnit || 'piece';
   const moq = Number(product.moq) || 1;
   const step = Number(product.step) || 1;
   const packSize = Number(product.packSize) || null;
 
-  const pricePerUnit = Number(
-    selectedVariant?.pricePerUnit ??
-    selectedVariant?.price ??
-    product.pricePerUnit ??
-    product.price ??
-    0
-  );
+  // Same value already computed above for the structured data offer, so
+  // the visible price and the structured data price can never disagree.
+  const pricePerUnit = structuredDataPrice;
 
   const displayedDimensions =
     selectedVariant?.dimensions || product.dimensions;
