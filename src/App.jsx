@@ -84,6 +84,7 @@ function updateStructuredData() {
         telephone: '+923335513428',
         hasMerchantReturnPolicy: {
           '@type': 'MerchantReturnPolicy',
+          '@id': `${SITE_URL}/#return-policy`,
           merchantReturnLink: `${SITE_URL}/shipping-policy`
         },
         areaServed: [
