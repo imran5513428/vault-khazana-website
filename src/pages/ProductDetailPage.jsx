@@ -48,6 +48,13 @@ function ProductDetailPage() {
           description: product.overview || product.description,
           image: absoluteProductImage,
           sku: product.id,
+          // Only included when the product record carries a genuine,
+          // verified value. Never defaulted or guessed, and never set
+          // to the store name, so we don't claim VAULT KHAZANA
+          // manufactures the product.
+          ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
+          ...(product.gtin ? { gtin: product.gtin } : {}),
+          ...(product.mpn ? { mpn: product.mpn } : {}),
           offers: {
             '@type': 'Offer',
             url: `https://vaultkhazana.com/product/${product.id}`,
