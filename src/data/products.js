@@ -102,9 +102,7 @@ export const PRODUCTS = [
     idealFor: 'Meal delivery, catering, fine dining packaging.',
     recommendation: 'Premium option for upscale food service.',
     inStock: true,
-    stockCount: 750,
-    rating: 4.9,
-    reviews: 203
+    stockCount: 750
   },
 
   {
@@ -132,9 +130,7 @@ export const PRODUCTS = [
     idealFor: 'Takeaway and delivery of savoury and sweet foods, portioning meals.',
     recommendation: 'Budget-friendly option. Popular for small businesses and home use.',
     inStock: true,
-    stockCount: 600,
-    rating: 4.4,
-    reviews: 38
+    stockCount: 600
   },
 
   {
@@ -162,9 +158,7 @@ export const PRODUCTS = [
     idealFor: 'Takeaway, delivery, food packing, and convenient portioning.',
     recommendation: 'Great for desserts and small portions. Very affordable wholesale rates.',
     inStock: true,
-    stockCount: 800,
-    rating: 4.5,
-    reviews: 92
+    stockCount: 800
   },
 
   {
@@ -192,9 +186,7 @@ export const PRODUCTS = [
     idealFor: 'Food delivery and restaurant packaging.',
     recommendation: 'Excellent value for medium portions.',
     inStock: true,
-    stockCount: 700,
-    rating: 4.6,
-    reviews: 78
+    stockCount: 700
   },
 
   {
@@ -222,9 +214,7 @@ export const PRODUCTS = [
     idealFor: 'Meal prep, catering, food delivery.',
     recommendation: 'Professional appearance, great for premium packaging.',
     inStock: true,
-    stockCount: 550,
-    rating: 4.8,
-    reviews: 103
+    stockCount: 550
   },
 
   {
@@ -252,9 +242,7 @@ export const PRODUCTS = [
     idealFor: 'Premium meal delivery, special occasions.',
     recommendation: 'Premium packaging for upscale food service.',
     inStock: true,
-    stockCount: 400,
-    rating: 4.9,
-    reviews: 67
+    stockCount: 400
   },
 
   {
@@ -281,9 +269,7 @@ export const PRODUCTS = [
     idealFor: 'Family food delivery, catering.',
     recommendation: 'Best for family-size orders.',
     inStock: true,
-    stockCount: 350,
-    rating: 4.7,
-    reviews: 54
+    stockCount: 350
   },
 
   {
@@ -311,9 +297,7 @@ export const PRODUCTS = [
     idealFor: 'Catering companies, event food service.',
     recommendation: 'Efficient for large-scale food service.',
     inStock: true,
-    stockCount: 300,
-    rating: 4.8,
-    reviews: 41
+    stockCount: 300
   },
 
   {
@@ -340,9 +324,7 @@ export const PRODUCTS = [
     idealFor: 'Large-scale catering, institutional food service.',
     recommendation: 'Essential for high-volume operations.',
     inStock: true,
-    stockCount: 250,
-    rating: 4.6,
-    reviews: 28
+    stockCount: 250
   },
 
   {
@@ -369,9 +351,7 @@ export const PRODUCTS = [
     idealFor: 'Large institutions, industrial food service.',
     recommendation: 'For large-scale operations only.',
     inStock: true,
-    stockCount: 200,
-    rating: 4.5,
-    reviews: 15
+    stockCount: 200
   },
 
   /* =========================================================
