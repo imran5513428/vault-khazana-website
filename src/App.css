@@ -373,32 +373,6 @@ color: var(--text-secondary);
 font-size: 15px;
 }
 
-.product-rating {
-display: flex;
-align-items: center;
-gap: 10px;
-margin-bottom: 20px;
-}
-
-.stars {
-display: flex;
-gap: 2px;
-}
-
-.star {
-color: var(--border-standard);
-font-size: 18px;
-}
-
-.star.filled {
-color: var(--warning-amber);
-}
-
-.review-count {
-color: var(--text-secondary);
-font-size: 14px;
-}
-
 /* ============================================
 VARIANT / SIZE SELECTOR
 ============================================ */
