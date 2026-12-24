@@ -65,6 +65,16 @@ function Footer() {
                 FAQ
               </Link>
 
+              {/* SISTER BUSINESS */}
+              <a
+                href="https://sughras-mart.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Sughra's Mart, online grocery and specialty foods in Rawalpindi and Islamabad"
+              >
+                Sughra’s Mart – Online Grocery &amp; Specialty Foods
+              </a>
+
               <Link to="/shipping-policy">
                 Shipping Info
               </Link>
