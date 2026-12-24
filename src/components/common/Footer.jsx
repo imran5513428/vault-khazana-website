@@ -65,7 +65,6 @@ function Footer() {
                 FAQ
               </Link>
 
-              {/* SISTER BUSINESS */}
               <a
                 href="https://sughras-mart.pages.dev/"
                 target="_blank"
@@ -81,17 +80,29 @@ function Footer() {
             </nav>
           </div>
 
-          {/* BUSINESS */}
+          {/* BUSINESS AND INFORMATION */}
           <div className="footer-section">
-            <h4 className="footer-title">Business</h4>
+            <h4 className="footer-title">Business &amp; Guides</h4>
 
-            <nav className="footer-nav" aria-label="Business">
+            <nav className="footer-nav" aria-label="Business and Guides">
               <Link to="/business-solutions">
                 Business Solutions
               </Link>
 
               <Link to="/business-solutions">
                 Restaurant Packaging Solutions
+              </Link>
+
+              <Link to="/guides">
+                Guides &amp; Buying Advice
+              </Link>
+
+              <Link to="/affiliate-disclosure">
+                Affiliate Disclosure
+              </Link>
+
+              <Link to="/editorial-policy">
+                Editorial Policy
               </Link>
             </nav>
           </div>
