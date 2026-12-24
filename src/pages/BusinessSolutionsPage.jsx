@@ -449,6 +449,20 @@ function BusinessSolutionsPage() {
                 Continue Shopping
               </Link>
             </div>
+
+            <p className="bs-cta-email">
+              Prefer email?{' '}
+              <a
+                href="mailto:info@vaultkhazana.com"
+                style={{
+                  color: 'inherit',
+                  textDecoration: 'underline',
+                  fontWeight: 700
+                }}
+              >
+                info@vaultkhazana.com
+              </a>
+            </p>
           </div>
 
         </div>
