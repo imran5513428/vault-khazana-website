@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './about-us.css';
@@ -137,6 +138,13 @@ function AboutUsPage() {
               rel="noopener noreferrer"
             >
               Contact us on WhatsApp ↗
+            </a>
+
+            <a
+              href="mailto:info@vaultkhazana.com"
+              className="about-contact-link"
+            >
+              Email us: info@vaultkhazana.com
             </a>
           </div>
 
