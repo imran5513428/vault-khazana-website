@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 import {
   BrowserRouter as Router,
@@ -23,6 +24,9 @@ import BusinessSolutionsPage from './pages/BusinessSolutionsPage';
 import ShippingPolicyPage from './pages/ShippingPolicyPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
+import GuidesPage from './pages/GuidesPage';
+import AffiliateDisclosurePage from './pages/AffiliateDisclosurePage';
+import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 import useCartStore from './store/cartStore';
@@ -228,6 +232,24 @@ function getPageMetadata(pathname) {
       title: `Terms of Service | ${SITE_NAME}`,
       description:
         'Review the terms for using the VAULT KHAZANA website and placing orders.',
+      indexable: true
+    },
+    '/guides': {
+      title: `Buying Guides & Advice | ${SITE_NAME}`,
+      description:
+        'Practical buying guides for food packaging, crockery, kitchenware, utensils and small-business equipment.',
+      indexable: true
+    },
+    '/affiliate-disclosure': {
+      title: `Affiliate Disclosure | ${SITE_NAME}`,
+      description:
+        'Learn how affiliate links and commercial relationships may work on the VAULT KHAZANA website.',
+      indexable: true
+    },
+    '/editorial-policy': {
+      title: `Editorial Policy | ${SITE_NAME}`,
+      description:
+        'Read the VAULT KHAZANA standards for research, product comparisons, transparency and corrections.',
       indexable: true
     },
     '/cart': {
@@ -513,6 +535,21 @@ function AppContent() {
           <Route
             path="/terms-of-service"
             element={<TermsOfServicePage />}
+          />
+
+          <Route
+            path="/guides"
+            element={<GuidesPage />}
+          />
+
+          <Route
+            path="/affiliate-disclosure"
+            element={<AffiliateDisclosurePage />}
+          />
+
+          <Route
+            path="/editorial-policy"
+            element={<EditorialPolicyPage />}
           />
 
           <Route
