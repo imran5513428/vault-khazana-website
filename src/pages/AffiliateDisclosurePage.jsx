@@ -137,9 +137,10 @@ function AffiliateDisclosurePage() {
         <h2 style={styles.heading}>Questions</h2>
         <p style={styles.paragraph}>
           If you have a question about this disclosure or a commercial
-          relationship mentioned on our website, please contact
-          Vault Khazana through the contact details published on
-          our website.
+          relationship mentioned on our website, please email us at{' '}
+          <a href="mailto:info@vaultkhazana.com">
+            info@vaultkhazana.com
+          </a>.
         </p>
       </section>
 
