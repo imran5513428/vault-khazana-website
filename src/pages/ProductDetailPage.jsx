@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
@@ -8,6 +9,7 @@ import {
   getProductsByCategory,
   getProductLineTotal
 } from '../data/products';
+import trackEvent from '../utils/analytics';
 
 function ProductDetailPage() {
   const { id } = useParams();
@@ -17,8 +19,7 @@ function ProductDetailPage() {
     ? product.variants
     : [];
 
-  // All hooks must run before any conditional return, in the same order
-  // every render.
+  // All hooks must run before any conditional return.
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedVariantId, setSelectedVariantId] = useState(
     variants.length > 0 ? variants[0].id : null
@@ -31,6 +32,8 @@ function ProductDetailPage() {
   const [quantityError, setQuantityError] = useState('');
 
   const touchStartX = useRef(null);
+  const lastViewedProductId = useRef(null);
+
   const addToCart = useCartStore((state) => state.addToCart);
   const getQuantity = useCartStore((state) => state.getQuantity);
 
@@ -46,16 +49,40 @@ function ProductDetailPage() {
     setSelectedImage(0);
     setQuantityError('');
     setIsAdded(false);
+
+    // GA4: record one product view when a visitor opens a product.
+    // Do not send the same product view again on ordinary rerenders.
+    if (product && lastViewedProductId.current !== product.id) {
+      lastViewedProductId.current = product.id;
+
+      const category = getCategoryById(product.categoryId);
+      const viewedPrice = Number(
+        nextVariants[0]?.pricePerUnit ??
+        nextVariants[0]?.price ??
+        product.pricePerUnit ??
+        product.price ??
+        0
+      );
+
+      trackEvent('view_item', {
+        currency: 'PKR',
+        value: viewedPrice,
+        items: [
+          {
+            item_id: product.id,
+            item_name: product.name,
+            item_category: category?.name || undefined,
+            item_variant: nextVariants[0]?.label || undefined,
+            price: viewedPrice
+          }
+        ]
+      });
+    }
   }, [product?.id]);
 
-  // Resolve the currently selected variant as a plain value (not a hook)
-  // so both the on-page price below and the structured data passed to
-  // useSEO use exactly the same figure.
   const selectedVariant =
     variants.find((variant) => variant.id === selectedVariantId) || null;
 
-  // Use the first gallery image as an absolute URL for search engines
-  // and social previews. The same image remains in the existing gallery.
   const productImage = product?.images?.[0] || '';
   const absoluteProductImage = productImage
     ? productImage.startsWith('http')
@@ -63,12 +90,6 @@ function ProductDetailPage() {
       : `https://vaultkhazana.com${productImage.startsWith('/') ? '' : '/'}${productImage}`
     : undefined;
 
-  // The price of the variant currently selected on the page. Falls back
-  // to the base product price only when there is no variant selected.
-  // This is the single source of truth used for both the visible price
-  // and the structured data offer price below, so they can never drift
-  // apart, and it is recalculated whenever the shopper picks a different
-  // variant.
   const structuredDataPrice = Number(
     selectedVariant?.pricePerUnit ??
     selectedVariant?.price ??
@@ -77,9 +98,6 @@ function ProductDetailPage() {
     0
   );
 
-  // Unique per-product SEO: title, meta description, OG/Twitter tags,
-  // canonical URL and Product structured data (price, stock, image).
-  // Must run before the early "not found" return, like every other hook.
   useSEO({
     title: product
       ? `${product.name} | VAULT KHAZANA`
@@ -99,10 +117,6 @@ function ProductDetailPage() {
           description: product.overview || product.description,
           image: absoluteProductImage,
           sku: product.id,
-          // Only included when the product record carries a genuine,
-          // verified value. Never defaulted or guessed, and never set
-          // to the store name, so we don't claim VAULT KHAZANA
-          // manufactures the product.
           ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
           ...(product.gtin ? { gtin: product.gtin } : {}),
           ...(product.mpn ? { mpn: product.mpn } : {}),
@@ -110,17 +124,10 @@ function ProductDetailPage() {
             '@type': 'Offer',
             url: `https://vaultkhazana.com/product/${product.id}`,
             priceCurrency: 'PKR',
-            // Always the price of the variant currently selected on the
-            // page (see structuredDataPrice above), so this stays correct
-            // as the shopper switches between sizes/variants.
             price: structuredDataPrice,
             availability: product.inStock
               ? 'https://schema.org/InStock'
               : 'https://schema.org/OutOfStock',
-            // References the single, site-wide return policy declared once
-            // on the Organization in App.jsx (by its stable @id), instead
-            // of repeating the policy's fields on every product. No return
-            // window, fee or change-of-mind terms are stated or implied.
             hasMerchantReturnPolicy: {
               '@id': 'https://vaultkhazana.com/#return-policy'
             }
@@ -152,8 +159,6 @@ function ProductDetailPage() {
   const step = Number(product.step) || 1;
   const packSize = Number(product.packSize) || null;
 
-  // Same value already computed above for the structured data offer, so
-  // the visible price and the structured data price can never disagree.
   const pricePerUnit = structuredDataPrice;
 
   const displayedDimensions =
