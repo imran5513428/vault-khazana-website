@@ -1,13 +1,14 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useCartStore from '../../store/cartStore';
 import { CATEGORIES, PRODUCTS } from '../../data/products';
+import { AFFILIATE_CATEGORIES } from '../../data/affiliateCatalog';
 import './header.css';
 
 /* ============================================
 FLEXIBLE PRODUCT SEARCH
-Automatically searches current and future
-products added to PRODUCTS.
+Searches current and future packaging products.
 ============================================ */
 
 const normalizeSearchText = (value) => {
@@ -103,21 +104,10 @@ const searchProductsFlexibly = (query) => {
       }
 
       queryWords.forEach((word) => {
-        if (nameText.includes(word)) {
-          score += 20;
-        }
-
-        if (idText.includes(word)) {
-          score += 30;
-        }
-
-        if (categoryText.includes(word)) {
-          score += 8;
-        }
-
-        if (searchableText.includes(word)) {
-          score += 5;
-        }
+        if (nameText.includes(word)) score += 20;
+        if (idText.includes(word)) score += 30;
+        if (categoryText.includes(word)) score += 8;
+        if (searchableText.includes(word)) score += 5;
       });
 
       const allWordsMatch = queryWords.every((word) =>
@@ -204,12 +194,35 @@ function Header() {
             Home
           </Link>
 
+          {/* NEW AFFILIATE SHOPPING MENU */}
           <div className="nav-dropdown">
             <button
               type="button"
               className="nav-link dropdown-toggle"
             >
-              Categories ▼
+              Shop Online ▼
+            </button>
+
+            <div className="dropdown-menu">
+              {AFFILIATE_CATEGORIES.map((category) => (
+                <Link
+                  key={category.id}
+                  to={`/discover/${category.id}`}
+                  className="dropdown-item"
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* EXISTING PACKAGING CATEGORIES */}
+          <div className="nav-dropdown">
+            <button
+              type="button"
+              className="nav-link dropdown-toggle"
+            >
+              Packaging ▼
             </button>
 
             <div className="dropdown-menu">
@@ -299,7 +312,7 @@ function Header() {
                 onChange={(event) =>
                   setSearchQuery(event.target.value)
                 }
-                placeholder="Search products, sizes, materials..."
+                placeholder="Search packaging products, sizes, materials..."
                 aria-label="Search products"
                 autoFocus
               />
@@ -399,22 +412,52 @@ function Header() {
             Home
           </Link>
 
+          {/* MOBILE AFFILIATE SHOPPING MENU */}
           <button
             type="button"
             className="mobile-nav-link dropdown-toggle"
             onClick={() =>
               setActiveDropdown(
-                activeDropdown === 'categories'
-                  ? null
-                  : 'categories'
+                activeDropdown === 'shop' ? null : 'shop'
               )
             }
           >
-            Categories{' '}
-            {activeDropdown === 'categories' ? '▲' : '▼'}
+            Shop Online{' '}
+            {activeDropdown === 'shop' ? '▲' : '▼'}
           </button>
 
-          {activeDropdown === 'categories' && (
+          {activeDropdown === 'shop' && (
+            <div className="mobile-dropdown">
+              {AFFILIATE_CATEGORIES.map((category) => (
+                <Link
+                  key={category.id}
+                  to={`/discover/${category.id}`}
+                  className="mobile-dropdown-item"
+                  onClick={closeMobileMenu}
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          {/* MOBILE PACKAGING MENU */}
+          <button
+            type="button"
+            className="mobile-nav-link dropdown-toggle"
+            onClick={() =>
+              setActiveDropdown(
+                activeDropdown === 'packaging'
+                  ? null
+                  : 'packaging'
+              )
+            }
+          >
+            Packaging{' '}
+            {activeDropdown === 'packaging' ? '▲' : '▼'}
+          </button>
+
+          {activeDropdown === 'packaging' && (
             <div className="mobile-dropdown">
               {CATEGORIES.map((category) => (
                 <Link
