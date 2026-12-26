@@ -1,8 +1,6 @@
 /* =========================================================
    VAULT KHAZANA — CATEGORY IMAGE STYLING
-   Fixes category-card link underlines in every link state.
-   Prevents sticky hover styling on touchscreens.
-   Preserves the existing category image and card layout.
+   Preserves category card layouts and improves responsiveness.
    ========================================================= */
 
 /* ===== CATEGORY CARD LINK ===== */
@@ -29,6 +27,7 @@
 }
 
 /* Never underline category names, descriptions or arrow. */
+
 .home-page a.category-card--image .category-name,
 .home-page a.category-card--image .category-desc,
 .home-page a.category-card--image .category-arrow,
@@ -45,7 +44,6 @@
 
 /* ===== BUSINESS SOLUTIONS CTA ===== */
 
-/* Keep this button looking like a button in every link state. */
 .home-page a.business-solutions-button,
 .home-page a.business-solutions-button:link,
 .home-page a.business-solutions-button:visited,
@@ -129,10 +127,17 @@
   outline-offset: 3px;
 }
 
+/* ===== MAIN AFFILIATE CATEGORY GRID ===== */
+
+@media (min-width: 1024px) {
+  .home-page #affiliate-categories .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
 /* ===== TOUCHSCREEN HOVER RESET ===== */
 
-/* Touch browsers can retain hover styling after a tap.
-   Keep cards in their normal state on devices without hover. */
 @media (hover: none) {
   .home-page .category-card--image:hover {
     border-color: var(--border-light);
