@@ -6,11 +6,6 @@ import { CATEGORIES, PRODUCTS } from '../../data/products';
 import { AFFILIATE_CATEGORIES } from '../../data/affiliateCatalog';
 import './header.css';
 
-/* ============================================
-FLEXIBLE PRODUCT SEARCH
-Searches current and future packaging products.
-============================================ */
-
 const normalizeSearchText = (value) => {
   return String(value ?? '')
     .toLowerCase()
@@ -65,9 +60,7 @@ const getSearchableProductText = (product) => {
 const searchProductsFlexibly = (query) => {
   const normalizedQuery = normalizeSearchText(query);
 
-  if (!normalizedQuery) {
-    return [];
-  }
+  if (!normalizedQuery) return [];
 
   const queryWords = normalizedQuery.split(/\s+/).filter(Boolean);
 
@@ -85,23 +78,11 @@ const searchProductsFlexibly = (query) => {
 
       let score = 0;
 
-      if (searchableText.includes(normalizedQuery)) {
-        score += 20;
-      }
-
-      if (nameText.includes(normalizedQuery)) {
-        score += 50;
-      }
-
-      if (idText === normalizedQuery) {
-        score += 100;
-      } else if (idText.includes(normalizedQuery)) {
-        score += 70;
-      }
-
-      if (categoryText.includes(normalizedQuery)) {
-        score += 15;
-      }
+      if (searchableText.includes(normalizedQuery)) score += 20;
+      if (nameText.includes(normalizedQuery)) score += 50;
+      if (idText === normalizedQuery) score += 100;
+      else if (idText.includes(normalizedQuery)) score += 70;
+      if (categoryText.includes(normalizedQuery)) score += 15;
 
       queryWords.forEach((word) => {
         if (nameText.includes(word)) score += 20;
@@ -114,21 +95,61 @@ const searchProductsFlexibly = (query) => {
         searchableText.includes(word)
       );
 
-      if (!allWordsMatch) {
-        return null;
-      }
+      if (!allWordsMatch) return null;
 
       return { product, score };
     })
     .filter(Boolean)
     .sort((a, b) => {
-      if (b.score !== a.score) {
-        return b.score - a.score;
-      }
-
+      if (b.score !== a.score) return b.score - a.score;
       return a.product.name.localeCompare(b.product.name);
     })
     .slice(0, 8);
+};
+
+const searchAffiliateCategories = (query) => {
+  const normalizedQuery = normalizeSearchText(query);
+
+  if (!normalizedQuery) return [];
+
+  const queryWords = normalizedQuery.split(/\s+/).filter(Boolean);
+
+  return AFFILIATE_CATEGORIES
+    .map((category) => {
+      const searchableText = normalizeSearchText(
+        [
+          category.id,
+          category.name,
+          category.slug,
+          category.description
+        ]
+          .filter(Boolean)
+          .join(' ')
+      );
+
+      const nameText = normalizeSearchText(category.name);
+
+      let score = 0;
+
+      if (nameText.includes(normalizedQuery)) score += 50;
+      if (searchableText.includes(normalizedQuery)) score += 20;
+
+      queryWords.forEach((word) => {
+        if (nameText.includes(word)) score += 20;
+        if (searchableText.includes(word)) score += 5;
+      });
+
+      const allWordsMatch = queryWords.every((word) =>
+        searchableText.includes(word)
+      );
+
+      if (!allWordsMatch) return null;
+
+      return { category, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6);
 };
 
 function Header() {
@@ -143,6 +164,11 @@ function Header() {
 
   const searchResults = useMemo(
     () => searchProductsFlexibly(searchQuery),
+    [searchQuery]
+  );
+
+  const affiliateResults = useMemo(
+    () => searchAffiliateCategories(searchQuery),
     [searchQuery]
   );
 
@@ -173,10 +199,11 @@ function Header() {
     setActiveDropdown(null);
   };
 
+  const totalResults = searchResults.length + affiliateResults.length;
+
   return (
     <header className="site-header">
       <div className="header-container">
-        {/* LOGO */}
         <Link
           to="/"
           className="header-logo"
@@ -188,13 +215,11 @@ function Header() {
           />
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
         <nav className="header-nav desktop-nav">
           <Link to="/" className="nav-link">
             Home
           </Link>
 
-          {/* NEW AFFILIATE SHOPPING MENU */}
           <div className="nav-dropdown">
             <button
               type="button"
@@ -216,7 +241,6 @@ function Header() {
             </div>
           </div>
 
-          {/* EXISTING PACKAGING CATEGORIES */}
           <div className="nav-dropdown">
             <button
               type="button"
@@ -255,7 +279,6 @@ function Header() {
           </Link>
         </nav>
 
-        {/* HEADER ACTIONS */}
         <div className="header-actions">
           <button
             type="button"
@@ -294,7 +317,6 @@ function Header() {
         </div>
       </div>
 
-      {/* SEARCH PANEL */}
       {searchOpen && (
         <div className="header-search-panel">
           <div className="header-search-container">
@@ -312,8 +334,8 @@ function Header() {
                 onChange={(event) =>
                   setSearchQuery(event.target.value)
                 }
-                placeholder="Search packaging products, sizes, materials..."
-                aria-label="Search products"
+                placeholder="Search appliances, crockery, electronics, packaging..."
+                aria-label="Search all shopping categories and packaging products"
                 autoFocus
               />
 
@@ -331,58 +353,93 @@ function Header() {
 
             {searchQuery.trim() && (
               <div className="header-search-results">
-                {searchResults.length > 0 ? (
+                {totalResults > 0 ? (
                   <>
-                    <p className="header-search-result-count">
-                      {searchResults.length === 1
-                        ? '1 product found'
-                        : `${searchResults.length} products found`}
-                    </p>
+                    {affiliateResults.length > 0 && (
+                      <>
+                        <p className="header-search-result-count">
+                          Shopping categories
+                        </p>
 
-                    {searchResults.map(({ product }) => (
-                      <Link
-                        key={product.id}
-                        to={`/product/${product.id}`}
-                        className="header-search-result"
-                        onClick={closeSearch}
-                      >
-                        <div className="header-search-result-image">
-                          {product.images?.[0] ? (
-                            <img
-                              src={product.images[0]}
-                              alt=""
-                            />
-                          ) : (
-                            <span>📦</span>
-                          )}
-                        </div>
+                        {affiliateResults.map(({ category }) => (
+                          <Link
+                            key={category.id}
+                            to={`/discover/${category.id}`}
+                            className="header-search-result"
+                            onClick={closeSearch}
+                          >
+                            <div className="header-search-result-image">
+                              <span>🛍️</span>
+                            </div>
 
-                        <div className="header-search-result-content">
-                          <strong>{product.name}</strong>
+                            <div className="header-search-result-content">
+                              <strong>{category.name}</strong>
+                              <span>Explore shopping category</span>
+                            </div>
 
-                          <span>
-                            {CATEGORIES.find(
-                              (category) =>
-                                category.id === product.categoryId
-                            )?.name || 'Product'}
-                          </span>
+                            <span className="header-search-arrow">
+                              →
+                            </span>
+                          </Link>
+                        ))}
+                      </>
+                    )}
 
-                          {product.capacity && (
-                            <small>{product.capacity}</small>
-                          )}
-                        </div>
+                    {searchResults.length > 0 && (
+                      <>
+                        <p className="header-search-result-count">
+                          {searchResults.length === 1
+                            ? '1 packaging product found'
+                            : `${searchResults.length} packaging products found`}
+                        </p>
 
-                        <span className="header-search-arrow">
-                          →
-                        </span>
-                      </Link>
-                    ))}
+                        {searchResults.map(({ product }) => (
+                          <Link
+                            key={product.id}
+                            to={`/product/${product.id}`}
+                            className="header-search-result"
+                            onClick={closeSearch}
+                          >
+                            <div className="header-search-result-image">
+                              {product.images?.[0] ? (
+                                <img
+                                  src={product.images[0]}
+                                  alt=""
+                                />
+                              ) : (
+                                <span>📦</span>
+                              )}
+                            </div>
+
+                            <div className="header-search-result-content">
+                              <strong>{product.name}</strong>
+
+                              <span>
+                                {CATEGORIES.find(
+                                  (category) =>
+                                    category.id === product.categoryId
+                                )?.name || 'Packaging product'}
+                              </span>
+
+                              {product.capacity && (
+                                <small>{product.capacity}</small>
+                              )}
+                            </div>
+
+                            <span className="header-search-arrow">
+                              →
+                            </span>
+                          </Link>
+                        ))}
+                      </>
+                    )}
                   </>
                 ) : (
                   <div className="header-search-empty">
-                    <strong>No products found</strong>
+                    <strong>No matching results</strong>
                     <p>
-                      Try a product name, size, material or category.
+                      Try another product name or category, such as
+                      crockery, appliances, electronics or packaging.
                     </p>
                   </div>
                 )}
@@ -391,9 +448,9 @@ function Header() {
 
             {!searchQuery.trim() && (
               <div className="header-search-hint">
-                <span>Search by</span>
+                <span>Search across</span>
                 <strong>
-                  product name, size, material, category or code
+                  shopping categories, packaging products, sizes and materials
                 </strong>
               </div>
             )}
@@ -401,7 +458,6 @@ function Header() {
         </div>
       )}
 
-      {/* MOBILE NAVIGATION */}
       {mobileMenuOpen && (
         <nav className="mobile-nav">
           <Link
@@ -412,7 +468,6 @@ function Header() {
             Home
           </Link>
 
-          {/* MOBILE AFFILIATE SHOPPING MENU */}
           <button
             type="button"
             className="mobile-nav-link dropdown-toggle"
@@ -441,7 +496,6 @@ function Header() {
             </div>
           )}
 
-          {/* MOBILE PACKAGING MENU */}
           <button
             type="button"
             className="mobile-nav-link dropdown-toggle"
