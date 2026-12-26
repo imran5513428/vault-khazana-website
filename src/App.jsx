@@ -15,6 +15,7 @@ import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 
 import HomePage from './pages/HomePage';
+import AffiliateShopPage from './pages/AffiliateShopPage';
 import AboutUsPage from './pages/AboutUsPage';
 import CategoryPage from './pages/CategoryPage';
 import AffiliateCategoryPage from './pages/AffiliateCategoryPage';
@@ -148,6 +149,15 @@ function getPageMetadata(pathname) {
     return {
       title: `${SITE_NAME} | Home Appliances, Crockery & More`,
       description: DEFAULT_DESCRIPTION,
+      indexable: true
+    };
+  }
+
+  if (pathname === '/discover') {
+    return {
+      title: `Shop Online | Appliances, Crockery & More | ${SITE_NAME}`,
+      description:
+        'Explore selected home appliances, crockery, electronics, furniture, lifestyle products and business equipment from shopping partners.',
       indexable: true
     };
   }
@@ -520,6 +530,11 @@ function AppContent() {
       <main className="main-content">
         <Routes>
           <Route path="/" element={<HomePage />} />
+
+          <Route
+            path="/discover"
+            element={<AffiliateShopPage />}
+          />
 
           <Route
             path="/about-us"
