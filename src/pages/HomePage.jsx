@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CATEGORIES } from '../data/products';
@@ -200,9 +201,11 @@ function HomePage() {
 
           <div className="category-grid">
             {DISCOVERY_CATEGORIES.map((category) => (
-              <article
+              <Link
+                to={`/discover/${category.id}`}
                 className="category-card category-card--image"
                 key={category.id}
+                aria-label={`Explore ${category.title}`}
               >
                 <div
                   className="category-card-copy"
@@ -246,7 +249,7 @@ function HomePage() {
                     →
                   </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
 
