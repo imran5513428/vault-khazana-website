@@ -32,12 +32,12 @@ function Footer() {
           </Link>
 
           <p className="footer-tagline">
-            Packaging &amp; Food-Service Supplies
+            From Packaging to Brand
           </p>
 
           <p className="footer-description">
-            From everyday food-service packaging to custom packaging
-            solutions for your business.
+            Discover products for modern homes and businesses,
+            alongside packaging and food-service solutions.
           </p>
         </div>
 
@@ -80,47 +80,51 @@ function Footer() {
             </nav>
           </div>
 
-          {/* BUSINESS AND INFORMATION */}
+          {/* SHOPPING DEPARTMENTS */}
           <div className="footer-section">
-            <h4 className="footer-title">Business &amp; Guides</h4>
+            <h4 className="footer-title">Online Shopping</h4>
 
-            <nav className="footer-nav" aria-label="Business and Guides">
-              <Link to="/business-solutions">
-                Business Solutions
+            <nav className="footer-nav" aria-label="Online Shopping">
+              <Link to="/discover">
+                Explore All Departments
               </Link>
 
-              <Link to="/business-solutions">
-                Restaurant Packaging Solutions
+              <Link to="/discover/home-appliances">
+                Home Appliances
               </Link>
 
-              <Link to="/guides">
-                Guides &amp; Buying Advice
+              <Link to="/discover/crockery-dining">
+                Crockery &amp; Dining
               </Link>
 
-              <Link to="/affiliate-disclosure">
-                Affiliate Disclosure
+              <Link to="/discover/electronics">
+                Electronics &amp; Technology
               </Link>
 
-              <Link to="/editorial-policy">
-                Editorial Policy
+              <Link to="/discover/furniture-living">
+                Furniture &amp; Home Living
+              </Link>
+
+              <Link to="/discover/business-equipment">
+                Business &amp; Food Equipment
+              </Link>
+
+              <Link to="/discover/lifestyle">
+                Lifestyle &amp; More
               </Link>
             </nav>
           </div>
 
-          {/* SHOP */}
+          {/* PACKAGING AND BUSINESS */}
           <div className="footer-section">
-            <h4 className="footer-title">Shop</h4>
+            <h4 className="footer-title">Packaging &amp; Business</h4>
 
-            <nav className="footer-nav" aria-label="Shop">
-              <Link to="/">
-                Home
-              </Link>
-
+            <nav className="footer-nav" aria-label="Packaging and Business">
               <Link
                 to="/"
                 state={{ scrollTo: 'shop-by-category' }}
               >
-                All Products
+                All Packaging Products
               </Link>
 
               <Link to="/category/food-containers">
@@ -138,12 +142,46 @@ function Footer() {
               <Link to="/category/foil-wrap">
                 Foil &amp; Wrap
               </Link>
+
+              <Link to="/business-solutions">
+                Business Solutions
+              </Link>
+
+              <Link to="/business-solutions">
+                Restaurant Packaging Solutions
+              </Link>
             </nav>
           </div>
 
-          {/* CONTACT DETAILS */}
+          {/* GUIDES AND CONTACT */}
           <div className="footer-section">
-            <h4 className="footer-title">Contact</h4>
+            <h4 className="footer-title">Information &amp; Contact</h4>
+
+            <nav className="footer-nav" aria-label="Information">
+              <Link to="/guides">
+                Guides &amp; Buying Advice
+              </Link>
+
+              <Link to="/affiliate-disclosure">
+                Affiliate Disclosure
+              </Link>
+
+              <Link to="/editorial-policy">
+                Editorial Policy
+              </Link>
+
+              <Link to="/privacy-policy">
+                Privacy Policy
+              </Link>
+
+              <Link to="/terms-of-service">
+                Terms of Service
+              </Link>
+
+              <Link to="/shipping-policy">
+                Shipping Policy
+              </Link>
+            </nav>
 
             <div className="footer-contact">
               <p>
@@ -165,7 +203,7 @@ function Footer() {
               </p>
 
               <p>
-                <strong>Service Area:</strong>{' '}
+                <strong>Local Packaging Service:</strong>{' '}
                 Islamabad &amp; Rawalpindi, Pakistan
               </p>
             </div>
