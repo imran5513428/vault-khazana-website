@@ -14,7 +14,7 @@
 .home-page a.category-card--image:focus {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto;
+  grid-template-rows: auto auto;
   align-items: start;
   gap: 12px;
   min-width: 0;
@@ -75,11 +75,26 @@
 
 /* ===== CATEGORY CARD COPY ===== */
 
+/* Default layout for text-only affiliate cards. */
+
 .home-page .category-card--image .category-card-copy {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 1;
   min-width: 0;
   align-self: start;
+}
+
+/* Packaging cards have an image above their text. */
+
+.home-page .category-card--image:has(> .category-card-image) .category-card-copy {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* Affiliate card spacing. */
+
+.home-page #affiliate-categories .category-card-copy {
+  padding: 20px !important;
 }
 
 .home-page .category-card--image .category-name {
@@ -101,6 +116,8 @@
 
 /* ===== CATEGORY ARROW ===== */
 
+/* Text-only affiliate cards have the arrow inside their copy. */
+
 .home-page .category-card--image .category-arrow {
   grid-column: 2;
   grid-row: 1;
@@ -111,6 +128,13 @@
   font-size: 22px;
   line-height: 1.3;
   color: #E67E22;
+}
+
+/* Packaging arrows sit beside the text below the image. */
+
+.home-page .category-card--image:has(> .category-card-image) .category-arrow {
+  grid-column: 2;
+  grid-row: 2;
 }
 
 /* ===== AFFILIATE SHOPPING CATEGORIES ===== */
@@ -176,7 +200,7 @@
   .home-page a.category-card--image:active,
   .home-page a.category-card--image:focus {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto;
+    grid-template-rows: auto auto;
     gap: 8px;
     padding: 10px;
     align-content: start;
@@ -188,9 +212,18 @@
   }
 
   .home-page .category-card--image .category-card-copy {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 1;
     align-self: start;
+  }
+
+  .home-page #affiliate-categories .category-card-copy {
+    padding: 12px !important;
+  }
+
+  .home-page .category-card--image:has(> .category-card-image) .category-card-copy {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .home-page .category-card--image .category-name {
@@ -210,6 +243,11 @@
     font-size: 18px;
     line-height: 1.3;
     align-self: center;
+  }
+
+  .home-page .category-card--image:has(> .category-card-image) .category-arrow {
+    grid-column: 2;
+    grid-row: 2;
   }
 }
 
