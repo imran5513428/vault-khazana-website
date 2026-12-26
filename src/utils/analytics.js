@@ -1,10 +1,8 @@
 
-const trackEvent = (eventName, eventData = {}) => {
+export const trackEvent = (eventName, eventData = {}) => {
   if (typeof window === 'undefined') return;
 
-  if (typeof window.gtag !== 'function') {
-    return;
-  }
+  if (typeof window.gtag !== 'function') return;
 
   window.gtag('event', eventName, eventData);
 };
@@ -35,7 +33,7 @@ export const trackMarketSelection = (market) => {
 
 /**
  * Track clicks to an affiliate retailer.
- * Do not send the affiliate URL or its tracking parameters to GA4.
+ * Affiliate URLs and tracking parameters are not sent to GA4.
  */
 export const trackAffiliateClick = (product, market) => {
   if (!product) return;
