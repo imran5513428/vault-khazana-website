@@ -16,8 +16,6 @@ const BAG_OPTIONS = [
   { value: '30x50', label: '30 × 50 in — approx. 12–13 pieces' }
 ];
 
-const ROTI_WARMER_ID = 'insulated-roti-chapati-warmer';
-
 function formatPrice(value) {
   return Number(value || 0).toLocaleString('en-PK', {
     minimumFractionDigits: Number.isInteger(Number(value)) ? 0 : 2,
@@ -124,11 +122,13 @@ function getPriceBasis(item) {
   }
 
   if (unit === 'kg') return `Rs ${formatPrice(price)} / kg`;
+
   if (unit === 'pack') {
     return packSize
       ? `Rs ${formatPrice(price)} / pack of ${packSize} pieces`
       : `Rs ${formatPrice(price)} / pack`;
   }
+
   if (unit === 'carton') return `Rs ${formatPrice(price)} / carton`;
   if (unit === 'roll') return `Rs ${formatPrice(price)} / roll`;
   if (unit === 'set') return `Rs ${formatPrice(price)} / set`;
