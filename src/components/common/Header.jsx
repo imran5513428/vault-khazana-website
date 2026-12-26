@@ -1,9 +1,9 @@
-
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useCartStore from '../../store/cartStore';
 import { CATEGORIES, PRODUCTS } from '../../data/products';
 import { AFFILIATE_CATEGORIES } from '../../data/affiliateCatalog';
+import trackEvent from '../../utils/analytics';
 import './header.css';
 
 const normalizeSearchText = (value) => {
@@ -199,6 +199,18 @@ function Header() {
     setActiveDropdown(null);
   };
 
+  const trackSearchSelection = (resultType, resultName) => {
+    const searchTerm = searchQuery.trim();
+
+    if (!searchTerm) return;
+
+    trackEvent('search', {
+      search_term: searchTerm,
+      search_result_type: resultType,
+      search_result_name: resultName
+    });
+  };
+
   const totalResults = searchResults.length + affiliateResults.length;
 
   return (
@@ -366,7 +378,13 @@ function Header() {
                             key={category.id}
                             to={`/discover/${category.id}`}
                             className="header-search-result"
-                            onClick={closeSearch}
+                            onClick={() => {
+                              trackSearchSelection(
+                                'shopping_category',
+                                category.name
+                              );
+                              closeSearch();
+                            }}
                           >
                             <div className="header-search-result-image">
                               <span>🛍️</span>
@@ -398,7 +416,13 @@ function Header() {
                             key={product.id}
                             to={`/product/${product.id}`}
                             className="header-search-result"
-                            onClick={closeSearch}
+                            onClick={() => {
+                              trackSearchSelection(
+                                'packaging_product',
+                                product.name
+                              );
+                              closeSearch();
+                            }}
                           >
                             <div className="header-search-result-image">
                               {product.images?.[0] ? (
