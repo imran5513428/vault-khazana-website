@@ -1,4 +1,3 @@
-
 import create from 'zustand';
 import { persist } from 'zustand/middleware';
 import { getProductById, getProductLineTotal } from '../data/products';
@@ -392,6 +391,53 @@ const useCartStore = create(
       },
 
       removeFromCart: (productIdOrLineId) => {
+        const itemsToRemove = get().items.filter((item) => {
+          if (getLineKey(item) === productIdOrLineId) return true;
+
+          return (
+            item.productId === productIdOrLineId &&
+            !item.isSpecialOffer
+          );
+        });
+
+        if (itemsToRemove.length > 0) {
+          const removedAnalyticsItems = itemsToRemove.map((item) => {
+            const product = getProductById(item.productId);
+            const rules = getItemRules(item, product);
+            const quantity = Number(item.quantity) || 0;
+
+            return {
+              item_id: item.productId,
+              item_name: item.isSpecialOffer
+                ? item.displayName || product?.name || item.productId
+                : product?.name || item.productId,
+              item_variant: item.variantLabel || undefined,
+              price: rules?.pricePerUnit || 0,
+              quantity
+            };
+          });
+
+          const removedValue = itemsToRemove.reduce((total, item) => {
+            const product = getProductById(item.productId);
+            const rules = getItemRules(item, product);
+            const quantity = Number(item.quantity) || 0;
+
+            if (!rules) return total;
+
+            if (!item.isSpecialOffer && product?.pairOffer) {
+              return total + getProductLineTotal(product, quantity);
+            }
+
+            return total + rules.pricePerUnit * quantity;
+          }, 0);
+
+          trackEvent('remove_from_cart', {
+            currency: 'PKR',
+            value: Number(removedValue.toFixed(2)),
+            items: removedAnalyticsItems
+          });
+        }
+
         set((state) => ({
           items: state.items.filter((item) => {
             if (getLineKey(item) === productIdOrLineId) return false;
