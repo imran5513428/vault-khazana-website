@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { trackWhatsAppClick } from '../../utils/analytics';
 import './footer.css';
 
 function Footer() {
@@ -12,6 +13,10 @@ function Footer() {
 
   const whatsappContactUrl =
     `https://wa.me/923335513428?text=${contactMessage}`;
+
+  const handleWhatsAppClick = () => {
+    trackWhatsAppClick('footer');
+  };
 
   return (
     <footer className="site-footer">
@@ -57,6 +62,7 @@ function Footer() {
                 href={whatsappContactUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleWhatsAppClick}
               >
                 Contact
               </a>
@@ -197,6 +203,7 @@ function Footer() {
                   href={whatsappContactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={handleWhatsAppClick}
                 >
                   +92 333 5513428
                 </a>
