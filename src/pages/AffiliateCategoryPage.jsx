@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import {
@@ -8,6 +8,12 @@ import {
   getAffiliateProductsForCategoryAndMarket,
   hasValidAffiliateDestination
 } from '../data/affiliateCatalog';
+
+import {
+  trackCategoryView,
+  trackMarketSelection,
+  trackAffiliateClick
+} from '../utils/analytics';
 
 const styles = {
   page: {
@@ -194,7 +200,7 @@ function formatPrice(product) {
   }
 }
 
-function AffiliateProductCard({ product }) {
+function AffiliateProductCard({ product, marketId }) {
   const destinationIsValid =
     hasValidAffiliateDestination(product);
 
@@ -235,6 +241,7 @@ function AffiliateProductCard({ product }) {
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
           style={styles.productButton}
+          onClick={() => trackAffiliateClick(product, marketId)}
         >
           View at Retailer
         </a>
@@ -276,6 +283,12 @@ function AffiliateCategoryPage() {
       product.shippingVerified === true
   );
 
+  useEffect(() => {
+    if (category) {
+      trackCategoryView(category, marketId);
+    }
+  }, [category, marketId]);
+
   if (!category) {
     return (
       <section style={styles.page}>
@@ -294,6 +307,15 @@ function AffiliateCategoryPage() {
       </section>
     );
   }
+
+  const handleMarketChange = (event) => {
+    const nextMarket = event.target.value;
+
+    if (nextMarket !== marketId) {
+      trackMarketSelection(nextMarket);
+      setMarketId(nextMarket);
+    }
+  };
 
   return (
     <section style={styles.page}>
@@ -326,7 +348,7 @@ function AffiliateCategoryPage() {
         <select
           id="affiliate-market"
           value={marketId}
-          onChange={(event) => setMarketId(event.target.value)}
+          onChange={handleMarketChange}
           style={styles.select}
         >
           {AFFILIATE_MARKETS.map((market) => (
@@ -364,6 +386,7 @@ function AffiliateCategoryPage() {
             <AffiliateProductCard
               key={product.id}
               product={product}
+              marketId={marketId}
             />
           ))}
         </div>
