@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -87,6 +86,19 @@ const styles = {
     fontSize: '14px',
     fontWeight: 600,
     color: '#34465B'
+  },
+  guidancePanel: {
+    background: '#FFFFFF',
+    border: '1px solid #E1E7EF',
+    borderRadius: '14px',
+    padding: '22px',
+    marginTop: '28px'
+  },
+  guidanceText: {
+    color: '#596779',
+    fontSize: '15px',
+    lineHeight: 1.8,
+    margin: '0 0 14px'
   },
   emptyPanel: {
     background: '#FFFFFF',
@@ -324,7 +336,9 @@ function AffiliateCategoryPage() {
           Home
         </Link>
         {' / '}
-        Shopping Categories
+        <Link to="/discover" style={styles.backLink}>
+          Shopping Categories
+        </Link>
         {' / '}
         {category.name}
       </div>
@@ -410,15 +424,53 @@ function AffiliateCategoryPage() {
         </div>
       )}
 
+      <div style={styles.guidancePanel}>
+        <h2 style={styles.subheading}>
+          Choosing the right {category.name.toLowerCase()}
+        </h2>
+
+        <p style={styles.guidanceText}>
+          The right purchase depends on how you plan to use
+          the product, your available space, your budget and
+          the features that matter in everyday use. Compare
+          product specifications carefully rather than
+          choosing on appearance or price alone.
+        </p>
+
+        <p style={styles.guidanceText}>
+          Before ordering, check the seller's reputation,
+          warranty terms, return policy and the full product
+          description. For larger appliances, electronics,
+          furniture and commercial equipment, pay particular
+          attention to dimensions, power requirements,
+          installation needs and after-sales support.
+        </p>
+
+        <p style={styles.guidanceText}>
+          Delivery is just as important. Check that the
+          retailer accepts orders for your selected country,
+          confirms the delivery cost and provides a realistic
+          delivery estimate. International shipping,
+          customs duties and local taxes may affect the final
+          cost.
+        </p>
+
+        <p style={styles.guidanceText}>
+          Vault Khazana helps shoppers discover products
+          and compare retailer options. Orders, payments,
+          warranties and delivery arrangements are handled
+          by the retailer you choose.
+        </p>
+      </div>
+
       <p style={styles.note}>
-        Vault Khazana provides product discovery. Affiliate
-        purchases and payments are completed directly with
-        the retailer. Prices and availability are controlled
-        by the retailer.
+        Affiliate links may earn Vault Khazana a commission
+        without increasing the price you pay. Prices and
+        availability are controlled by the retailer.
       </p>
 
       <p style={{ marginTop: '28px' }}>
-        <Link to="/" style={styles.backLink}>
+        <Link to="/discover" style={styles.backLink}>
           ← Back to all shopping categories
         </Link>
       </p>
