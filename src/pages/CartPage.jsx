@@ -1,11 +1,12 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
 import {
   getProductById,
   getProductLineTotal
 } from '../data/products';
+import { trackEvent } from '../utils/analytics';
 import '../styles/cart.css';
 
 const BAG_OPTIONS = [
@@ -270,6 +271,21 @@ function CartPage() {
     (total, item) => total + item.subtotal,
     0
   );
+
+  useEffect(() => {
+    if (cartItemsWithDetails.length === 0) return;
+
+    trackEvent('view_cart', {
+      currency: 'PKR',
+      value: cartTotal,
+      items: cartItemsWithDetails.map((item) => ({
+        item_id: item.productId,
+        item_name: getItemName(item),
+        price: getPrice(item),
+        quantity: Number(item.quantity) || 1
+      }))
+    });
+  }, []);
 
   const getItemKey = (item) => item.lineId || item.productId;
 
