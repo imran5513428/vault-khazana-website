@@ -5,49 +5,64 @@ import './faq-section.css';
 
 const FAQS = [
   {
-    question: 'What can I buy from VAULT KHAZANA?',
+    question: 'What can I explore on Vault Khazana?',
     answer:
-      'Explore disposable products, food-service essentials, takeaway packaging, cups, containers, bags, foil and wrap products, tissues and more. Our range serves everyday needs as well as food businesses, offices, retailers and other organisations.'
+      'Vault Khazana brings together online product discovery and packaging solutions. You can explore home appliances, crockery and dining, electronics, furniture, lifestyle products and business equipment. We also offer packaging and food-service supplies for businesses in Rawalpindi and Islamabad.'
   },
   {
-    question: 'Can I order for home use or a small business?',
+    question: 'Can I shop for products in Pakistan, UAE and Saudi Arabia?',
     answer:
-      'Yes. You can shop for household needs, workplaces and business operations. Minimum order quantities and pack sizes vary by product, so check the individual product details before ordering.'
+      'We are developing shopping collections for Pakistan, the UAE, Saudi Arabia and international customers. The products and retailers available to you depend on your country. Always check the retailer website to confirm delivery to your address before placing an order.'
   },
   {
-    question: 'Do you offer bulk and wholesale orders?',
+    question: 'How does buying through Vault Khazana work?',
     answer:
-      'Bulk purchasing is an important part of our offering. Tell us which products you need and the quantities you have in mind. We can discuss applicable pricing, available quantities and options for your order.'
+      'Browse a shopping category, select a product and follow its retailer link. You will be taken to the retailer website, where you can check the latest price, availability, delivery information and terms. The retailer handles your order and payment directly.'
   },
   {
-    question: 'How do I understand the price and pack size?',
+    question: 'Does Vault Khazana sell or deliver affiliate products?',
     answer:
-      'Check each product page for its listed price, selling unit, pack size and minimum order quantity. Some products are priced per piece, while others are sold in packs or by a specified weight or size.'
+      'No. For affiliate products, Vault Khazana helps you discover products and retailer options. The retailer is responsible for accepting your order, collecting payment, arranging delivery and handling customer service, returns and refunds.'
   },
   {
-    question: 'Can you arrange custom-printed packaging for my brand?',
+    question: 'What is an affiliate link?',
     answer:
-      'Yes. VAULT KHAZANA can connect you with an independent printing and branding partner in Islamabad for custom packaging enquiries. The printing partner reviews your requirements, provides the quotation and receives payment directly. Options depend on the packaging type, quantity, artwork and your requirements.'
+      'An affiliate link is a special link that helps a retailer identify visitors referred by a website. If you make an eligible purchase through one of our affiliate links, Vault Khazana may receive a commission. This does not add to the price you pay.'
   },
   {
-    question: 'What should I share for a custom packaging enquiry?',
+    question: 'Are the prices and product availability always current?',
     answer:
-      'Tell us about your business and product, approximate quantity, preferred packaging style or size, budget and required timeline. If you have a logo or artwork, you can share it too. If you are unsure about the packaging, start with your product and goals.'
+      'Retailer prices, offers, stock levels and delivery charges can change. The retailer website is the final source for current prices, product availability, shipping costs and purchase conditions. Please check those details before ordering.'
   },
   {
-    question: 'Can my business reorder supplies regularly?',
+    question: 'Can I return or exchange an affiliate product?',
     answer:
-      'If you need supplies regularly, let us know which products you use and how often you expect to reorder. We can discuss your requirements and confirm availability and quantities for each order.'
+      'Returns, exchanges, warranties and refunds for affiliate purchases are governed by the retailer’s own policies. Please read those policies before buying and contact the retailer directly if you need help with an order.'
   },
   {
-    question: 'How do I confirm delivery charges and timing?',
+    question: 'What packaging products are available locally?',
     answer:
-      'Delivery charges and estimated timing depend on the order and destination. Share your products, quantities and delivery city so these details can be confirmed before you proceed.'
+      'Our packaging department covers takeaway containers, cups, food packaging, bags and other food-service supplies. Product pages provide the available pack sizes, prices and minimum order quantities. Our local packaging service is intended for customers in Rawalpindi and Islamabad.'
   },
   {
-    question: 'What if an item arrives damaged or incorrect?',
+    question: 'Can I order packaging in bulk?',
     answer:
-      'Please contact us promptly with your order details and clear photographs of the affected item and packaging. We will review the issue and explain the appropriate next steps based on the circumstances and applicable order terms.'
+      'Yes. Bulk requirements can be discussed for available packaging products. Share the items, quantities and delivery city so we can confirm availability, pricing and delivery arrangements before you proceed.'
+  },
+  {
+    question: 'Can you arrange custom-printed packaging for my business?',
+    answer:
+      'Yes. We can connect you with an independent printing and branding partner in Islamabad. You can discuss printed cups, branded bags, labels and other packaging requirements. The printing partner will confirm the available options, quotation, payment and production arrangements.'
+  },
+  {
+    question: 'How do I request a custom packaging quotation?',
+    answer:
+      'Tell us about your business, the product you want to package, approximate quantity, preferred size or style and required timeline. If you have a logo or artwork, you can share it as well. We will help direct your enquiry to the appropriate printing partner.'
+  },
+  {
+    question: 'How can I contact Vault Khazana?',
+    answer:
+      'For packaging, branding and general enquiries, you can contact us through WhatsApp at +92 333 5513428 or email info@vaultkhazana.com. For an affiliate purchase, delivery or return issue, please contact the retailer that accepted your order.'
   }
 ];
 
@@ -65,18 +80,18 @@ function FAQSection() {
           <h2 id="faq-heading">Frequently Asked Questions</h2>
 
           <p className="faq-intro-text">
-            Clear answers about everyday supplies, bulk orders and
-            custom-branded packaging — so you can choose what works
-            for your home or business with confidence.
+            Whether you are exploring home appliances and
+            crockery, shopping from an international retailer
+            or looking for packaging for your business, here
+            are some useful answers.
           </p>
 
           <div className="faq-actions">
             <Link
-              to="/"
-              state={{ scrollTo: 'shop-by-category' }}
+              to="/discover"
               className="btn btn-accent faq-shop-button"
             >
-              Explore Products <span aria-hidden="true">→</span>
+              Explore Online Shopping <span aria-hidden="true">→</span>
             </Link>
 
             <Link
@@ -91,9 +106,11 @@ function FAQSection() {
             <span className="faq-help-mark" aria-hidden="true">
               ?
             </span>
+
             <p>
-              Have a specific requirement? Tell us what you need,
-              and we can discuss the available options.
+              Have a question about our local packaging
+              services? Get in touch and tell us what
+              you need.
             </p>
           </div>
         </div>
