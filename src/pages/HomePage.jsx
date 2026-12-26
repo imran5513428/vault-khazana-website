@@ -1,535 +1,429 @@
 
-import React, { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { CATEGORIES } from '../data/products';
-import FAQSection from '../components/common/FAQSection';
-import './pages.css';
-import './good-finds.css';
-import '../styles/home-hero.css';
-import '../styles/category-image-pilot.css';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 
-const DISCOVERY_CATEGORIES = [
-  {
-    id: 'home-appliances',
-    title: 'Home Appliances',
-    description:
-      'Explore refrigerators, washing machines, air conditioners, kitchen appliances and other household essentials.',
-    icon: '⌂',
-    markets: 'Pakistan · UAE · Saudi Arabia · International'
+import {
+  AFFILIATE_MARKETS,
+  getAffiliateCategoryBySlug,
+  getAffiliateProductsForCategoryAndMarket,
+  hasValidAffiliateDestination
+} from '../data/affiliateCatalog';
+
+import {
+  trackCategoryView,
+  trackMarketSelection,
+  trackAffiliateClick
+} from '../utils/analytics';
+
+const styles = {
+  page: {
+    maxWidth: '1180px',
+    margin: '0 auto',
+    padding: '36px 20px 64px',
+    color: '#253247'
   },
-  {
-    id: 'crockery-dining',
-    title: 'Crockery & Dining',
-    description:
-      'Browse dinner sets, plates, glassware, cookware and serving collections for everyday meals and special occasions.',
-    icon: '◉',
-    markets: 'Pakistan · Gulf · International'
+  breadcrumb: {
+    fontSize: '14px',
+    marginBottom: '24px',
+    color: '#687789'
   },
-  {
-    id: 'electronics',
-    title: 'Electronics & Technology',
-    description:
-      'Discover home electronics, smart devices and useful technology for work and everyday life.',
-    icon: '▣',
-    markets: 'Pakistan · Gulf · International'
+  backLink: {
+    color: '#1F3A5C',
+    textDecoration: 'none',
+    fontWeight: 600
   },
-  {
-    id: 'furniture-living',
-    title: 'Furniture & Home Living',
-    description:
-      'Find furniture, lighting, home décor and practical ideas for comfortable living spaces.',
-    icon: '⌂',
-    markets: 'Pakistan · UAE · Saudi Arabia'
+  heading: {
+    color: '#1F3A5C',
+    fontSize: 'clamp(28px, 5vw, 42px)',
+    lineHeight: 1.15,
+    margin: '0 0 14px'
   },
-  {
-    id: 'business-equipment',
-    title: 'Business & Food Equipment',
-    description:
-      'Explore commercial kitchen equipment, restaurant supplies and machinery for food businesses.',
-    icon: '▤',
-    markets: 'Pakistan · Gulf · International'
+  description: {
+    color: '#596779',
+    fontSize: '16px',
+    lineHeight: 1.7,
+    maxWidth: '760px',
+    margin: '0 0 28px'
   },
-  {
-    id: 'lifestyle',
-    title: 'Lifestyle & More',
-    description:
-      'Browse useful everyday products and practical finds across a range of lifestyle categories.',
-    icon: '✦',
-    markets: 'Pakistan · Gulf · International'
+  filterPanel: {
+    background: '#F5F7FA',
+    border: '1px solid #E1E7EF',
+    borderRadius: '14px',
+    padding: '20px',
+    marginBottom: '28px'
+  },
+  filterLabel: {
+    display: 'block',
+    fontSize: '14px',
+    fontWeight: 700,
+    color: '#1F3A5C',
+    marginBottom: '9px'
+  },
+  select: {
+    width: '100%',
+    maxWidth: '380px',
+    padding: '12px 14px',
+    border: '1px solid #C9D3DF',
+    borderRadius: '9px',
+    background: '#FFFFFF',
+    color: '#253247',
+    fontSize: '15px'
+  },
+  subheading: {
+    color: '#1F3A5C',
+    fontSize: '23px',
+    margin: '32px 0 16px'
+  },
+  subcategoryGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
+    gap: '10px'
+  },
+  subcategory: {
+    background: '#FFFFFF',
+    border: '1px solid #E1E7EF',
+    borderRadius: '10px',
+    padding: '13px 12px',
+    fontSize: '14px',
+    fontWeight: 600,
+    color: '#34465B'
+  },
+  emptyPanel: {
+    background: '#FFFFFF',
+    border: '1px solid #E1E7EF',
+    borderRadius: '14px',
+    padding: '28px 22px',
+    marginTop: '24px',
+    textAlign: 'center'
+  },
+  emptyTitle: {
+    color: '#1F3A5C',
+    fontSize: '21px',
+    margin: '0 0 10px'
+  },
+  emptyText: {
+    color: '#687789',
+    lineHeight: 1.7,
+    maxWidth: '650px',
+    margin: '0 auto 18px'
+  },
+  button: {
+    display: 'inline-block',
+    background: '#E67E22',
+    color: '#FFFFFF',
+    padding: '12px 20px',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    fontWeight: 700
+  },
+  productGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+    gap: '18px'
+  },
+  productCard: {
+    border: '1px solid #E1E7EF',
+    borderRadius: '12px',
+    padding: '16px',
+    background: '#FFFFFF'
+  },
+  productImage: {
+    width: '100%',
+    height: '190px',
+    objectFit: 'contain',
+    borderRadius: '8px',
+    background: '#F5F7FA'
+  },
+  retailer: {
+    color: '#687789',
+    fontSize: '13px',
+    margin: '12px 0 5px'
+  },
+  productName: {
+    color: '#1F3A5C',
+    fontSize: '17px',
+    margin: '0 0 10px'
+  },
+  productDescription: {
+    color: '#687789',
+    fontSize: '14px',
+    lineHeight: 1.6
+  },
+  price: {
+    color: '#1F3A5C',
+    fontSize: '19px',
+    fontWeight: 800,
+    margin: '14px 0'
+  },
+  productButton: {
+    display: 'block',
+    textAlign: 'center',
+    background: '#1F3A5C',
+    color: '#FFFFFF',
+    textDecoration: 'none',
+    padding: '12px',
+    borderRadius: '8px',
+    fontWeight: 700
+  },
+  note: {
+    fontSize: '12px',
+    color: '#788493',
+    lineHeight: 1.5,
+    marginTop: '10px'
   }
-];
+};
 
-function HomePage() {
-  const location = useLocation();
+function formatPrice(product) {
+  if (
+    product.price === undefined ||
+    product.price === null ||
+    product.price === ''
+  ) {
+    return null;
+  }
 
-  const contactMessage = encodeURIComponent(
-    'Hello Vault Khazana, I would like help finding a product.'
-  );
+  const amount = Number(product.price);
 
-  const whatsappContactUrl =
-    `https://wa.me/923335513428?text=${contactMessage}`;
+  if (!Number.isFinite(amount)) {
+    return null;
+  }
 
-  useEffect(() => {
-    const targetId = location.state?.scrollTo;
+  const currency = product.currency || 'USD';
 
-    if (!['shop-by-category', 'affiliate-categories', 'faq'].includes(targetId)) {
-      return;
-    }
+  try {
+    return new Intl.NumberFormat('en', {
+      style: 'currency',
+      currency
+    }).format(amount);
+  } catch {
+    return `${currency} ${amount}`;
+  }
+}
 
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(targetId)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [location]);
-
-  const packagingCategories = CATEGORIES.filter(
-    (category) => category.id !== 'takeaway-packaging'
-  );
+function AffiliateProductCard({ product, marketId }) {
+  const destinationIsValid =
+    hasValidAffiliateDestination(product);
 
   return (
-    <div className="home-page">
+    <article style={styles.productCard}>
+      {product.image && (
+        <img
+          src={product.image}
+          alt={product.name}
+          style={styles.productImage}
+          loading="lazy"
+        />
+      )}
 
-      {/* MAIN HERO */}
-      <section className="hero">
-        <div className="hero-container">
-          <div className="hero-visual">
-            <div className="hero-video-frame">
-              <img
-                src={`${import.meta.env.BASE_URL}images/vault-khazana-hero.png`}
-                className="hero-video"
-                alt="Vault Khazana online shopping and packaging solutions"
-                fetchPriority="high"
-              />
+      <p style={styles.retailer}>
+        {product.retailer || 'Retailer listing'}
+      </p>
 
-              <div className="hero-content">
-                <p className="eyebrow">
-                  SHOPPING FOR HOME, KITCHEN & BUSINESS
-                </p>
+      <h3 style={styles.productName}>
+        {product.name}
+      </h3>
 
-                <h1 className="hero-title">
-                  Find What You Need for Everyday Life
-                </h1>
+      {product.description && (
+        <p style={styles.productDescription}>
+          {product.description}
+        </p>
+      )}
 
-                <p className="hero-description">
-                  From home appliances and crockery to electronics,
-                  furniture and business equipment, explore products
-                  and shopping options for different needs and markets.
-                </p>
+      {formatPrice(product) && (
+        <p style={styles.price}>
+          {formatPrice(product)}
+        </p>
+      )}
 
-                <p className="hero-delivery-notice">
-                  Discover shopping options for Pakistan, the UAE,
-                  Saudi Arabia and international destinations.
-                </p>
+      {destinationIsValid ? (
+        <a
+          href={product.affiliateUrl}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          style={styles.productButton}
+          onClick={() => trackAffiliateClick(product, marketId)}
+        >
+          View at Retailer
+        </a>
+      ) : (
+        <p style={styles.note}>
+          Retailer destination is awaiting verification.
+        </p>
+      )}
 
-                <div className="hero-actions">
-                  <a
-                    href="#affiliate-categories"
-                    className="hero-button hero-button-primary"
-                  >
-                    Explore Shopping <span aria-hidden="true">→</span>
-                  </a>
-
-                  <Link
-                    to="/business-solutions"
-                    className="hero-button hero-button-secondary"
-                  >
-                    Packaging Solutions <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MARKET INTRODUCTION */}
-      <section className="section">
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">MORE TO EXPLORE AT VAULT KHAZANA</p>
-
-            <h2>Shopping Ideas for Home and Business</h2>
-
-            <p>
-              Looking for a new kitchen appliance, a dinner set,
-              useful electronics or equipment for your business?
-              Explore our growing range of shopping categories.
-              Product prices, availability and delivery options
-              are confirmed by the retailer.
-            </p>
-          </div>
-
-          <div className="benefits-grid">
-            <div className="benefit-card">
-              <h3>Shopping in Pakistan</h3>
-              <p>
-                Explore products and retailer options for customers
-                shopping within Pakistan.
-              </p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>UAE and Saudi Arabia</h3>
-              <p>
-                Browse shopping categories with Gulf customers
-                and their product needs in mind.
-              </p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>International Shopping</h3>
-              <p>
-                Discover products from international retailers
-                where the destination is supported.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AFFILIATE SHOPPING CATEGORIES */}
-      <section
-        className="section section-categories"
-        id="affiliate-categories"
-      >
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">EXPLORE OUR SHOPPING DEPARTMENTS</p>
-
-            <h2>Shop Home Appliances, Crockery, Electronics & More</h2>
-
-            <p>
-              Explore the categories that matter to your home,
-              kitchen and business. We are building these collections
-              around useful products and retailer options for different
-              shopping destinations.
-            </p>
-          </div>
-
-          <div className="category-grid">
-            {DISCOVERY_CATEGORIES.map((category) => (
-              <Link
-                to={`/discover/${category.id}`}
-                className="category-card category-card--image"
-                key={category.id}
-                aria-label={`Explore ${category.title}`}
-              >
-                <div
-                  className="category-card-copy"
-                  style={{ padding: '28px' }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      display: 'block',
-                      fontSize: '38px',
-                      color: '#E67E22',
-                      marginBottom: '12px'
-                    }}
-                  >
-                    {category.icon}
-                  </span>
-
-                  <h3 className="category-name">
-                    {category.title}
-                  </h3>
-
-                  <p className="category-desc">
-                    {category.description}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: '12px',
-                      lineHeight: 1.6,
-                      opacity: 0.8,
-                      marginTop: '12px'
-                    }}
-                  >
-                    {category.markets}
-                  </p>
-
-                  <span
-                    className="category-arrow"
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <p
-            style={{
-              textAlign: 'center',
-              marginTop: '24px',
-              fontSize: '13px'
-            }}
-          >
-            Our shopping collections are being developed.
-            Products will be added as retailer details,
-            destination availability and affiliate links
-            are checked.
-          </p>
-        </div>
-      </section>
-
-      {/* HOW AFFILIATE SHOPPING WORKS */}
-      <section className="section section-benefits bg-light">
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">A SIMPLE WAY TO DISCOVER PRODUCTS</p>
-
-            <h2>How Shopping Through Vault Khazana Works</h2>
-
-            <p>
-              We help you find products and shopping options.
-              When you choose a retailer, the purchase is completed
-              directly on its website.
-            </p>
-          </div>
-
-          <div className="steps-grid">
-            <div className="step-card">
-              <div className="step-number">1</div>
-              <h3>Explore</h3>
-              <p>
-                Browse our home, kitchen, dining, electronics
-                and business categories.
-              </p>
-            </div>
-
-            <div className="step-card">
-              <div className="step-number">2</div>
-              <h3>Check</h3>
-              <p>
-                Review product information and check whether
-                the retailer serves your destination.
-              </p>
-            </div>
-
-            <div className="step-card">
-              <div className="step-number">3</div>
-              <h3>Visit the Retailer</h3>
-              <p>
-                Open the retailer's website to see its latest
-                price, delivery information and terms.
-              </p>
-            </div>
-
-            <div className="step-card">
-              <div className="step-number">4</div>
-              <h3>Order Directly</h3>
-              <p>
-                Complete your order and payment directly
-                with the retailer.
-              </p>
-            </div>
-          </div>
-
-          <p
-            style={{
-              textAlign: 'center',
-              fontSize: '13px',
-              marginTop: '20px'
-            }}
-          >
-            Some product links may be affiliate links.
-            We may earn a commission from qualifying purchases
-            at no additional cost to you.
-          </p>
-        </div>
-      </section>
-
-      {/* EXISTING PACKAGING STORE */}
-      <section
-        className="section section-categories"
-        id="shop-by-category"
-      >
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">OUR PACKAGING DEPARTMENT</p>
-
-            <h2>Packaging & Food-Service Supplies</h2>
-
-            <p>
-              Need takeaway containers, cups, food packaging
-              or everyday supplies for your business?
-              Explore our existing packaging range, serving
-              customers in Rawalpindi and Islamabad.
-            </p>
-          </div>
-
-          <div className="category-grid">
-            {packagingCategories.map((category) => (
-              <Link
-                key={category.id}
-                to={`/category/${category.slug}`}
-                className="category-card category-card--image"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}images/category-${category.id}.jpg`}
-                  className="category-card-image"
-                  alt={`${category.name} packaging and food-service supplies`}
-                  loading="lazy"
-                />
-
-                <div className="category-card-copy">
-                  <h3 className="category-name">
-                    {category.name}
-                  </h3>
-
-                  <p className="category-desc">
-                    {category.description}
-                  </p>
-                </div>
-
-                <span
-                  className="category-arrow"
-                  aria-hidden="true"
-                >
-                  →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* BUSINESS SOLUTIONS */}
-      <section className="section section-business-solutions">
-        <div className="container">
-          <div className="business-solutions-shell">
-            <div className="business-solutions-copy">
-              <p className="eyebrow">FOR RESTAURANTS & FOOD BUSINESSES</p>
-
-              <h2>Give Your Packaging a Brand of Its Own</h2>
-
-              <p className="business-solutions-lead">
-                Make your business easier to recognise with
-                custom-printed packaging.
-              </p>
-
-              <p className="business-solutions-text">
-                Explore printed cups, takeaway bags, branded food
-                packaging and labels. We can connect you with
-                printing and branding support for your business.
-              </p>
-
-              <div className="business-solutions-tags">
-                <span>Printed Cups</span>
-                <span>Branded Bags</span>
-                <span>Labels &amp; Packaging</span>
-              </div>
-
-              <Link
-                to="/business-solutions"
-                className="btn btn-accent business-solutions-button"
-              >
-                Explore Business Solutions
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-
-            <div
-              className="business-solutions-visual"
-              aria-label="Branded packaging and printing showcase"
-            >
-              <div className="business-visual-glow"></div>
-
-              <img
-                src={`${import.meta.env.BASE_URL}images/business-solutions-showcase.png`}
-                className="business-solutions-showcase-image"
-                alt="Custom printed cups, branded bags and packaging materials"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY VAULT KHAZANA */}
-      <section className="section section-benefits bg-light">
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">WHY EXPLORE VAULT KHAZANA</p>
-
-            <h2>Useful Choices, Clear Information</h2>
-          </div>
-
-          <div className="benefits-grid">
-            <div className="benefit-card">
-              <h3>Different Shopping Categories</h3>
-              <p>
-                Explore home appliances, crockery, electronics,
-                furniture and equipment for businesses.
-              </p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>Clear Retailer Information</h3>
-              <p>
-                Follow product links to retailers and check
-                their current prices, availability and terms.
-              </p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>Shopping by Destination</h3>
-              <p>
-                Explore options for Pakistan, Gulf countries
-                and other international markets.
-              </p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>Local Packaging Support</h3>
-              <p>
-                Our packaging and business solutions remain
-                available for customers in Rawalpindi
-                and Islamabad.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq">
-        <FAQSection />
-      </section>
-
-      {/* CONTACT */}
-      <section className="section section-cta">
-        <div className="container">
-          <div className="cta-content">
-            <h2>Looking for a Particular Product?</h2>
-
-            <p>
-              Get in touch if you need help finding something
-              for your home or business, or if you want to
-              discuss packaging and branding requirements.
-            </p>
-
-            <a
-              href={whatsappContactUrl}
-              className="btn btn-accent btn-lg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Contact Us on WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </div>
+      <p style={styles.note}>
+        Affiliate links may earn Vault Khazana a commission
+        at no additional cost to the customer.
+      </p>
+    </article>
   );
 }
 
-export default HomePage;
+function AffiliateCategoryPage() {
+  const { slug } = useParams();
+  const [marketId, setMarketId] = useState('pakistan');
+
+  const category = getAffiliateCategoryBySlug(slug);
+
+  const products = useMemo(() => {
+    if (!category) {
+      return [];
+    }
+
+    return getAffiliateProductsForCategoryAndMarket(
+      category.id,
+      marketId
+    );
+  }, [category, marketId]);
+
+  const verifiedProducts = products.filter(
+    (product) =>
+      hasValidAffiliateDestination(product) &&
+      product.availabilityVerified === true &&
+      product.shippingVerified === true
+  );
+
+  useEffect(() => {
+    if (category) {
+      trackCategoryView(category, marketId);
+    }
+  }, [category, marketId]);
+
+  if (!category) {
+    return (
+      <section style={styles.page}>
+        <h1 style={styles.heading}>
+          Category not found
+        </h1>
+
+        <p style={styles.description}>
+          This shopping category may have moved or may not
+          be available.
+        </p>
+
+        <Link to="/" style={styles.backLink}>
+          Return to Vault Khazana
+        </Link>
+      </section>
+    );
+  }
+
+  const handleMarketChange = (event) => {
+    const nextMarket = event.target.value;
+
+    if (nextMarket !== marketId) {
+      trackMarketSelection(nextMarket);
+      setMarketId(nextMarket);
+    }
+  };
+
+  return (
+    <section style={styles.page}>
+      <div style={styles.breadcrumb}>
+        <Link to="/" style={styles.backLink}>
+          Home
+        </Link>
+        {' / '}
+        Shopping Categories
+        {' / '}
+        {category.name}
+      </div>
+
+      <h1 style={styles.heading}>
+        {category.name}
+      </h1>
+
+      <p style={styles.description}>
+        {category.description}
+      </p>
+
+      <div style={styles.filterPanel}>
+        <label
+          htmlFor="affiliate-market"
+          style={styles.filterLabel}
+        >
+          Select your shopping destination
+        </label>
+
+        <select
+          id="affiliate-market"
+          value={marketId}
+          onChange={handleMarketChange}
+          style={styles.select}
+        >
+          {AFFILIATE_MARKETS.map((market) => (
+            <option key={market.id} value={market.id}>
+              {market.name}
+            </option>
+          ))}
+        </select>
+
+        <p style={styles.note}>
+          Product availability, prices and delivery options
+          can differ by destination.
+        </p>
+      </div>
+
+      <h2 style={styles.subheading}>
+        Explore this category
+      </h2>
+
+      <div style={styles.subcategoryGrid}>
+        {category.subcategories.map((item) => (
+          <div key={item} style={styles.subcategory}>
+            {item}
+          </div>
+        ))}
+      </div>
+
+      <h2 style={styles.subheading}>
+        Products for your market
+      </h2>
+
+      {verifiedProducts.length > 0 ? (
+        <div style={styles.productGrid}>
+          {verifiedProducts.map((product) => (
+            <AffiliateProductCard
+              key={product.id}
+              product={product}
+              marketId={marketId}
+            />
+          ))}
+        </div>
+      ) : (
+        <div style={styles.emptyPanel}>
+          <h3 style={styles.emptyTitle}>
+            We are researching products for this market
+          </h3>
+
+          <p style={styles.emptyText}>
+            We are building this category with carefully
+            checked retailer listings. We will add products
+            only when their product details, destination
+            availability, shipping information and affiliate
+            links have been verified.
+          </p>
+
+          <Link to="/affiliate-disclosure" style={styles.button}>
+            Our Affiliate Disclosure
+          </Link>
+        </div>
+      )}
+
+      <p style={styles.note}>
+        Vault Khazana provides product discovery. Affiliate
+        purchases and payments are completed directly with
+        the retailer. Prices and availability are controlled
+        by the retailer.
+      </p>
+
+      <p style={{ marginTop: '28px' }}>
+        <Link to="/" style={styles.backLink}>
+          ← Back to all shopping categories
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+export default AffiliateCategoryPage;
