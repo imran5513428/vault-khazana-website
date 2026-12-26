@@ -17,6 +17,7 @@ import Footer from './components/common/Footer';
 import HomePage from './pages/HomePage';
 import AboutUsPage from './pages/AboutUsPage';
 import CategoryPage from './pages/CategoryPage';
+import AffiliateCategoryPage from './pages/AffiliateCategoryPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -38,12 +39,16 @@ import {
   getCategoryBySlug
 } from './data/products';
 
+import {
+  getAffiliateCategoryBySlug
+} from './data/affiliateCatalog';
+
 const SITE_NAME = 'VAULT KHAZANA';
 const SITE_URL = 'https://vaultkhazana.com';
 const SOCIAL_IMAGE = `${SITE_URL}/images/vault-khazana-og-image.jpg`;
 
 const DEFAULT_DESCRIPTION =
-  'Shop packaging and food-service supplies for homes, restaurants, cafes and businesses. Local delivery in Islamabad and Rawalpindi.';
+  'Discover home appliances, crockery, electronics, furniture and business equipment, alongside packaging and food-service supplies.';
 
 function updateMetaTag(attribute, key, content) {
   let element = document.head.querySelector(
@@ -141,9 +146,33 @@ function updateStructuredData() {
 function getPageMetadata(pathname) {
   if (pathname === '/') {
     return {
-      title: `${SITE_NAME} | Packaging & Food-Service Supplies`,
+      title: `${SITE_NAME} | Home Appliances, Crockery & More`,
       description: DEFAULT_DESCRIPTION,
       indexable: true
+    };
+  }
+
+  const affiliateCategoryMatch = pathname.match(
+    /^\/discover\/([^/]+)/
+  );
+
+  if (affiliateCategoryMatch) {
+    const category = getAffiliateCategoryBySlug(
+      decodeURIComponent(affiliateCategoryMatch[1])
+    );
+
+    if (category) {
+      return {
+        title: `${category.name} | ${SITE_NAME}`,
+        description: category.description,
+        indexable: true
+      };
+    }
+
+    return {
+      title: `Category Not Found | ${SITE_NAME}`,
+      description: 'This shopping category could not be found.',
+      indexable: false
     };
   }
 
@@ -207,7 +236,7 @@ function getPageMetadata(pathname) {
     '/about-us': {
       title: `About Us | ${SITE_NAME}`,
       description:
-        'Learn about VAULT KHAZANA and our packaging and food-service supplies.',
+        'Learn about VAULT KHAZANA and our shopping and packaging services.',
       indexable: true
     },
     '/business-solutions': {
@@ -237,7 +266,7 @@ function getPageMetadata(pathname) {
     '/guides': {
       title: `Buying Guides & Advice | ${SITE_NAME}`,
       description:
-        'Practical buying guides for food packaging, crockery, kitchenware, utensils and small-business equipment.',
+        'Practical buying guides for home appliances, crockery, electronics, kitchenware and business equipment.',
       indexable: true
     },
     '/affiliate-disclosure': {
@@ -325,10 +354,9 @@ function RouteMetadata() {
     updateMetaTag('name', 'twitter:description', description);
     updateMetaTag('name', 'twitter:image', SOCIAL_IMAGE);
 
-    // Keep Organization and WebSite structured data available.
     updateStructuredData();
 
-    // Track each page view in Google Analytics 4.
+    // Keep the existing single GA4 setup and page-view tracking.
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
         page_title: metadata.title,
@@ -345,8 +373,6 @@ function RouteMetadata() {
       return;
     }
 
-    // A successful order submission clears the cart.
-    // Track the request only if checkout was previously started.
     if (
       checkoutTrackedRef.current &&
       Array.isArray(cartItems) &&
@@ -503,6 +529,11 @@ function AppContent() {
           <Route
             path="/category/:slug"
             element={<CategoryPage />}
+          />
+
+          <Route
+            path="/discover/:slug"
+            element={<AffiliateCategoryPage />}
           />
 
           <Route
