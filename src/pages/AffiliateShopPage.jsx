@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -55,7 +54,7 @@ const styles = {
     textAlign: 'center'
   },
   sectionText: {
-    maxWidth: '760px',
+    maxWidth: '800px',
     margin: '0 auto 30px',
     textAlign: 'center',
     color: '#687789',
@@ -169,6 +168,25 @@ const styles = {
     lineHeight: 1.7,
     margin: 0
   },
+  informationPanel: {
+    maxWidth: '900px',
+    margin: '0 auto',
+    padding: '26px',
+    border: '1px solid #E1E7EF',
+    borderRadius: '12px',
+    background: '#FFFFFF'
+  },
+  informationTitle: {
+    color: '#1F3A5C',
+    fontSize: '21px',
+    margin: '0 0 12px'
+  },
+  informationText: {
+    color: '#687789',
+    fontSize: '14px',
+    lineHeight: 1.8,
+    margin: '0 0 14px'
+  },
   disclosure: {
     maxWidth: '900px',
     margin: '0 auto',
@@ -188,6 +206,16 @@ const styles = {
     color: '#D66E17',
     fontWeight: 800,
     textDecoration: 'none'
+  },
+  packagingLink: {
+    display: 'inline-block',
+    marginTop: '18px',
+    padding: '12px 20px',
+    borderRadius: '8px',
+    background: '#1F3A5C',
+    color: '#FFFFFF',
+    textDecoration: 'none',
+    fontWeight: 700
   }
 };
 
@@ -203,27 +231,27 @@ const categoryIcons = {
 const processSteps = [
   {
     number: '1',
-    title: 'Explore categories',
+    title: 'Explore products',
     description:
-      'Browse home appliances, crockery, electronics, furniture and business equipment.'
+      'Browse departments and discover products that suit your home, kitchen or business.'
   },
   {
     number: '2',
-    title: 'Choose your destination',
+    title: 'Check your market',
     description:
-      'Check the shopping market relevant to your country before selecting a product.'
+      'Choose the relevant destination and check whether the retailer serves your country.'
   },
   {
     number: '3',
-    title: 'Visit the retailer',
+    title: 'Compare retailer details',
     description:
-      'Follow the product link to the retailer and review its latest price, delivery and return terms.'
+      'Review specifications, price, delivery charges, warranty and return conditions.'
   },
   {
     number: '4',
-    title: 'Order directly',
+    title: 'Order from the retailer',
     description:
-      'Complete your purchase and payment directly with the retailer. Vault Khazana does not process affiliate orders.'
+      'Complete your purchase and payment directly on the retailer website.'
   }
 ];
 
@@ -237,16 +265,17 @@ function AffiliateShopPage() {
           </span>
 
           <h1 style={styles.title}>
-            Discover Better Products.
+            Discover Products for
             <br />
-            Shop with Confidence.
+            Your Home and Business
           </h1>
 
           <p style={styles.heroText}>
-            Explore carefully selected products across home appliances,
-            crockery, electronics, furniture and business equipment.
-            Find shopping opportunities for Pakistan, the Gulf and
-            international markets.
+            Explore home appliances, crockery, kitchen essentials,
+            electronics, furniture and commercial equipment.
+            Vault Khazana brings useful shopping departments
+            together, with a focus on Pakistan, the Gulf and
+            international shopping opportunities.
           </p>
         </div>
       </section>
@@ -257,9 +286,10 @@ function AffiliateShopPage() {
         </h2>
 
         <p style={styles.sectionText}>
-          From modern home appliances to premium dining collections
-          and commercial food equipment, explore our growing product
-          categories.
+          Whether you are furnishing a home, upgrading your kitchen,
+          choosing a new appliance or sourcing equipment for a
+          food business, start with the department that matches
+          what you need.
         </p>
 
         <div style={styles.categoryGrid}>
@@ -296,9 +326,11 @@ function AffiliateShopPage() {
           </h2>
 
           <p style={styles.sectionText}>
-            Our goal is to help customers discover suitable products
-            and retailers according to their destination. Actual
-            availability and delivery depend on each retailer.
+            We are building shopping options for customers in
+            Pakistan, the United Arab Emirates, Saudi Arabia
+            and other international markets. A retailer may
+            serve one country but not another, so always check
+            the destination and delivery terms on its website.
           </p>
 
           <div style={styles.marketGrid}>
@@ -326,12 +358,77 @@ function AffiliateShopPage() {
 
       <section style={styles.section}>
         <h2 style={styles.sectionTitle}>
+          Shopping for Homes, Kitchens and Businesses
+        </h2>
+
+        <p style={styles.sectionText}>
+          Good shopping starts with finding the right product
+          for the job. We want our departments to cover more than
+          small accessories and everyday gadgets.
+        </p>
+
+        <div style={styles.informationPanel}>
+          <h3 style={styles.informationTitle}>
+            Home appliances and kitchen equipment
+          </h3>
+
+          <p style={styles.informationText}>
+            Explore product options such as refrigerators,
+            washing machines, air conditioners, ovens,
+            dishwashers, coffee machines and other kitchen
+            appliances. Check dimensions, capacity, energy use,
+            voltage compatibility and local warranty support
+            before making a decision.
+          </p>
+
+          <h3 style={styles.informationTitle}>
+            Crockery, cookware and dining
+          </h3>
+
+          <p style={styles.informationText}>
+            Browse ideas for dinner sets, porcelain and ceramic
+            crockery, glassware, serving collections, cookware
+            and cutlery. Consider the material, number of pieces,
+            care instructions and suitability for everyday use
+            or special occasions.
+          </p>
+
+          <h3 style={styles.informationTitle}>
+            Commercial and food business equipment
+          </h3>
+
+          <p style={styles.informationText}>
+            Businesses may need commercial ovens, food
+            preparation equipment, refrigeration, restaurant
+            machinery, coffee shop equipment and packaging
+            machinery. For larger purchases, confirm capacity,
+            installation requirements, electrical specifications,
+            spare parts and after-sales service.
+          </p>
+
+          <h3 style={styles.informationTitle}>
+            Electronics and home living
+          </h3>
+
+          <p style={styles.informationText}>
+            Our wider shopping departments also cover televisions,
+            computers, audio equipment, furniture, lighting,
+            storage and selected lifestyle products. Compare
+            specifications and seller terms rather than relying
+            on photographs alone.
+          </p>
+        </div>
+      </section>
+
+      <section style={styles.section}>
+        <h2 style={styles.sectionTitle}>
           How Vault Khazana Works
         </h2>
 
         <p style={styles.sectionText}>
-          We help you discover products. Retailers handle the
-          actual purchase, payment, delivery and after-sales service.
+          Our role is to help you discover products and retailer
+          options. The retailer handles the actual order,
+          payment, delivery, warranty and after-sales service.
         </p>
 
         <div style={styles.processGrid}>
@@ -357,6 +454,31 @@ function AffiliateShopPage() {
       </section>
 
       <section style={styles.section}>
+        <div style={styles.informationPanel}>
+          <h2 style={styles.sectionTitle}>
+            Still Need Packaging Supplies?
+          </h2>
+
+          <p style={styles.sectionText}>
+            Vault Khazana also retains its original packaging
+            business section for food businesses, retailers and
+            other customers looking for packaging products.
+            Local packaging orders continue to be handled
+            separately from affiliate shopping.
+          </p>
+
+          <div style={{ textAlign: 'center' }}>
+            <Link
+              to="/"
+              style={styles.packagingLink}
+            >
+              Visit Vault Khazana Home & Packaging
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section style={styles.section}>
         <div style={styles.disclosure}>
           <h2 style={styles.sectionTitle}>
             Transparent Affiliate Shopping
@@ -366,6 +488,7 @@ function AffiliateShopPage() {
             Some product links may be affiliate links. If you
             purchase through an eligible link, Vault Khazana
             may earn a commission at no additional cost to you.
+            We aim to identify affiliate links clearly.
             Product prices, availability, delivery and returns
             are determined by the retailer.
           </p>
