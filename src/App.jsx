@@ -4,6 +4,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation
 } from 'react-router-dom';
 
@@ -18,7 +19,6 @@ import HomePage from './pages/HomePage';
 import AffiliateShopPage from './pages/AffiliateShopPage';
 import AboutUsPage from './pages/AboutUsPage';
 import CategoryPage from './pages/CategoryPage';
-import AffiliateCategoryPage from './pages/AffiliateCategoryPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -79,7 +79,6 @@ function updateCanonicalLink(url) {
   element.setAttribute('href', url);
 }
 
-/* Add Organization and WebSite structured data for search engines. */
 function updateStructuredData() {
   const structuredData = {
     '@context': 'https://schema.org',
@@ -173,15 +172,16 @@ function getPageMetadata(pathname) {
 
     if (category) {
       return {
-        title: `${category.name} | ${SITE_NAME}`,
-        description: category.description,
-        indexable: true
+        title: `Shop Online | ${SITE_NAME}`,
+        description:
+          'Discover selected products from online shopping platforms.',
+        indexable: false
       };
     }
 
     return {
-      title: `Category Not Found | ${SITE_NAME}`,
-      description: 'This shopping category could not be found.',
+      title: `Shop Online | ${SITE_NAME}`,
+      description: 'Browse our central online shopping collection.',
       indexable: false
     };
   }
@@ -366,7 +366,6 @@ function RouteMetadata() {
 
     updateStructuredData();
 
-    // Keep the existing single GA4 setup and page-view tracking.
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
         page_title: metadata.title,
@@ -504,6 +503,11 @@ function AppContent() {
           />
 
           <Route
+            path="/discover/:slug"
+            element={<Navigate to="/discover" replace />}
+          />
+
+          <Route
             path="/about-us"
             element={<AboutUsPage />}
           />
@@ -511,11 +515,6 @@ function AppContent() {
           <Route
             path="/category/:slug"
             element={<CategoryPage />}
-          />
-
-          <Route
-            path="/discover/:slug"
-            element={<AffiliateCategoryPage />}
           />
 
           <Route
