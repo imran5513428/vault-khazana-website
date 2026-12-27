@@ -157,46 +157,10 @@ export const AFFILIATE_CATEGORIES = [
   }
 ];
 
-export const AFFILIATE_PRODUCTS = [
-  {
-    id: 'temu-multifunctional-onion-chopper',
-    name: 'Multifunctional Stainless Steel Onion Chopper',
-    slug: 'multifunctional-stainless-steel-onion-chopper',
-    categoryId: 'kitchen-gadgets',
-    subcategory: 'Choppers & Slicers',
-
-    description:
-      'A multifunctional stainless steel kitchen tool advertised for onion chopping, chive and vegetable slicing, peeling, grating and bottle opening. Check the selected variant and included components on Temu before ordering.',
-
-    shortDescription:
-      'A versatile kitchen tool advertised for chopping, slicing, peeling, grating and bottle opening.',
-
-    retailer: 'Temu',
-
-    retailerUrl:
-      'https://www.temu.com/multifunctional-onion-chopper-for-domestic-industrial-and-commercial-use--slicer-peeler-bottle-opener---grater-peeler-and-vegetable-slicer-sturdy-stainless-steel-with-onion-chopper-multifunctional-kitchen-tool-g-606080482544704.html',
-
-    affiliateUrl: 'https://temu.to/k/ecwsg2e27l5',
-
-    // No unverified product image is used.
-
-    markets: ['pakistan'],
-
-    price: 523,
-    currency: 'PKR',
-
-    priceNote:
-      'Rs. 523 coupon price supplied on 27 December 2026. Temu states that discounts may vary. Check the live listing and checkout price.',
-
-    shippingNote:
-      'Pakistan delivery and final shipping charges have not yet been confirmed. Check Temu checkout before ordering.',
-
-    lastVerified: '2026-12-27',
-    shippingVerified: false,
-    availabilityVerified: false,
-    featured: true
-  }
-];
+// No products are currently published.
+// Add products only after checking their affiliate links,
+// target-market eligibility and delivery details.
+export const AFFILIATE_PRODUCTS = [];
 
 export const getAffiliateCategoryBySlug = (slug) =>
   AFFILIATE_CATEGORIES.find(
