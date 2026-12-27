@@ -1,437 +1,74 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  AFFILIATE_PRODUCTS,
-  AFFILIATE_MARKETS
-} from '../data/affiliateCatalog';
-
-const styles = {
-  page: {
-    color: '#253247',
-    background: '#FFFFFF'
-  },
-  hero: {
-    background: 'linear-gradient(135deg, #1F3A5C 0%, #294D73 100%)',
-    color: '#FFFFFF',
-    padding: '65px 20px',
-    textAlign: 'center'
-  },
-  heroInner: {
-    maxWidth: '920px',
-    margin: '0 auto'
-  },
-  eyebrow: {
-    display: 'inline-block',
-    color: '#FFD39B',
-    fontSize: '13px',
-    fontWeight: 700,
-    letterSpacing: '1.5px',
-    textTransform: 'uppercase',
-    marginBottom: '16px'
-  },
-  title: {
-    fontSize: 'clamp(32px, 6vw, 54px)',
-    lineHeight: 1.12,
-    margin: '0 0 20px',
-    fontWeight: 800
-  },
-  heroText: {
-    maxWidth: '760px',
-    margin: '0 auto',
-    color: '#E5EDF5',
-    fontSize: '17px',
-    lineHeight: 1.8
-  },
-  section: {
-    maxWidth: '1180px',
-    margin: '0 auto',
-    padding: '48px 20px'
-  },
-  sectionTitle: {
-    color: '#1F3A5C',
-    fontSize: 'clamp(24px, 4vw, 32px)',
-    margin: '0 0 12px'
-  },
-  sectionText: {
-    color: '#687789',
-    fontSize: '15px',
-    lineHeight: 1.8,
-    margin: '0 0 25px'
-  },
-  intro: {
-    textAlign: 'center',
-    maxWidth: '800px',
-    margin: '0 auto 30px'
-  },
-  marketSection: {
-    background: '#F5F7FA'
-  },
-  marketGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
-    gap: '14px'
-  },
-  marketCard: {
-    padding: '20px',
-    border: '1px solid #E1E7EF',
-    borderRadius: '12px',
-    background: '#FFFFFF'
-  },
-  marketName: {
-    color: '#1F3A5C',
-    fontWeight: 800,
-    fontSize: '17px',
-    margin: '0 0 8px'
-  },
-  marketCurrency: {
-    color: '#D66E17',
-    fontWeight: 700,
-    fontSize: '14px',
-    margin: '0 0 8px'
-  },
-  marketDescription: {
-    color: '#687789',
-    fontSize: '13px',
-    lineHeight: 1.6,
-    margin: 0
-  },
-  productGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-    gap: '20px'
-  },
-  productCard: {
-    padding: '24px',
-    border: '1px solid #E1E7EF',
-    borderRadius: '14px',
-    background: '#FFFFFF',
-    boxShadow: '0 5px 18px rgba(31, 58, 92, 0.05)'
-  },
-  productIcon: {
-    fontSize: '34px',
-    marginBottom: '14px'
-  },
-  productTitle: {
-    color: '#1F3A5C',
-    fontSize: '18px',
-    lineHeight: 1.4,
-    margin: '0 0 10px'
-  },
-  productText: {
-    color: '#687789',
-    fontSize: '14px',
-    lineHeight: 1.7,
-    margin: '0 0 15px'
-  },
-  productNote: {
-    color: '#687789',
-    fontSize: '12px',
-    lineHeight: 1.6,
-    margin: '0 0 15px'
-  },
-  productLink: {
-    display: 'inline-block',
-    padding: '11px 17px',
-    borderRadius: '7px',
-    background: '#E67E22',
-    color: '#FFFFFF',
-    textDecoration: 'none',
-    fontWeight: 700,
-    fontSize: '14px'
-  },
-  retailer: {
-    display: 'block',
-    color: '#687789',
-    fontSize: '12px',
-    marginBottom: '12px'
-  },
-  informationPanel: {
-    padding: '26px',
-    border: '1px solid #E1E7EF',
-    borderRadius: '12px',
-    background: '#FFFFFF'
-  },
-  informationTitle: {
-    color: '#1F3A5C',
-    fontSize: '21px',
-    margin: '0 0 12px'
-  },
-  informationText: {
-    color: '#687789',
-    fontSize: '14px',
-    lineHeight: 1.8,
-    margin: '0 0 18px'
-  },
-  packagingLink: {
-    display: 'inline-block',
-    marginTop: '8px',
-    padding: '12px 20px',
-    borderRadius: '8px',
-    background: '#1F3A5C',
-    color: '#FFFFFF',
-    textDecoration: 'none',
-    fontWeight: 700
-  },
-  disclosure: {
-    maxWidth: '900px',
-    margin: '0 auto',
-    padding: '25px',
-    border: '1px solid #E1E7EF',
-    borderRadius: '12px',
-    background: '#FFFFFF',
-    textAlign: 'center'
-  },
-  disclosureText: {
-    color: '#687789',
-    fontSize: '14px',
-    lineHeight: 1.8,
-    margin: '0 0 14px'
-  },
-  disclosureLink: {
-    color: '#D66E17',
-    fontWeight: 800,
-    textDecoration: 'none'
-  }
-};
-
-const marketNames = {
-  pakistan: 'Pakistan',
-  uae: 'United Arab Emirates',
-  'saudi-arabia': 'Saudi Arabia',
-  international: 'International'
-};
 
 function AffiliateShopPage() {
-  const availableProducts = AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      product.featured === true &&
-      product.availabilityVerified === true &&
-      product.affiliateUrl &&
-      product.markets?.length > 0
-  );
-
-  const activeMarkets = AFFILIATE_MARKETS.filter(
-    (market) =>
-      market.id === 'pakistan' || market.id === 'uae'
-  );
-
   return (
-    <main style={styles.page}>
-      <section style={styles.hero}>
-        <div style={styles.heroInner}>
-          <span style={styles.eyebrow}>
+    <main className="vk-shop-page">
+      <section className="vk-shop-hero">
+        <div className="vk-shop-hero-inner">
+          <p className="vk-shop-eyebrow">
             VAULT KHAZANA ONLINE SHOPPING
-          </span>
+          </p>
 
-          <h1 style={styles.title}>
+          <h1>
             Discover Products.
             <br />
             Shop Across Markets.
           </h1>
 
-          <p style={styles.heroText}>
+          <p>
             From useful kitchen gadgets and home essentials
             to electronics, appliances and business equipment,
-            explore products from selected online retailers
+            explore selected products from online retailers
             in one convenient place.
           </p>
         </div>
       </section>
 
-      <section style={styles.section}>
-        <div style={styles.intro}>
-          <h2 style={styles.sectionTitle}>
-            Shop Online
-          </h2>
+      <section className="vk-shop-content">
+        <div className="vk-shop-heading">
+          <p className="vk-shop-label">EXPLORE OUR COLLECTION</p>
 
-          <p style={styles.sectionText}>
-            We are building a carefully selected collection
-            of products from different shopping platforms.
-            Our aim is to make it easier to discover useful
-            products and compare shopping opportunities
-            across supported destinations.
+          <h2>Shop Online</h2>
+
+          <p>
+            Discover practical and interesting products from
+            different shopping platforms. We are building our
+            collection carefully, with attention to product
+            quality, seller information and delivery options.
           </p>
         </div>
 
-        {availableProducts.length > 0 ? (
-          <div style={styles.productGrid}>
-            {availableProducts.map((product) => (
-              <article
-                key={product.id}
-                style={styles.productCard}
-              >
-                <div style={styles.productIcon}>
-                  🛍️
-                </div>
+        <div className="vk-shop-empty">
+          <h3>New Finds Are on the Way</h3>
 
-                <h3 style={styles.productTitle}>
-                  {product.name}
-                </h3>
-
-                <span style={styles.retailer}>
-                  Available through {product.retailer}
-                </span>
-
-                <p style={styles.productText}>
-                  {product.description}
-                </p>
-
-                <p style={styles.productNote}>
-                  Shopping destinations:{' '}
-                  {product.markets
-                    .map((id) => marketNames[id] || id)
-                    .join(', ')}
-                </p>
-
-                <a
-                  href={product.affiliateUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  style={styles.productLink}
-                >
-                  View Product →
-                </a>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div style={styles.informationPanel}>
-            <h3 style={styles.informationTitle}>
-              New products are on the way
-            </h3>
-
-            <p style={styles.informationText}>
-              We are reviewing products and shopping
-              opportunities from different marketplaces.
-              Our collection will grow as suitable products,
-              destination availability and affiliate links
-              are verified.
-            </p>
-          </div>
-        )}
-      </section>
-
-      <section style={styles.marketSection}>
-        <div style={styles.section}>
-          <div style={styles.intro}>
-            <h2 style={styles.sectionTitle}>
-              Our Shopping Destinations
-            </h2>
-
-            <p style={styles.sectionText}>
-              We are beginning with Pakistan and the UAE.
-              We plan to expand our shopping opportunities
-              to Saudi Arabia, the USA, Europe and other
-              international markets as suitable retailer
-              programmes become available.
-            </p>
-          </div>
-
-          <div style={styles.marketGrid}>
-            {activeMarkets.map((market) => (
-              <article
-                key={market.id}
-                style={styles.marketCard}
-              >
-                <h3 style={styles.marketName}>
-                  {market.name}
-                </h3>
-
-                <p style={styles.marketCurrency}>
-                  Currency: {market.currency}
-                </p>
-
-                <p style={styles.marketDescription}>
-                  {market.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section style={styles.section}>
-        <div style={styles.informationPanel}>
-          <h2 style={styles.informationTitle}>
-            More Than Just Everyday Gadgets
-          </h2>
-
-          <p style={styles.informationText}>
-            Our shopping collection will cover useful
-            products across home appliances, kitchen
-            equipment, crockery, cookware, electronics,
-            furniture, personal accessories, home living
-            and selected business equipment.
-          </p>
-
-          <p style={styles.informationText}>
-            We will introduce products as we find worthwhile
-            options from reliable retailers. Product
-            specifications, seller details, prices and
-            destination availability will be checked before
-            products are featured.
-          </p>
-
-          <h3 style={styles.informationTitle}>
-            Shopping for Homes and Businesses
-          </h3>
-
-          <p style={styles.informationText}>
-            We also recognise the needs of restaurants,
-            cafés, retailers and other businesses looking
-            for equipment, machinery and bulk supplies.
-            Our collection will include suitable business
-            products as those opportunities are verified.
+          <p>
+            We are reviewing products from selected online
+            retailers. New items will appear here as their
+            listings, affiliate links and shopping destinations
+            are checked.
           </p>
         </div>
-      </section>
 
-      <section style={styles.section}>
-        <div style={styles.informationPanel}>
-          <h2 style={styles.informationTitle}>
-            Still Looking for Packaging Supplies?
-          </h2>
-
-          <p style={styles.informationText}>
-            Vault Khazana continues to serve its original
-            packaging and business-supplies customers.
-            Our packaging business remains a separate
-            department from the international affiliate
-            shopping collection.
-          </p>
-
-          <Link
-            to="/"
-            style={styles.packagingLink}
-          >
-            Visit Vault Khazana Home & Packaging
+        <p className="vk-shop-disclosure">
+          Some links on this website may be affiliate links.
+          We may earn a commission from qualifying purchases
+          at no additional cost to you.
+          {' '}
+          <Link to="/affiliate-disclosure">
+            Learn more
           </Link>
-        </div>
-      </section>
+        </p>
 
-      <section style={styles.section}>
-        <div style={styles.disclosure}>
-          <h2 style={styles.sectionTitle}>
-            Transparent Affiliate Shopping
-          </h2>
-
-          <p style={styles.disclosureText}>
-            Some product links on Vault Khazana may be
-            affiliate links. If you make an eligible purchase
-            through one of these links, we may earn a
-            commission at no additional cost to you.
-            Affiliate relationships do not determine
-            whether a product is featured. Product prices,
-            availability, shipping, payment, warranty and
-            returns are controlled by the respective retailer.
+        <div className="vk-shop-packaging-link">
+          <p>
+            Looking for packaging and food-service supplies
+            in Rawalpindi or Islamabad?
           </p>
 
-          <Link
-            to="/affiliate-disclosure"
-            style={styles.disclosureLink}
-          >
-            Read our Affiliate Disclosure →
+          <Link to="/">
+            Visit our Packaging Department →
           </Link>
         </div>
       </section>
@@ -439,4 +76,215 @@ function AffiliateShopPage() {
   );
 }
 
-export default AffiliateShopPage;
+const shopStyles = `
+.vk-shop-page {
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: #253247;
+}
+
+.vk-shop-hero {
+  width: 100%;
+  padding: 52px 20px 48px;
+  background: linear-gradient(135deg, #1F3A5C 0%, #294D73 100%);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.vk-shop-hero-inner {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.vk-shop-eyebrow {
+  margin: 0 0 14px;
+  color: #FFD39B;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  line-height: 1.5;
+}
+
+.vk-shop-hero h1 {
+  margin: 0 0 16px;
+  color: #FFFFFF;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+}
+
+.vk-shop-hero-inner > p:last-child {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #E5EDF5;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.vk-shop-content {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 38px 22px 48px;
+}
+
+.vk-shop-heading {
+  max-width: 760px;
+  margin: 0 auto 26px;
+  text-align: center;
+}
+
+.vk-shop-label {
+  margin: 0 0 8px;
+  color: #D66E17;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.vk-shop-heading h2 {
+  margin: 0 0 10px;
+  color: #1F3A5C;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.vk-shop-heading > p:last-child {
+  margin: 0;
+  color: #687789;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.vk-shop-empty {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 25px 22px;
+  border: 1px solid #E1E7EF;
+  border-radius: 12px;
+  background: #F8FAFC;
+  text-align: center;
+}
+
+.vk-shop-empty h3 {
+  margin: 0 0 9px;
+  color: #1F3A5C;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.vk-shop-empty p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #687789;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.vk-shop-disclosure {
+  max-width: 780px;
+  margin: 18px auto 0;
+  color: #687789;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.vk-shop-disclosure a {
+  color: #C56A19;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.vk-shop-packaging-link {
+  max-width: 780px;
+  margin: 28px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #E8ECF1;
+  text-align: center;
+}
+
+.vk-shop-packaging-link p {
+  margin: 0 0 8px;
+  color: #687789;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vk-shop-packaging-link a {
+  color: #1F3A5C;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .vk-shop-hero {
+    padding: 34px 18px 32px;
+  }
+
+  .vk-shop-eyebrow {
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 1.1px;
+  }
+
+  .vk-shop-hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(29px, 8vw, 36px);
+    line-height: 1.13;
+  }
+
+  .vk-shop-hero-inner > p:last-child {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .vk-shop-content {
+    padding: 28px 17px 34px;
+  }
+
+  .vk-shop-heading {
+    margin-bottom: 20px;
+  }
+
+  .vk-shop-heading h2 {
+    font-size: 27px;
+  }
+
+  .vk-shop-heading > p:last-child {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .vk-shop-empty {
+    padding: 21px 16px;
+  }
+
+  .vk-shop-empty h3 {
+    font-size: 18px;
+  }
+
+  .vk-shop-empty p {
+    font-size: 13px;
+  }
+
+  .vk-shop-packaging-link {
+    margin-top: 22px;
+    padding-top: 17px;
+  }
+}
+`;
+
+function StyledAffiliateShopPage() {
+  return (
+    <>
+      <style>{shopStyles}</style>
+      <AffiliateShopPage />
+    </>
+  );
+}
+
+export default StyledAffiliateShopPage;
