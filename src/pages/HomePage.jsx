@@ -8,57 +8,6 @@ import './good-finds.css';
 import '../styles/home-hero.css';
 import '../styles/category-image-pilot.css';
 
-const DISCOVERY_CATEGORIES = [
-  {
-    id: 'home-appliances',
-    title: 'Home Appliances',
-    description:
-      'Explore refrigerators, washing machines, air conditioners, kitchen appliances and other household essentials.',
-    icon: '⌂',
-    markets: 'Pakistan · UAE · Saudi Arabia · International'
-  },
-  {
-    id: 'crockery-dining',
-    title: 'Crockery & Dining',
-    description:
-      'Browse dinner sets, plates, glassware, cookware and serving collections for everyday meals and special occasions.',
-    icon: '◉',
-    markets: 'Pakistan · Gulf · International'
-  },
-  {
-    id: 'electronics',
-    title: 'Electronics & Technology',
-    description:
-      'Discover home electronics, smart devices and useful technology for work and everyday life.',
-    icon: '▣',
-    markets: 'Pakistan · Gulf · International'
-  },
-  {
-    id: 'furniture-living',
-    title: 'Furniture & Home Living',
-    description:
-      'Find furniture, lighting, home décor and practical ideas for comfortable living spaces.',
-    icon: '⌂',
-    markets: 'Pakistan · UAE · Saudi Arabia'
-  },
-  {
-    id: 'business-equipment',
-    title: 'Business & Food Equipment',
-    description:
-      'Explore commercial kitchen equipment, restaurant supplies and machinery for food businesses.',
-    icon: '▤',
-    markets: 'Pakistan · Gulf · International'
-  },
-  {
-    id: 'lifestyle',
-    title: 'Lifestyle & More',
-    description:
-      'Browse useful everyday products and practical finds across a range of lifestyle categories.',
-    icon: '✦',
-    markets: 'Pakistan · Gulf · International'
-  }
-];
-
 function HomePage() {
   const location = useLocation();
 
@@ -72,7 +21,7 @@ function HomePage() {
   useEffect(() => {
     const targetId = location.state?.scrollTo;
 
-    if (!['shop-by-category', 'affiliate-categories', 'faq'].includes(targetId)) {
+    if (!['shop-by-category', 'faq'].includes(targetId)) {
       return;
     }
 
@@ -106,38 +55,40 @@ function HomePage() {
               />
 
               <div className="hero-content">
-                <p className="eyebrow">
-                  SHOPPING FOR HOME, KITCHEN & BUSINESS
+                <p className="hero-eyebrow">
+                  SHOP ONLINE • PACKAGING • BUSINESS SOLUTIONS
                 </p>
 
                 <h1 className="hero-title">
-                  Find What You Need for Everyday Life
+                  Discover Useful Products for Everyday Life
                 </h1>
 
                 <p className="hero-description">
-                  From home appliances and crockery to electronics,
-                  furniture and business equipment, explore products
-                  and shopping options for different needs and markets.
+                  From practical home and kitchen finds to useful
+                  technology and business equipment, discover
+                  selected products from retailers serving
+                  different shopping destinations.
                 </p>
 
                 <p className="hero-delivery-notice">
-                  Discover shopping options for Pakistan, the UAE,
-                  Saudi Arabia and international destinations.
+                  Explore shopping options for Pakistan, the UAE
+                  and other supported international markets.
                 </p>
 
                 <div className="hero-actions">
-                  <a
-                    href="#affiliate-categories"
+                  <Link
+                    to="/discover"
                     className="hero-button hero-button-primary"
                   >
-                    Explore Shopping <span aria-hidden="true">→</span>
-                  </a>
+                    Shop Online <span aria-hidden="true">→</span>
+                  </Link>
 
                   <Link
                     to="/business-solutions"
                     className="hero-button hero-button-secondary"
                   >
-                    Packaging Solutions <span aria-hidden="true">→</span>
+                    Packaging Solutions
+                    <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </div>
@@ -146,140 +97,60 @@ function HomePage() {
         </div>
       </section>
 
-      {/* MARKET INTRODUCTION */}
+      {/* SHOP ONLINE INTRODUCTION */}
       <section className="section">
         <div className="container">
           <div className="section-heading">
-            <p className="eyebrow">MORE TO EXPLORE AT VAULT KHAZANA</p>
+            <p className="eyebrow">ONLINE SHOPPING AT VAULT KHAZANA</p>
 
-            <h2>Shopping Ideas for Home and Business</h2>
+            <h2>One Place to Discover Useful Products</h2>
 
             <p>
-              Looking for a new kitchen appliance, a dinner set,
-              useful electronics or equipment for your business?
-              Explore our growing range of shopping categories.
-              Product prices, availability and delivery options
-              are confirmed by the retailer.
+              We bring together selected products from online
+              retailers so you can explore useful finds for your
+              home, kitchen and business. Our catalogue will grow
+              as products, retailer information and destination
+              availability are checked.
             </p>
+
+            <Link
+              to="/discover"
+              className="btn btn-primary"
+              style={{ marginTop: '22px' }}
+            >
+              Explore Shop Online →
+            </Link>
           </div>
 
           <div className="benefits-grid">
             <div className="benefit-card">
-              <h3>Shopping in Pakistan</h3>
+              <h3>Selected Products</h3>
               <p>
-                Explore products and retailer options for customers
-                shopping within Pakistan.
+                Discover useful products chosen for their
+                practicality, value and appeal.
               </p>
             </div>
 
             <div className="benefit-card">
-              <h3>UAE and Saudi Arabia</h3>
+              <h3>Different Retailers</h3>
               <p>
-                Browse shopping categories with Gulf customers
-                and their product needs in mind.
+                Explore products from established online
+                marketplaces and specialist stores.
               </p>
             </div>
 
             <div className="benefit-card">
-              <h3>International Shopping</h3>
+              <h3>Shopping Destinations</h3>
               <p>
-                Discover products from international retailers
-                where the destination is supported.
+                Find retailer options for Pakistan, the Gulf
+                and other supported markets.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* AFFILIATE SHOPPING CATEGORIES */}
-      <section
-        className="section section-categories"
-        id="affiliate-categories"
-      >
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">EXPLORE OUR SHOPPING DEPARTMENTS</p>
-
-            <h2>Shop Home Appliances, Crockery, Electronics & More</h2>
-
-            <p>
-              Explore the categories that matter to your home,
-              kitchen and business. We are building these collections
-              around useful products and retailer options for different
-              shopping destinations.
-            </p>
-          </div>
-
-          <div className="category-grid">
-            {DISCOVERY_CATEGORIES.map((category) => (
-              <Link
-                to={`/discover/${category.id}`}
-                className="category-card category-card--image"
-                key={category.id}
-                aria-label={`Explore ${category.title}`}
-              >
-                <div
-                  className="category-card-copy"
-                  style={{ padding: '28px' }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      display: 'block',
-                      fontSize: '38px',
-                      color: '#E67E22',
-                      marginBottom: '12px'
-                    }}
-                  >
-                    {category.icon}
-                  </span>
-
-                  <h3 className="category-name">
-                    {category.title}
-                  </h3>
-
-                  <p className="category-desc">
-                    {category.description}
-                  </p>
-
-                  <p
-                    style={{
-                      fontSize: '12px',
-                      lineHeight: 1.6,
-                      opacity: 0.8,
-                      marginTop: '12px'
-                    }}
-                  >
-                    {category.markets}
-                  </p>
-
-                  <span
-                    className="category-arrow"
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <p
-            style={{
-              textAlign: 'center',
-              marginTop: '24px',
-              fontSize: '13px'
-            }}
-          >
-            Our shopping collections are being developed.
-            Products will be added as retailer details,
-            destination availability and affiliate links
-            are checked.
-          </p>
-        </div>
-      </section>
-
-      {/* HOW AFFILIATE SHOPPING WORKS */}
+      {/* HOW SHOPPING WORKS */}
       <section className="section section-benefits bg-light">
         <div className="container">
           <div className="section-heading">
@@ -288,9 +159,9 @@ function HomePage() {
             <h2>How Shopping Through Vault Khazana Works</h2>
 
             <p>
-              We help you find products and shopping options.
-              When you choose a retailer, the purchase is completed
-              directly on its website.
+              Find something interesting, check the retailer's
+              information and complete your purchase directly
+              on the retailer's website.
             </p>
           </div>
 
@@ -299,17 +170,17 @@ function HomePage() {
               <div className="step-number">1</div>
               <h3>Explore</h3>
               <p>
-                Browse our home, kitchen, dining, electronics
-                and business categories.
+                Browse our growing selection of useful products
+                for everyday needs.
               </p>
             </div>
 
             <div className="step-card">
               <div className="step-number">2</div>
-              <h3>Check</h3>
+              <h3>Compare</h3>
               <p>
-                Review product information and check whether
-                the retailer serves your destination.
+                Review product details, retailer information
+                and destination availability.
               </p>
             </div>
 
@@ -317,7 +188,7 @@ function HomePage() {
               <div className="step-number">3</div>
               <h3>Visit the Retailer</h3>
               <p>
-                Open the retailer's website to see its latest
+                Open the retailer's website to check its latest
                 price, delivery information and terms.
               </p>
             </div>
@@ -355,7 +226,7 @@ function HomePage() {
           <div className="section-heading">
             <p className="eyebrow">OUR PACKAGING DEPARTMENT</p>
 
-            <h2>Packaging & Food-Service Supplies</h2>
+            <h2>Packaging &amp; Food-Service Supplies</h2>
 
             <p>
               Need takeaway containers, cups, food packaging
@@ -406,7 +277,9 @@ function HomePage() {
         <div className="container">
           <div className="business-solutions-shell">
             <div className="business-solutions-copy">
-              <p className="eyebrow">FOR RESTAURANTS & FOOD BUSINESSES</p>
+              <p className="eyebrow">
+                FOR RESTAURANTS &amp; FOOD BUSINESSES
+              </p>
 
               <h2>Give Your Packaging a Brand of Its Own</h2>
 
@@ -464,26 +337,27 @@ function HomePage() {
 
           <div className="benefits-grid">
             <div className="benefit-card">
-              <h3>Different Shopping Categories</h3>
+              <h3>Carefully Selected Finds</h3>
               <p>
-                Explore home appliances, crockery, electronics,
-                furniture and equipment for businesses.
+                We focus on useful products and clear
+                information rather than filling the catalogue
+                with random listings.
               </p>
             </div>
 
             <div className="benefit-card">
-              <h3>Clear Retailer Information</h3>
+              <h3>Retailer Transparency</h3>
               <p>
-                Follow product links to retailers and check
-                their current prices, availability and terms.
+                Check current prices, availability, delivery
+                and purchase terms directly with the retailer.
               </p>
             </div>
 
             <div className="benefit-card">
-              <h3>Shopping by Destination</h3>
+              <h3>Multiple Destinations</h3>
               <p>
-                Explore options for Pakistan, Gulf countries
-                and other international markets.
+                Discover products and retailer options
+                for supported shopping markets.
               </p>
             </div>
 
@@ -491,8 +365,7 @@ function HomePage() {
               <h3>Local Packaging Support</h3>
               <p>
                 Our packaging and business solutions remain
-                available for customers in Rawalpindi
-                and Islamabad.
+                available in Rawalpindi and Islamabad.
               </p>
             </div>
           </div>
