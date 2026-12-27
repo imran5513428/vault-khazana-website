@@ -49,7 +49,7 @@ const SITE_URL = 'https://vaultkhazana.com';
 const SOCIAL_IMAGE = `${SITE_URL}/images/vault-khazana-og-image.jpg`;
 
 const DEFAULT_DESCRIPTION =
-  'Discover home appliances, crockery, electronics, furniture and business equipment, alongside packaging and food-service supplies.';
+  'Discover useful products for modern homes and businesses, alongside packaging and food-service solutions.';
 
 function updateMetaTag(attribute, key, content) {
   let element = document.head.querySelector(
@@ -147,7 +147,7 @@ function updateStructuredData() {
 function getPageMetadata(pathname) {
   if (pathname === '/') {
     return {
-      title: `${SITE_NAME} | Home Appliances, Crockery & More`,
+      title: `${SITE_NAME} | From Packaging to Brand`,
       description: DEFAULT_DESCRIPTION,
       indexable: true
     };
@@ -155,9 +155,9 @@ function getPageMetadata(pathname) {
 
   if (pathname === '/discover') {
     return {
-      title: `Shop Online | Appliances, Crockery & More | ${SITE_NAME}`,
+      title: `Shop Online | VAULT KHAZANA`,
       description:
-        'Explore selected home appliances, crockery, electronics, furniture, lifestyle products and business equipment from shopping partners.',
+        'Discover selected products from online shopping platforms, with useful finds for homes and businesses.',
       indexable: true
     };
   }
@@ -276,7 +276,7 @@ function getPageMetadata(pathname) {
     '/guides': {
       title: `Buying Guides & Advice | ${SITE_NAME}`,
       description:
-        'Practical buying guides for home appliances, crockery, electronics, kitchenware and business equipment.',
+        'Practical buying guides and useful information for homes and businesses.',
       indexable: true
     },
     '/affiliate-disclosure': {
@@ -486,46 +486,13 @@ function RouteScrollManager() {
   return null;
 }
 
-function DeliveryAnnouncement() {
-  return (
-    <div
-      className="delivery-announcement"
-      role="region"
-      aria-label="Delivery information"
-    >
-      <div
-        className="delivery-announcement__track"
-        aria-hidden="true"
-      >
-        <span className="delivery-announcement__message">
-          LOCAL DELIVERY ONLY — ISLAMABAD &amp; RAWALPINDI
-        </span>
-
-        <span className="delivery-announcement__message delivery-announcement__message--second">
-          DELIVERY CHARGES CONFIRMED BEFORE DISPATCH
-        </span>
-      </div>
-
-      <p className="delivery-announcement__accessible">
-        Local delivery only in Islamabad and Rawalpindi.
-        Delivery charges are confirmed before dispatch.
-      </p>
-    </div>
-  );
-}
-
 function AppContent() {
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
-
   return (
     <div className="app">
       <RouteMetadata />
       <RouteScrollManager />
 
       <Header />
-
-      {isHomePage && <DeliveryAnnouncement />}
 
       <main className="main-content">
         <Routes>
