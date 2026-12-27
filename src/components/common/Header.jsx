@@ -1,8 +1,8 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useCartStore from '../../store/cartStore';
 import { CATEGORIES, PRODUCTS } from '../../data/products';
-import { AFFILIATE_CATEGORIES } from '../../data/affiliateCatalog';
 import trackEvent from '../../utils/analytics';
 import './header.css';
 
@@ -107,51 +107,6 @@ const searchProductsFlexibly = (query) => {
     .slice(0, 8);
 };
 
-const searchAffiliateCategories = (query) => {
-  const normalizedQuery = normalizeSearchText(query);
-
-  if (!normalizedQuery) return [];
-
-  const queryWords = normalizedQuery.split(/\s+/).filter(Boolean);
-
-  return AFFILIATE_CATEGORIES
-    .map((category) => {
-      const searchableText = normalizeSearchText(
-        [
-          category.id,
-          category.name,
-          category.slug,
-          category.description
-        ]
-          .filter(Boolean)
-          .join(' ')
-      );
-
-      const nameText = normalizeSearchText(category.name);
-
-      let score = 0;
-
-      if (nameText.includes(normalizedQuery)) score += 50;
-      if (searchableText.includes(normalizedQuery)) score += 20;
-
-      queryWords.forEach((word) => {
-        if (nameText.includes(word)) score += 20;
-        if (searchableText.includes(word)) score += 5;
-      });
-
-      const allWordsMatch = queryWords.every((word) =>
-        searchableText.includes(word)
-      );
-
-      if (!allWordsMatch) return null;
-
-      return { category, score };
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 6);
-};
-
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -164,11 +119,6 @@ function Header() {
 
   const searchResults = useMemo(
     () => searchProductsFlexibly(searchQuery),
-    [searchQuery]
-  );
-
-  const affiliateResults = useMemo(
-    () => searchAffiliateCategories(searchQuery),
     [searchQuery]
   );
 
@@ -211,8 +161,6 @@ function Header() {
     });
   };
 
-  const totalResults = searchResults.length + affiliateResults.length;
-
   return (
     <header className="site-header">
       <div className="header-container">
@@ -232,26 +180,9 @@ function Header() {
             Home
           </Link>
 
-          <div className="nav-dropdown">
-            <button
-              type="button"
-              className="nav-link dropdown-toggle"
-            >
-              Shop Online ▼
-            </button>
-
-            <div className="dropdown-menu">
-              {AFFILIATE_CATEGORIES.map((category) => (
-                <Link
-                  key={category.id}
-                  to={`/discover/${category.id}`}
-                  className="dropdown-item"
-                >
-                  {category.name}
-                </Link>
-              ))}
-            </div>
-          </div>
+          <Link to="/discover" className="nav-link">
+            Shop Online
+          </Link>
 
           <div className="nav-dropdown">
             <button
@@ -346,8 +277,8 @@ function Header() {
                 onChange={(event) =>
                   setSearchQuery(event.target.value)
                 }
-                placeholder="Search appliances, crockery, electronics, packaging..."
-                aria-label="Search all shopping categories and packaging products"
+                placeholder="Search packaging, products, sizes and materials..."
+                aria-label="Search packaging products"
                 autoFocus
               />
 
@@ -365,106 +296,72 @@ function Header() {
 
             {searchQuery.trim() && (
               <div className="header-search-results">
-                {totalResults > 0 ? (
+                {searchResults.length > 0 ? (
                   <>
-                    {affiliateResults.length > 0 && (
-                      <>
-                        <p className="header-search-result-count">
-                          Shopping categories
-                        </p>
+                    <p className="header-search-result-count">
+                      {searchResults.length === 1
+                        ? '1 packaging product found'
+                        : `${searchResults.length} packaging products found`}
+                    </p>
 
-                        {affiliateResults.map(({ category }) => (
-                          <Link
-                            key={category.id}
-                            to={`/discover/${category.id}`}
-                            className="header-search-result"
-                            onClick={() => {
-                              trackSearchSelection(
-                                'shopping_category',
-                                category.name
-                              );
-                              closeSearch();
-                            }}
-                          >
-                            <div className="header-search-result-image">
-                              <span>🛍️</span>
-                            </div>
+                    {searchResults.map(({ product }) => (
+                      <Link
+                        key={product.id}
+                        to={`/product/${product.id}`}
+                        className="header-search-result"
+                        onClick={() => {
+                          trackSearchSelection(
+                            'packaging_product',
+                            product.name
+                          );
+                          closeSearch();
+                        }}
+                      >
+                        <div className="header-search-result-image">
+                          {product.images?.[0] ? (
+                            <img
+                              src={product.images[0]}
+                              alt=""
+                            />
+                          ) : (
+                            <span>📦</span>
+                          )}
+                        </div>
 
-                            <div className="header-search-result-content">
-                              <strong>{category.name}</strong>
-                              <span>Explore shopping category</span>
-                            </div>
+                        <div className="header-search-result-content">
+                          <strong>{product.name}</strong>
 
-                            <span className="header-search-arrow">
-                              →
-                            </span>
-                          </Link>
-                        ))}
-                      </>
-                    )}
+                          <span>
+                            {CATEGORIES.find(
+                              (category) =>
+                                category.id === product.categoryId
+                            )?.name || 'Packaging product'}
+                          </span>
 
-                    {searchResults.length > 0 && (
-                      <>
-                        <p className="header-search-result-count">
-                          {searchResults.length === 1
-                            ? '1 packaging product found'
-                            : `${searchResults.length} packaging products found`}
-                        </p>
+                          {product.capacity && (
+                            <small>{product.capacity}</small>
+                          )}
+                        </div>
 
-                        {searchResults.map(({ product }) => (
-                          <Link
-                            key={product.id}
-                            to={`/product/${product.id}`}
-                            className="header-search-result"
-                            onClick={() => {
-                              trackSearchSelection(
-                                'packaging_product',
-                                product.name
-                              );
-                              closeSearch();
-                            }}
-                          >
-                            <div className="header-search-result-image">
-                              {product.images?.[0] ? (
-                                <img
-                                  src={product.images[0]}
-                                  alt=""
-                                />
-                              ) : (
-                                <span>📦</span>
-                              )}
-                            </div>
-
-                            <div className="header-search-result-content">
-                              <strong>{product.name}</strong>
-
-                              <span>
-                                {CATEGORIES.find(
-                                  (category) =>
-                                    category.id === product.categoryId
-                                )?.name || 'Packaging product'}
-                              </span>
-
-                              {product.capacity && (
-                                <small>{product.capacity}</small>
-                              )}
-                            </div>
-
-                            <span className="header-search-arrow">
-                              →
-                            </span>
-                          </Link>
-                        ))}
-                      </>
-                    )}
+                        <span className="header-search-arrow">
+                          →
+                        </span>
+                      </Link>
+                    ))}
                   </>
                 ) : (
                   <div className="header-search-empty">
-                    <strong>No matching results</strong>
+                    <strong>No matching packaging products</strong>
                     <p>
-                      Try another product name or category, such as
-                      crockery, appliances, electronics or packaging.
+                      Try another product name, size, material or
+                      packaging term.
                     </p>
+                    <Link
+                      to="/discover"
+                      onClick={closeSearch}
+                    >
+                      Browse Shop Online →
+                    </Link>
                   </div>
                 )}
               </div>
@@ -472,9 +369,9 @@ function Header() {
 
             {!searchQuery.trim() && (
               <div className="header-search-hint">
-                <span>Search across</span>
+                <span>Search packaging products by</span>
                 <strong>
-                  shopping categories, packaging products, sizes and materials
+                  product name, size, capacity and material
                 </strong>
               </div>
             )}
@@ -492,33 +389,13 @@ function Header() {
             Home
           </Link>
 
-          <button
-            type="button"
-            className="mobile-nav-link dropdown-toggle"
-            onClick={() =>
-              setActiveDropdown(
-                activeDropdown === 'shop' ? null : 'shop'
-              )
-            }
+          <Link
+            to="/discover"
+            className="mobile-nav-link"
+            onClick={closeMobileMenu}
           >
-            Shop Online{' '}
-            {activeDropdown === 'shop' ? '▲' : '▼'}
-          </button>
-
-          {activeDropdown === 'shop' && (
-            <div className="mobile-dropdown">
-              {AFFILIATE_CATEGORIES.map((category) => (
-                <Link
-                  key={category.id}
-                  to={`/discover/${category.id}`}
-                  className="mobile-dropdown-item"
-                  onClick={closeMobileMenu}
-                >
-                  {category.name}
-                </Link>
-              ))}
-            </div>
-          )}
+            Shop Online
+          </Link>
 
           <button
             type="button"
