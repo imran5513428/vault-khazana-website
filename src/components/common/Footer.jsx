@@ -22,7 +22,6 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-container">
 
-        {/* BRAND INTRODUCTION */}
         <div className="footer-brand">
           <Link
             to="/"
@@ -41,22 +40,19 @@ function Footer() {
           </p>
 
           <p className="footer-description">
-            Discover products for modern homes and businesses,
-            alongside packaging and food-service solutions.
+            Discover useful products for modern homes and
+            businesses, alongside packaging and food-service
+            solutions.
           </p>
         </div>
 
-        {/* FOOTER NAVIGATION COLUMNS */}
         <div className="footer-content">
 
-          {/* COMPANY */}
           <div className="footer-section">
             <h4 className="footer-title">Company</h4>
 
             <nav className="footer-nav" aria-label="Company">
-              <Link to="/about-us">
-                About Us
-              </Link>
+              <Link to="/about-us">About Us</Link>
 
               <a
                 href={whatsappContactUrl}
@@ -86,46 +82,31 @@ function Footer() {
             </nav>
           </div>
 
-          {/* SHOPPING DEPARTMENTS */}
           <div className="footer-section">
             <h4 className="footer-title">Online Shopping</h4>
 
             <nav className="footer-nav" aria-label="Online Shopping">
               <Link to="/discover">
-                Explore All Departments
+                Shop Online
               </Link>
 
-              <Link to="/discover/home-appliances">
-                Home Appliances
+              <Link to="/affiliate-disclosure">
+                Affiliate Disclosure
               </Link>
 
-              <Link to="/discover/crockery-dining">
-                Crockery &amp; Dining
-              </Link>
-
-              <Link to="/discover/electronics">
-                Electronics &amp; Technology
-              </Link>
-
-              <Link to="/discover/furniture-living">
-                Furniture &amp; Home Living
-              </Link>
-
-              <Link to="/discover/business-equipment">
-                Business &amp; Food Equipment
-              </Link>
-
-              <Link to="/discover/lifestyle">
-                Lifestyle &amp; More
+              <Link to="/guides">
+                Shopping Guides
               </Link>
             </nav>
           </div>
 
-          {/* PACKAGING AND BUSINESS */}
           <div className="footer-section">
             <h4 className="footer-title">Packaging &amp; Business</h4>
 
-            <nav className="footer-nav" aria-label="Packaging and Business">
+            <nav
+              className="footer-nav"
+              aria-label="Packaging and Business"
+            >
               <Link
                 to="/"
                 state={{ scrollTo: 'shop-by-category' }}
@@ -159,19 +140,10 @@ function Footer() {
             </nav>
           </div>
 
-          {/* GUIDES AND CONTACT */}
           <div className="footer-section">
             <h4 className="footer-title">Information &amp; Contact</h4>
 
             <nav className="footer-nav" aria-label="Information">
-              <Link to="/guides">
-                Guides &amp; Buying Advice
-              </Link>
-
-              <Link to="/affiliate-disclosure">
-                Affiliate Disclosure
-              </Link>
-
               <Link to="/editorial-policy">
                 Editorial Policy
               </Link>
@@ -218,7 +190,6 @@ function Footer() {
 
         </div>
 
-        {/* COPYRIGHT AND LEGAL LINKS */}
         <div className="footer-bottom">
           <div className="footer-bottom-content">
             <p className="footer-copyright">
