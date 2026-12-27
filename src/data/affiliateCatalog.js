@@ -1,274 +1,520 @@
 
-/**
- * VAULT KHAZANA — AFFILIATE CATALOGUE
- *
- * Products are listed by market. Retailer prices, coupons and delivery
- * can change; always check the retailer's final checkout page.
- */
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  getAffiliateProductsByMarket,
+  hasValidAffiliateDestination
+} from '../data/affiliateCatalog';
 
-export const AFFILIATE_MARKETS = [
-  {
-    id: 'pakistan',
-    name: 'Pakistan',
-    currency: 'PKR',
-    currencySymbol: 'Rs',
-    description: 'Products and retailers serving customers in Pakistan.'
-  },
-  {
-    id: 'uae',
-    name: 'United Arab Emirates',
-    shortName: 'UAE',
-    currency: 'AED',
-    currencySymbol: 'AED',
-    description: 'Shopping opportunities for customers in the UAE.'
-  },
-  {
-    id: 'saudi-arabia',
-    name: 'Saudi Arabia',
-    shortName: 'Saudi Arabia',
-    currency: 'SAR',
-    currencySymbol: 'SAR',
-    description: 'Shopping opportunities for customers in Saudi Arabia.'
-  },
-  {
-    id: 'international',
-    name: 'International',
-    currency: 'USD',
-    currencySymbol: '$',
-    description: 'International retailers and eligible shipping destinations.'
+function AffiliateShopPage() {
+  const products = getAffiliateProductsByMarket('pakistan');
+
+  return (
+    <main className="vk-shop-page">
+      <section className="vk-shop-hero">
+        <div className="vk-shop-hero-inner">
+          <p className="vk-shop-eyebrow">
+            VAULT KHAZANA ONLINE SHOPPING
+          </p>
+
+          <h1>
+            Discover Products.
+            <br />
+            Shop Across Markets.
+          </h1>
+
+          <p>
+            From useful kitchen gadgets and home essentials
+            to electronics, appliances and business equipment,
+            explore selected products from online retailers
+            in one convenient place.
+          </p>
+        </div>
+      </section>
+
+      <section className="vk-shop-content">
+        <div className="vk-shop-heading">
+          <p className="vk-shop-label">EXPLORE OUR COLLECTION</p>
+          <h2>Shop Online</h2>
+          <p>
+            Discover practical and interesting products from
+            different shopping platforms. We are building our
+            collection carefully, with attention to product
+            quality, seller information and delivery options.
+          </p>
+        </div>
+
+        {products.length > 0 ? (
+          <div className="vk-shop-grid">
+            {products.map((product) => (
+              <article className="vk-product-card" key={product.id}>
+                <div className="vk-product-image-placeholder">
+                  <span className="vk-product-image-icon">✦</span>
+                  <span>Product image</span>
+                </div>
+
+                <div className="vk-product-details">
+                  <p className="vk-product-category">
+                    {product.subcategory || 'Featured Product'}
+                  </p>
+
+                  <h3>{product.name}</h3>
+
+                  <p className="vk-product-description">
+                    {product.shortDescription || product.description}
+                  </p>
+
+                  <div className="vk-product-price">
+                    <strong>
+                      Rs. {Number(product.price).toLocaleString('en-PK')}
+                    </strong>
+                    <span>Indicative coupon price</span>
+                  </div>
+
+                  {product.priceNote && (
+                    <p className="vk-product-note">
+                      {product.priceNote}
+                    </p>
+                  )}
+
+                  {product.shippingNote && (
+                    <p className="vk-product-shipping">
+                      {product.shippingNote}
+                    </p>
+                  )}
+
+                  <p className="vk-product-retailer">
+                    Available through: <strong>{product.retailer}</strong>
+                  </p>
+
+                  {hasValidAffiliateDestination(product) ? (
+                    <a
+                      className="vk-product-buy"
+                      href={product.affiliateUrl}
+                      target="_blank"
+                      rel="sponsored nofollow noopener noreferrer"
+                    >
+                      Buy on {product.retailer} ↗
+                    </a>
+                  ) : (
+                    <span className="vk-product-unavailable">
+                      Shopping link coming soon
+                    </span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="vk-shop-empty">
+            <h3>New Finds Are on the Way</h3>
+            <p>
+              We are reviewing products from selected online
+              retailers. New items will appear here as their
+              listings, affiliate links and shopping destinations
+              are checked.
+            </p>
+          </div>
+        )}
+
+        <p className="vk-shop-disclosure">
+          Some links on this website may be affiliate links.
+          We may earn a commission from qualifying purchases
+          at no additional cost to you. Prices, discounts and
+          delivery availability can change.
+          {' '}
+          <Link to="/affiliate-disclosure">
+            Learn more
+          </Link>
+        </p>
+
+        <div className="vk-shop-packaging-link">
+          <p>
+            Looking for packaging and food-service supplies
+            in Rawalpindi or Islamabad?
+          </p>
+
+          <Link to="/">
+            Visit our Packaging Department →
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+const shopStyles = `
+.vk-shop-page {
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: #253247;
+}
+
+.vk-shop-hero {
+  width: 100%;
+  padding: 52px 20px 48px;
+  background: linear-gradient(135deg, #1F3A5C 0%, #294D73 100%);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.vk-shop-hero-inner {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.vk-shop-eyebrow {
+  margin: 0 0 14px;
+  color: #FFD39B;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  line-height: 1.5;
+}
+
+.vk-shop-hero h1 {
+  margin: 0 0 16px;
+  color: #FFFFFF;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+}
+
+.vk-shop-hero-inner > p:last-child {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #E5EDF5;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.vk-shop-content {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 38px 22px 48px;
+}
+
+.vk-shop-heading {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.vk-shop-label {
+  margin: 0 0 8px;
+  color: #D66E17;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.vk-shop-heading h2 {
+  margin: 0 0 10px;
+  color: #1F3A5C;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.vk-shop-heading > p:last-child {
+  margin: 0;
+  color: #687789;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.vk-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.vk-product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #E1E7EF;
+  border-radius: 13px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(31, 58, 92, 0.06);
+}
+
+.vk-product-image-placeholder {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #F5F7FA;
+  color: #7A8795;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vk-product-image-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #E8EDF3;
+  color: #1F3A5C;
+  font-size: 27px;
+}
+
+.vk-product-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 19px;
+}
+
+.vk-product-category {
+  margin: 0 0 8px;
+  color: #D66E17;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.vk-product-details h3 {
+  margin: 0 0 10px;
+  color: #1F3A5C;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.vk-product-description {
+  margin: 0 0 16px;
+  color: #687789;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.vk-product-price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 10px;
+}
+
+.vk-product-price strong {
+  color: #1F3A5C;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.vk-product-price span {
+  color: #7A8795;
+  font-size: 11px;
+}
+
+.vk-product-note,
+.vk-product-shipping {
+  margin: 0 0 9px;
+  color: #687789;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.vk-product-retailer {
+  margin: 8px 0 16px;
+  color: #687789;
+  font-size: 12px;
+}
+
+.vk-product-retailer strong {
+  color: #1F3A5C;
+}
+
+.vk-product-buy {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding: 13px 16px;
+  border-radius: 7px;
+  background: #E67E22;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.vk-product-buy:hover {
+  background: #C96816;
+  color: #FFFFFF;
+}
+
+.vk-product-unavailable {
+  display: block;
+  padding: 13px 16px;
+  border-radius: 7px;
+  background: #E8ECF1;
+  color: #687789;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.vk-shop-empty {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 25px 22px;
+  border: 1px solid #E1E7EF;
+  border-radius: 12px;
+  background: #F8FAFC;
+  text-align: center;
+}
+
+.vk-shop-empty h3 {
+  margin: 0 0 9px;
+  color: #1F3A5C;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.vk-shop-empty p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #687789;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.vk-shop-disclosure {
+  max-width: 780px;
+  margin: 20px auto 0;
+  color: #687789;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.vk-shop-disclosure a {
+  color: #C56A19;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.vk-shop-packaging-link {
+  max-width: 780px;
+  margin: 28px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #E8ECF1;
+  text-align: center;
+}
+
+.vk-shop-packaging-link p {
+  margin: 0 0 8px;
+  color: #687789;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vk-shop-packaging-link a {
+  color: #1F3A5C;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+@media (max-width: 850px) {
+  .vk-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-];
+}
 
-export const AFFILIATE_CATEGORIES = [
-  {
-    id: 'home-appliances',
-    slug: 'home-appliances',
-    name: 'Home Appliances',
-    description:
-      'Large and small home appliances, kitchen appliances and modern household equipment.',
-    image: '/images/affiliate-home-appliances.jpg',
-    subcategories: [
-      'Refrigerators',
-      'Washing Machines',
-      'Dishwashers',
-      'Air Conditioners',
-      'Ovens & Microwaves',
-      'Cooking Appliances',
-      'Coffee Machines',
-      'Vacuum Cleaners'
-    ]
-  },
-  {
-    id: 'kitchen-gadgets',
-    slug: 'kitchen-gadgets',
-    name: 'Kitchen Gadgets',
-    description:
-      'Useful kitchen tools, food preparation gadgets, slicers, peelers and everyday cooking accessories.',
-    subcategories: [
-      'Choppers & Slicers',
-      'Peelers & Graters',
-      'Food Preparation',
-      'Kitchen Utensils',
-      'Cooking Accessories'
-    ]
-  },
-  {
-    id: 'crockery-dining',
-    slug: 'crockery-dining',
-    name: 'Crockery & Dining',
-    description:
-      'Dinner sets, tableware, serving collections, cookware and dining essentials.',
-    image: '/images/affiliate-crockery-dining.jpg',
-    subcategories: [
-      'Dinner Sets',
-      'Porcelain & Bone China',
-      'Ceramic Crockery',
-      'Glassware',
-      'Serving Sets',
-      'Cookware',
-      'Cutlery',
-      'Table Accessories'
-    ]
-  },
-  {
-    id: 'electronics',
-    slug: 'electronics',
-    name: 'Electronics & Technology',
-    description:
-      'Consumer electronics, smart devices, entertainment and useful technology.',
-    image: '/images/affiliate-electronics.jpg',
-    subcategories: [
-      'Televisions',
-      'Laptops & Computers',
-      'Tablets',
-      'Audio & Speakers',
-      'Smart Home',
-      'Cameras',
-      'Monitors',
-      'Home Entertainment'
-    ]
-  },
-  {
-    id: 'furniture-living',
-    slug: 'furniture-living',
-    name: 'Furniture & Home Living',
-    description:
-      'Furniture, lighting, home décor, storage and comfortable living solutions.',
-    image: '/images/affiliate-furniture-living.jpg',
-    subcategories: [
-      'Living Room Furniture',
-      'Bedroom Furniture',
-      'Dining Furniture',
-      'Office Furniture',
-      'Lighting',
-      'Home Décor',
-      'Storage Solutions',
-      'Outdoor Furniture'
-    ]
-  },
-  {
-    id: 'business-equipment',
-    slug: 'business-equipment',
-    name: 'Business & Food Equipment',
-    description:
-      'Commercial kitchen equipment, restaurant supplies and machinery for businesses.',
-    image: '/images/affiliate-business-equipment.jpg',
-    subcategories: [
-      'Commercial Ovens',
-      'Food Processing Equipment',
-      'Restaurant Equipment',
-      'Refrigeration Equipment',
-      'Coffee Shop Equipment',
-      'Food Preparation',
-      'Commercial Dishwashing',
-      'Packaging Machinery'
-    ]
-  },
-  {
-    id: 'lifestyle',
-    slug: 'lifestyle',
-    name: 'Lifestyle & More',
-    description:
-      'Selected household, personal lifestyle and everyday-use products.',
-    image: '/images/affiliate-lifestyle.jpg',
-    subcategories: [
-      'Home Organization',
-      'Cleaning Equipment',
-      'Garden & Outdoor',
-      'Travel',
-      'Fitness',
-      'Personal Accessories',
-      'Pet Supplies',
-      'Everyday Essentials'
-    ]
+@media (max-width: 600px) {
+  .vk-shop-hero {
+    padding: 34px 18px 32px;
   }
-];
 
-/**
- * Current product collection.
- * Keep each product's affiliate URL exactly as supplied and verified.
- */
-
-export const AFFILIATE_PRODUCTS = [
-  {
-    id: 'temu-multifunctional-onion-chopper',
-    name: 'Multifunctional Stainless Steel Onion Chopper',
-    slug: 'multifunctional-stainless-steel-onion-chopper',
-    categoryId: 'kitchen-gadgets',
-    subcategory: 'Choppers & Slicers',
-
-    description:
-      'Make everyday food preparation more versatile with this multifunctional stainless steel kitchen tool. The Temu listing advertises onion chopping, chive and vegetable slicing, peeling, grating and a bottle-opening function. It is listed as 420 stainless steel. Check the selected variant and included components on Temu before ordering.',
-
-    shortDescription:
-      'A multifunctional stainless steel kitchen tool advertised for chopping, slicing, peeling, grating and bottle opening.',
-
-    retailer: 'Temu',
-
-    retailerUrl:
-      'https://www.temu.com/multifunctional-onion-chopper-for-domestic-industrial-and-commercial-use--slicer-peeler-bottle-opener---grater-peeler-and-vegetable-slicer-sturdy-stainless-steel-with-onion-chopper-multifunctional-kitchen-tool-g-606080482544704.html',
-
-    affiliateUrl: 'https://temu.to/k/ecwsg2e27l5',
-
-    image:
-      'https://img.kwcdn.com/product/fancy/eae1c1ba-7930-42db-85f9-a86b26028703.jpg',
-
-    images: [
-      'https://img.kwcdn.com/product/fancy/eae1c1ba-7930-42db-85f9-a86b26028703.jpg'
-    ],
-
-    markets: ['pakistan'],
-
-    price: 523,
-    currency: 'PKR',
-
-    priceNote:
-      'Rs. 523 coupon price supplied on 27 December 2026. Temu states that discounts may vary; the live product page and checkout price take priority.',
-
-    shippingNote:
-      'Pakistan delivery and final shipping charges must be confirmed on the Temu checkout page before purchase.',
-
-    lastVerified: '2026-12-27',
-    shippingVerified: false,
-    availabilityVerified: false,
-    featured: true
+  .vk-shop-eyebrow {
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 1.1px;
   }
-];
 
-export const getAffiliateCategoryBySlug = (slug) =>
-  AFFILIATE_CATEGORIES.find(
-    (category) => category.slug === slug
-  ) || null;
+  .vk-shop-hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(29px, 8vw, 36px);
+    line-height: 1.13;
+  }
 
-export const getAffiliateCategoryById = (categoryId) =>
-  AFFILIATE_CATEGORIES.find(
-    (category) => category.id === categoryId
-  ) || null;
+  .vk-shop-hero-inner > p:last-child {
+    font-size: 14px;
+    line-height: 1.55;
+  }
 
-export const getAffiliateProductById = (productId) =>
-  AFFILIATE_PRODUCTS.find(
-    (product) => product.id === productId
-  ) || null;
+  .vk-shop-content {
+    padding: 28px 17px 34px;
+  }
 
-export const getAffiliateProductBySlug = (slug) =>
-  AFFILIATE_PRODUCTS.find(
-    (product) => product.slug === slug
-  ) || null;
+  .vk-shop-heading {
+    margin-bottom: 20px;
+  }
 
-export const getAffiliateProductsByCategory = (categoryId) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) => product.categoryId === categoryId
+  .vk-shop-heading h2 {
+    font-size: 27px;
+  }
+
+  .vk-shop-heading > p:last-child {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .vk-shop-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .vk-product-image-placeholder {
+    min-height: 190px;
+  }
+
+  .vk-product-details {
+    padding: 17px;
+  }
+
+  .vk-product-details h3 {
+    font-size: 18px;
+  }
+
+  .vk-shop-empty {
+    padding: 21px 16px;
+  }
+
+  .vk-shop-empty h3 {
+    font-size: 18px;
+  }
+
+  .vk-shop-empty p {
+    font-size: 13px;
+  }
+
+  .vk-shop-packaging-link {
+    margin-top: 22px;
+    padding-top: 17px;
+  }
+}
+`;
+
+function StyledAffiliateShopPage() {
+  return (
+    <>
+      <style>{shopStyles}</style>
+      <AffiliateShopPage />
+    </>
   );
+}
 
-export const getAffiliateProductsByMarket = (marketId) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      Array.isArray(product.markets) &&
-      product.markets.includes(marketId)
-  );
-
-export const getAffiliateProductsForCategoryAndMarket = (
-  categoryId,
-  marketId
-) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      product.categoryId === categoryId &&
-      Array.isArray(product.markets) &&
-      product.markets.includes(marketId)
-  );
-
-export const getFeaturedAffiliateProducts = (marketId) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      product.featured === true &&
-      Array.isArray(product.markets) &&
-      product.markets.includes(marketId)
-  );
-
-export const hasValidAffiliateDestination = (product) =>
-  Boolean(
-    product &&
-    typeof product.affiliateUrl === 'string' &&
-    /^https:\/\//i.test(product.affiliateUrl)
-  );
+export default StyledAffiliateShopPage;
