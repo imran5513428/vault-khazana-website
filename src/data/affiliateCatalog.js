@@ -1,15 +1,10 @@
+
 /**
  * VAULT KHAZANA — AFFILIATE CATALOGUE
+ * UAE launch: three selected AliExpress products.
  *
- * Central data source for affiliate product discovery.
- *
- * IMPORTANT:
- * - Do not add unverified products.
- * - Do not invent prices, sellers or affiliate URLs.
- * - Add a product only after checking its retailer listing,
- *   destination availability and affiliate tracking link.
- * - Affiliate products are purchased directly from retailers.
- * - Existing packaging products continue using the local cart.
+ * Prices and delivery are retailer-controlled and may change.
+ * Never treat unverified shipping as confirmed.
  */
 
 export const AFFILIATE_MARKETS = [
@@ -157,125 +152,143 @@ export const AFFILIATE_CATEGORIES = [
 ];
 
 /**
- * Affiliate products are added here only after verification.
+ * UAE launch products.
  *
- * Expected product structure:
+ * ABIR K30: UAE listing checked at AED 930.35 with free shipping.
+ * ROUNY and Mijia: destination-specific price and shipping still
+ * need confirmation on AliExpress.
  *
- * {
- *   id: 'unique-product-id',
- *   name: 'Verified product name',
- *   slug: 'verified-product-name',
- *   categoryId: 'crockery-dining',
- *   subcategory: 'Dinner Sets',
- *   description: 'Accurate product description',
- *   image: 'https://verified-image-url',
- *   retailer: 'Retailer name',
- *   retailerUrl: 'https://retailer-product-page',
- *   affiliateUrl: 'https://verified-tracking-link',
- *   markets: ['uae', 'saudi-arabia'],
- *   price: 0,
- *   currency: 'AED',
- *   lastVerified: 'YYYY-MM-DD',
- *   shippingVerified: true,
- *   availabilityVerified: true,
- *   featured: false
- * }
- *
- * Price and shipping information must be checked again
- * before being presented as current.
+ * Do not alter the affiliate tracking URLs.
  */
 
-export const AFFILIATE_PRODUCTS = [];
+export const AFFILIATE_PRODUCTS = [
+  {
+    id: 'abir-k30-robot-vacuum',
+    name: 'ABIR K30 Robot Vacuum Cleaner',
+    slug: 'abir-k30-robot-vacuum',
+    categoryId: 'home-appliances',
+    subcategory: 'Vacuum Cleaners',
+    description:
+      'A robot vacuum with dual LiDAR navigation, multi-floor mapping, app controls and an auto-empty station. The 220–240V variant was selected for the UAE listing.',
+    retailer: 'AliExpress — ABIR Official Store',
+    retailerUrl:
+      'https://www.aliexpress.com/item/1005004803929676.html',
+    affiliateUrl:
+      'https://rzekl.com/g/1e8d1144945e47b398c316525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fitem%2F1005004803929676.html',
+    markets: ['uae'],
+    price: 930.35,
+    currency: 'AED',
+    priceNote:
+      'UAE listing price checked on 26 December 2026. Confirm the latest checkout total before ordering.',
+    shippingNote:
+      'Free shipping was displayed on the UAE listing when checked. Confirm at checkout.',
+    lastVerified: '2026-12-26',
+    shippingVerified: true,
+    availabilityVerified: true,
+    featured: true
+  },
+  {
+    id: 'rouny-5l-air-fryer',
+    name: 'ROUNY 5L Air Fryer with Viewing Window',
+    slug: 'rouny-5l-air-fryer',
+    categoryId: 'home-appliances',
+    subcategory: 'Cooking Appliances',
+    description:
+      'A 5-litre air fryer listing featuring a viewing window, touch controls and preset cooking programmes. Check the selected model and electrical specifications before ordering.',
+    retailer: 'AliExpress',
+    retailerUrl:
+      'https://www.aliexpress.com/item/1005013097160082.html',
+    affiliateUrl:
+      'https://rzekl.com/g/1e8d1144945e47b398c316525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fitem%2F1005013097160082.html',
+    markets: ['uae'],
+    currency: 'AED',
+    priceNote: 'Check the current UAE price on AliExpress.',
+    shippingNote:
+      'UAE delivery availability and shipping cost must be confirmed on the retailer page.',
+    lastVerified: '2026-12-26',
+    shippingVerified: false,
+    availabilityVerified: false,
+    featured: true
+  },
+  {
+    id: 'mijia-handheld-vacuum',
+    name: 'Mijia 21kPa Handheld Vacuum Cleaner',
+    slug: 'mijia-handheld-vacuum',
+    categoryId: 'home-appliances',
+    subcategory: 'Vacuum Cleaners',
+    description:
+      'A compact handheld vacuum listing advertised with 21kPa suction and USB-C charging. Check the exact model, included accessories and charging specifications before purchase.',
+    retailer: 'AliExpress',
+    retailerUrl:
+      'https://www.aliexpress.com/item/1005009139287286.html',
+    affiliateUrl:
+      'https://rzekl.com/g/1e8d1144945e47b398c316525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fitem%2F1005009139287286.html',
+    markets: ['uae'],
+    currency: 'AED',
+    priceNote: 'Check the current UAE price on AliExpress.',
+    shippingNote:
+      'UAE delivery availability and shipping cost must be confirmed on the retailer page.',
+    lastVerified: '2026-12-26',
+    shippingVerified: false,
+    availabilityVerified: false,
+    featured: true
+  }
+];
 
-/**
- * Find a category by its URL slug.
- */
-export const getAffiliateCategoryBySlug = (slug) => {
-  return AFFILIATE_CATEGORIES.find(
+export const getAffiliateCategoryBySlug = (slug) =>
+  AFFILIATE_CATEGORIES.find(
     (category) => category.slug === slug
   ) || null;
-};
 
-/**
- * Find a category by its ID.
- */
-export const getAffiliateCategoryById = (categoryId) => {
-  return AFFILIATE_CATEGORIES.find(
+export const getAffiliateCategoryById = (categoryId) =>
+  AFFILIATE_CATEGORIES.find(
     (category) => category.id === categoryId
   ) || null;
-};
 
-/**
- * Find a product by its ID.
- */
-export const getAffiliateProductById = (productId) => {
-  return AFFILIATE_PRODUCTS.find(
+export const getAffiliateProductById = (productId) =>
+  AFFILIATE_PRODUCTS.find(
     (product) => product.id === productId
   ) || null;
-};
 
-/**
- * Find a product by its URL slug.
- */
-export const getAffiliateProductBySlug = (slug) => {
-  return AFFILIATE_PRODUCTS.find(
+export const getAffiliateProductBySlug = (slug) =>
+  AFFILIATE_PRODUCTS.find(
     (product) => product.slug === slug
   ) || null;
-};
 
-/**
- * Return products belonging to a category.
- */
-export const getAffiliateProductsByCategory = (categoryId) => {
-  return AFFILIATE_PRODUCTS.filter(
+export const getAffiliateProductsByCategory = (categoryId) =>
+  AFFILIATE_PRODUCTS.filter(
     (product) => product.categoryId === categoryId
   );
-};
 
-/**
- * Return products available in a selected market.
- */
-export const getAffiliateProductsByMarket = (marketId) => {
-  return AFFILIATE_PRODUCTS.filter(
-    (product) => Array.isArray(product.markets) &&
+export const getAffiliateProductsByMarket = (marketId) =>
+  AFFILIATE_PRODUCTS.filter(
+    (product) =>
+      Array.isArray(product.markets) &&
       product.markets.includes(marketId)
   );
-};
 
-/**
- * Return products for a category and market.
- */
 export const getAffiliateProductsForCategoryAndMarket = (
   categoryId,
   marketId
-) => {
-  return AFFILIATE_PRODUCTS.filter(
+) =>
+  AFFILIATE_PRODUCTS.filter(
     (product) =>
       product.categoryId === categoryId &&
       Array.isArray(product.markets) &&
       product.markets.includes(marketId)
   );
-};
 
-/**
- * Return featured products for a selected market.
- */
-export const getFeaturedAffiliateProducts = (marketId) => {
-  return AFFILIATE_PRODUCTS.filter(
+export const getFeaturedAffiliateProducts = (marketId) =>
+  AFFILIATE_PRODUCTS.filter(
     (product) =>
       product.featured === true &&
       Array.isArray(product.markets) &&
       product.markets.includes(marketId)
   );
-};
 
-/**
- * Check whether a product has a usable affiliate destination.
- */
-export const hasValidAffiliateDestination = (product) => {
-  return Boolean(
+export const hasValidAffiliateDestination = (product) =>
+  Boolean(
     product &&
     typeof product.affiliateUrl === 'string' &&
     /^https:\/\//i.test(product.affiliateUrl)
   );
-};
