@@ -1,8 +1,14 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import {
+  getAffiliateProductsByMarket,
+  hasValidAffiliateDestination
+} from '../data/affiliateCatalog';
 
 function AffiliateShopPage() {
+  const products = getAffiliateProductsByMarket('pakistan');
+
   return (
     <main className="vk-shop-page">
       <section className="vk-shop-hero">
@@ -18,10 +24,9 @@ function AffiliateShopPage() {
           </h1>
 
           <p>
-            From useful kitchen gadgets and home essentials
-            to electronics, appliances and business equipment,
-            explore selected products from online retailers
-            in one convenient place.
+            Explore useful kitchen gadgets, home essentials,
+            electronics and interesting products from online
+            shopping platforms around the world.
           </p>
         </div>
       </section>
@@ -29,32 +34,82 @@ function AffiliateShopPage() {
       <section className="vk-shop-content">
         <div className="vk-shop-heading">
           <p className="vk-shop-label">EXPLORE OUR COLLECTION</p>
-
           <h2>Shop Online</h2>
-
           <p>
-            Discover practical and interesting products from
-            different shopping platforms. We are building our
-            collection carefully, with attention to product
-            quality, seller information and delivery options.
+            Discover selected products from different shopping
+            platforms. Check product details, prices and delivery
+            availability with the retailer before ordering.
           </p>
         </div>
 
-        <div className="vk-shop-empty">
-          <h3>New Finds Are on the Way</h3>
+        {products.length > 0 ? (
+          <div className="vk-shop-grid">
+            {products.map((product) => (
+              <article className="vk-product-card" key={product.id}>
+                <div className="vk-product-image-placeholder">
+                  <span className="vk-product-image-icon">✦</span>
+                  <span>Product image coming soon</span>
+                </div>
 
-          <p>
-            We are reviewing products from selected online
-            retailers. New items will appear here as their
-            listings, affiliate links and shopping destinations
-            are checked.
-          </p>
-        </div>
+                <div className="vk-product-details">
+                  <p className="vk-product-category">
+                    {product.subcategory}
+                  </p>
+
+                  <h3>{product.name}</h3>
+
+                  <p className="vk-product-description">
+                    {product.shortDescription || product.description}
+                  </p>
+
+                  <div className="vk-product-price">
+                    <strong>
+                      Rs. {Number(product.price).toLocaleString('en-PK')}
+                    </strong>
+                    <span>Indicative coupon price</span>
+                  </div>
+
+                  <p className="vk-product-note">
+                    {product.priceNote}
+                  </p>
+
+                  <p className="vk-product-shipping">
+                    {product.shippingNote}
+                  </p>
+
+                  <p className="vk-product-retailer">
+                    Retailer: <strong>{product.retailer}</strong>
+                  </p>
+
+                  {hasValidAffiliateDestination(product) && (
+                    <a
+                      className="vk-product-buy"
+                      href={product.affiliateUrl}
+                      target="_blank"
+                      rel="sponsored nofollow noopener noreferrer"
+                    >
+                      Buy on {product.retailer} ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="vk-shop-empty">
+            <h3>New Finds Are on the Way</h3>
+            <p>
+              We are reviewing products from selected retailers.
+              New products will appear here as they are added
+              to our collection.
+            </p>
+          </div>
+        )}
 
         <p className="vk-shop-disclosure">
-          Some links on this website may be affiliate links.
-          We may earn a commission from qualifying purchases
-          at no additional cost to you.
+          Some links on this website are affiliate links. We may
+          earn a commission from qualifying purchases at no
+          additional cost to you.
           {' '}
           <Link to="/affiliate-disclosure">
             Learn more
@@ -66,7 +121,6 @@ function AffiliateShopPage() {
             Looking for packaging and food-service supplies
             in Rawalpindi or Islamabad?
           </p>
-
           <Link to="/">
             Visit our Packaging Department →
           </Link>
@@ -93,7 +147,6 @@ const shopStyles = `
 }
 
 .vk-shop-hero-inner {
-  width: 100%;
   max-width: 820px;
   margin: 0 auto;
 }
@@ -104,7 +157,6 @@ const shopStyles = `
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.6px;
-  line-height: 1.5;
 }
 
 .vk-shop-hero h1 {
@@ -113,7 +165,6 @@ const shopStyles = `
   font-size: clamp(30px, 5vw, 48px);
   font-weight: 800;
   line-height: 1.12;
-  letter-spacing: -0.5px;
 }
 
 .vk-shop-hero-inner > p:last-child {
@@ -133,7 +184,7 @@ const shopStyles = `
 
 .vk-shop-heading {
   max-width: 760px;
-  margin: 0 auto 26px;
+  margin: 0 auto 30px;
   text-align: center;
 }
 
@@ -149,14 +200,135 @@ const shopStyles = `
   margin: 0 0 10px;
   color: #1F3A5C;
   font-size: clamp(26px, 4vw, 34px);
-  line-height: 1.2;
 }
 
 .vk-shop-heading > p:last-child {
-  margin: 0;
   color: #687789;
   font-size: 15px;
   line-height: 1.65;
+}
+
+.vk-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.vk-product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #E1E7EF;
+  border-radius: 13px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(31, 58, 92, 0.06);
+}
+
+.vk-product-image-placeholder {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #F5F7FA;
+  color: #7A8795;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vk-product-image-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #E8EDF3;
+  color: #1F3A5C;
+  font-size: 27px;
+}
+
+.vk-product-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 19px;
+}
+
+.vk-product-category {
+  margin: 0 0 8px;
+  color: #D66E17;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.vk-product-details h3 {
+  margin: 0 0 10px;
+  color: #1F3A5C;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.vk-product-description {
+  margin: 0 0 16px;
+  color: #687789;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.vk-product-price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.vk-product-price strong {
+  color: #1F3A5C;
+  font-size: 25px;
+}
+
+.vk-product-price span {
+  color: #7A8795;
+  font-size: 11px;
+}
+
+.vk-product-note,
+.vk-product-shipping {
+  margin: 0 0 9px;
+  color: #687789;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.vk-product-retailer {
+  margin: 8px 0 16px;
+  color: #687789;
+  font-size: 12px;
+}
+
+.vk-product-retailer strong {
+  color: #1F3A5C;
+}
+
+.vk-product-buy {
+  display: block;
+  margin-top: auto;
+  padding: 13px 16px;
+  border-radius: 7px;
+  background: #E67E22;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.vk-product-buy:hover {
+  background: #C96816;
+  color: #FFFFFF;
 }
 
 .vk-shop-empty {
@@ -170,15 +342,10 @@ const shopStyles = `
 }
 
 .vk-shop-empty h3 {
-  margin: 0 0 9px;
   color: #1F3A5C;
-  font-size: 20px;
-  line-height: 1.3;
 }
 
 .vk-shop-empty p {
-  max-width: 650px;
-  margin: 0 auto;
   color: #687789;
   font-size: 14px;
   line-height: 1.65;
@@ -186,7 +353,7 @@ const shopStyles = `
 
 .vk-shop-disclosure {
   max-width: 780px;
-  margin: 18px auto 0;
+  margin: 20px auto 0;
   color: #687789;
   font-size: 12px;
   line-height: 1.6;
@@ -196,7 +363,6 @@ const shopStyles = `
 .vk-shop-disclosure a {
   color: #C56A19;
   font-weight: 700;
-  text-decoration: underline;
 }
 
 .vk-shop-packaging-link {
@@ -208,10 +374,8 @@ const shopStyles = `
 }
 
 .vk-shop-packaging-link p {
-  margin: 0 0 8px;
   color: #687789;
   font-size: 13px;
-  line-height: 1.5;
 }
 
 .vk-shop-packaging-link a {
@@ -220,60 +384,39 @@ const shopStyles = `
   font-weight: 800;
 }
 
+@media (max-width: 850px) {
+  .vk-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
   .vk-shop-hero {
     padding: 34px 18px 32px;
   }
 
-  .vk-shop-eyebrow {
-    margin-bottom: 10px;
-    font-size: 10px;
-    letter-spacing: 1.1px;
-  }
-
   .vk-shop-hero h1 {
-    margin-bottom: 12px;
     font-size: clamp(29px, 8vw, 36px);
-    line-height: 1.13;
   }
 
   .vk-shop-hero-inner > p:last-child {
     font-size: 14px;
-    line-height: 1.55;
   }
 
   .vk-shop-content {
     padding: 28px 17px 34px;
   }
 
-  .vk-shop-heading {
-    margin-bottom: 20px;
+  .vk-shop-grid {
+    grid-template-columns: 1fr;
   }
 
-  .vk-shop-heading h2 {
-    font-size: 27px;
+  .vk-product-image-placeholder {
+    min-height: 190px;
   }
 
-  .vk-shop-heading > p:last-child {
-    font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .vk-shop-empty {
-    padding: 21px 16px;
-  }
-
-  .vk-shop-empty h3 {
-    font-size: 18px;
-  }
-
-  .vk-shop-empty p {
-    font-size: 13px;
-  }
-
-  .vk-shop-packaging-link {
-    margin-top: 22px;
-    padding-top: 17px;
+  .vk-product-details {
+    padding: 17px;
   }
 }
 `;
