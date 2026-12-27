@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -130,42 +131,63 @@ const styles = {
   },
   productGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-    gap: '18px'
+    gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))',
+    gap: '20px'
   },
   productCard: {
+    display: 'flex',
+    flexDirection: 'column',
     border: '1px solid #E1E7EF',
-    borderRadius: '12px',
-    padding: '16px',
-    background: '#FFFFFF'
+    borderRadius: '14px',
+    padding: '20px',
+    background: '#FFFFFF',
+    boxShadow: '0 5px 18px rgba(31, 58, 92, 0.06)'
   },
-  productImage: {
-    width: '100%',
-    height: '190px',
-    objectFit: 'contain',
-    borderRadius: '8px',
-    background: '#F5F7FA'
+  productTopline: {
+    color: '#D66E17',
+    fontSize: '12px',
+    fontWeight: 800,
+    letterSpacing: '0.6px',
+    textTransform: 'uppercase',
+    margin: '0 0 10px'
   },
   retailer: {
     color: '#687789',
     fontSize: '13px',
-    margin: '12px 0 5px'
+    margin: '0 0 8px'
   },
   productName: {
     color: '#1F3A5C',
-    fontSize: '17px',
-    margin: '0 0 10px'
+    fontSize: '19px',
+    lineHeight: 1.4,
+    margin: '0 0 12px'
   },
   productDescription: {
-    color: '#687789',
+    color: '#596779',
     fontSize: '14px',
-    lineHeight: 1.6
+    lineHeight: 1.7,
+    margin: '0 0 16px'
   },
   price: {
     color: '#1F3A5C',
-    fontSize: '19px',
+    fontSize: '21px',
     fontWeight: 800,
-    margin: '14px 0'
+    margin: 'auto 0 5px'
+  },
+  priceNote: {
+    color: '#687789',
+    fontSize: '12px',
+    lineHeight: 1.6,
+    margin: '0 0 12px'
+  },
+  shippingNote: {
+    color: '#596779',
+    background: '#F5F7FA',
+    borderRadius: '8px',
+    padding: '11px',
+    fontSize: '13px',
+    lineHeight: 1.6,
+    margin: '0 0 14px'
   },
   productButton: {
     display: 'block',
@@ -173,15 +195,22 @@ const styles = {
     background: '#1F3A5C',
     color: '#FFFFFF',
     textDecoration: 'none',
-    padding: '12px',
+    padding: '13px 12px',
     borderRadius: '8px',
-    fontWeight: 700
+    fontWeight: 700,
+    marginTop: 'auto'
   },
   note: {
     fontSize: '12px',
     color: '#788493',
-    lineHeight: 1.5,
-    marginTop: '10px'
+    lineHeight: 1.6,
+    marginTop: '12px'
+  },
+  disclosure: {
+    color: '#687789',
+    fontSize: '13px',
+    lineHeight: 1.7,
+    marginTop: '20px'
   }
 };
 
@@ -200,15 +229,13 @@ function formatPrice(product) {
     return null;
   }
 
-  const currency = product.currency || 'USD';
-
   try {
     return new Intl.NumberFormat('en', {
       style: 'currency',
-      currency
+      currency: product.currency || 'USD'
     }).format(amount);
   } catch {
-    return `${currency} ${amount}`;
+    return `${product.currency || ''} ${amount}`;
   }
 }
 
@@ -216,16 +243,13 @@ function AffiliateProductCard({ product, marketId }) {
   const destinationIsValid =
     hasValidAffiliateDestination(product);
 
+  const displayedPrice = formatPrice(product);
+
   return (
     <article style={styles.productCard}>
-      {product.image && (
-        <img
-          src={product.image}
-          alt={product.name}
-          style={styles.productImage}
-          loading="lazy"
-        />
-      )}
+      <p style={styles.productTopline}>
+        {product.subcategory || 'Selected product'}
+      </p>
 
       <p style={styles.retailer}>
         {product.retailer || 'Retailer listing'}
@@ -241,11 +265,28 @@ function AffiliateProductCard({ product, marketId }) {
         </p>
       )}
 
-      {formatPrice(product) && (
-        <p style={styles.price}>
-          {formatPrice(product)}
+      {displayedPrice ? (
+        <>
+          <p style={styles.price}>
+            {displayedPrice}
+          </p>
+
+          <p style={styles.priceNote}>
+            {product.priceNote ||
+              'Retailer prices can change. Check the current price before ordering.'}
+          </p>
+        </>
+      ) : (
+        <p style={styles.priceNote}>
+          {product.priceNote ||
+            'Check the current price on the retailer website.'}
         </p>
       )}
+
+      <p style={styles.shippingNote}>
+        {product.shippingNote ||
+          'Check delivery availability and shipping charges with the retailer.'}
+      </p>
 
       {destinationIsValid ? (
         <a
@@ -255,17 +296,19 @@ function AffiliateProductCard({ product, marketId }) {
           style={styles.productButton}
           onClick={() => trackAffiliateClick(product, marketId)}
         >
-          View at Retailer
+          Check Price at AliExpress
         </a>
       ) : (
         <p style={styles.note}>
-          Retailer destination is awaiting verification.
+          Retailer link is being checked.
         </p>
       )}
 
       <p style={styles.note}>
+        Product availability, final price, delivery charges,
+        customs and taxes are determined by the retailer.
         Affiliate links may earn Vault Khazana a commission
-        at no additional cost to the customer.
+        without increasing your purchase price.
       </p>
     </article>
   );
@@ -273,7 +316,9 @@ function AffiliateProductCard({ product, marketId }) {
 
 function AffiliateCategoryPage() {
   const { slug } = useParams();
-  const [marketId, setMarketId] = useState('pakistan');
+
+  // UAE is the first launch market.
+  const [marketId, setMarketId] = useState('uae');
 
   const category = getAffiliateCategoryBySlug(slug);
 
@@ -287,13 +332,6 @@ function AffiliateCategoryPage() {
       marketId
     );
   }, [category, marketId]);
-
-  const verifiedProducts = products.filter(
-    (product) =>
-      hasValidAffiliateDestination(product) &&
-      product.availabilityVerified === true &&
-      product.shippingVerified === true
-  );
 
   useEffect(() => {
     if (category) {
@@ -313,8 +351,8 @@ function AffiliateCategoryPage() {
           be available.
         </p>
 
-        <Link to="/" style={styles.backLink}>
-          Return to Vault Khazana
+        <Link to="/discover" style={styles.backLink}>
+          Return to shopping categories
         </Link>
       </section>
     );
@@ -373,8 +411,9 @@ function AffiliateCategoryPage() {
         </select>
 
         <p style={styles.note}>
-          Product availability, prices and delivery options
-          can differ by destination.
+          Product selection, prices and delivery options
+          may differ by destination. Always check the
+          retailer's checkout page before ordering.
         </p>
       </div>
 
@@ -391,31 +430,38 @@ function AffiliateCategoryPage() {
       </div>
 
       <h2 style={styles.subheading}>
-        Products for your market
+        Selected products for your market
       </h2>
 
-      {verifiedProducts.length > 0 ? (
-        <div style={styles.productGrid}>
-          {verifiedProducts.map((product) => (
-            <AffiliateProductCard
-              key={product.id}
-              product={product}
-              marketId={marketId}
-            />
-          ))}
-        </div>
+      {products.length > 0 ? (
+        <>
+          <div style={styles.productGrid}>
+            {products.map((product) => (
+              <AffiliateProductCard
+                key={product.id}
+                product={product}
+                marketId={marketId}
+              />
+            ))}
+          </div>
+
+          <p style={styles.disclosure}>
+            These are selected retailer listings, not products
+            sold or delivered by Vault Khazana. Product
+            availability and shipping are subject to the
+            destination and the retailer's current terms.
+          </p>
+        </>
       ) : (
         <div style={styles.emptyPanel}>
           <h3 style={styles.emptyTitle}>
-            We are researching products for this market
+            More products are on the way
           </h3>
 
           <p style={styles.emptyText}>
-            We are building this category with carefully
-            checked retailer listings. We will add products
-            only when their product details, destination
-            availability, shipping information and affiliate
-            links have been verified.
+            We are checking retailer listings and delivery
+            options for this destination. Products will
+            appear here as suitable offers become available.
           </p>
 
           <Link to="/affiliate-disclosure" style={styles.button}>
@@ -440,26 +486,23 @@ function AffiliateCategoryPage() {
         <p style={styles.guidanceText}>
           Before ordering, check the seller's reputation,
           warranty terms, return policy and the full product
-          description. For larger appliances, electronics,
-          furniture and commercial equipment, pay particular
-          attention to dimensions, power requirements,
-          installation needs and after-sales support.
+          description. For larger appliances and electronics,
+          pay particular attention to dimensions, voltage,
+          plug type, installation needs and after-sales support.
         </p>
 
         <p style={styles.guidanceText}>
-          Delivery is just as important. Check that the
-          retailer accepts orders for your selected country,
-          confirms the delivery cost and provides a realistic
-          delivery estimate. International shipping,
-          customs duties and local taxes may affect the final
-          cost.
+          International orders may involve customs duties,
+          local taxes or other charges. Check the complete
+          checkout total and delivery estimate for your
+          selected destination.
         </p>
 
         <p style={styles.guidanceText}>
           Vault Khazana helps shoppers discover products
-          and compare retailer options. Orders, payments,
-          warranties and delivery arrangements are handled
-          by the retailer you choose.
+          and retailer options. Orders, payments, warranties
+          and delivery arrangements are handled by the
+          retailer you choose.
         </p>
       </div>
 
