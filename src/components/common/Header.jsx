@@ -179,13 +179,20 @@ function Header() {
           </span>
         </Link>
 
-        <nav className="header-nav desktop-nav">
+        <nav
+          className="header-nav desktop-nav"
+          aria-label="Main navigation"
+        >
           <Link to="/" className="nav-link">
             Home
           </Link>
 
           <Link to="/discover" className="nav-link">
             Shop Online
+          </Link>
+
+          <Link to="/guides" className="nav-link">
+            Shopping Guides
           </Link>
 
           <div className="nav-dropdown">
@@ -384,7 +391,10 @@ function Header() {
       )}
 
       {mobileMenuOpen && (
-        <nav className="mobile-nav">
+        <nav
+          className="mobile-nav"
+          aria-label="Mobile navigation"
+        >
           <Link
             to="/"
             className="mobile-nav-link"
@@ -401,6 +411,14 @@ function Header() {
             Shop Online
           </Link>
 
+          <Link
+            to="/guides"
+            className="mobile-nav-link"
+            onClick={closeMobileMenu}
+          >
+            Shopping Guides
+          </Link>
+
           <button
             type="button"
             className="mobile-nav-link dropdown-toggle"
@@ -411,6 +429,7 @@ function Header() {
                   : 'packaging'
               )
             }
+            aria-expanded={activeDropdown === 'packaging'}
           >
             Packaging{' '}
             {activeDropdown === 'packaging' ? '▲' : '▼'}
