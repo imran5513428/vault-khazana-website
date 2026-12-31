@@ -17,6 +17,7 @@ import Footer from './components/common/Footer';
 
 import HomePage from './pages/HomePage';
 import AffiliateShopPage from './pages/AffiliateShopPage';
+import AffiliateProductPage from './pages/AffiliateProductPage';
 import AboutUsPage from './pages/AboutUsPage';
 import CategoryPage from './pages/CategoryPage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -41,7 +42,9 @@ import {
 } from './data/products';
 
 import {
-  getAffiliateCategoryBySlug
+  getAffiliateCategoryBySlug,
+  getAffiliateProductBySlug,
+  isValidAffiliateProduct
 } from './data/affiliateCatalog';
 
 const SITE_NAME = 'VAULT KHAZANA';
@@ -158,6 +161,36 @@ function getPageMetadata(pathname) {
       description:
         'Discover selected products from online shopping platforms, with useful finds for homes and businesses.',
       indexable: true
+    };
+  }
+
+  const affiliateProductMatch = pathname.match(
+    /^\/affiliate-product\/([^/]+)\/?$/
+  );
+
+  if (affiliateProductMatch) {
+    const product = getAffiliateProductBySlug(
+      decodeURIComponent(affiliateProductMatch[1])
+    );
+
+    if (isValidAffiliateProduct(product)) {
+      const description = (
+        product.description ||
+        `Explore ${product.name} from ${product.retailer}.`
+      ).replace(/\s+/g, ' ').trim();
+
+      return {
+        title: `${product.name} | ${SITE_NAME}`,
+        description: description.slice(0, 160),
+        indexable: true
+      };
+    }
+
+    return {
+      title: `Product Not Available | ${SITE_NAME}`,
+      description:
+        'This product is not currently available in our verified catalogue.',
+      indexable: false
     };
   }
 
@@ -500,6 +533,11 @@ function AppContent() {
           <Route
             path="/discover"
             element={<AffiliateShopPage />}
+          />
+
+          <Route
+            path="/affiliate-product/:slug"
+            element={<AffiliateProductPage />}
           />
 
           <Route
