@@ -6,6 +6,16 @@ import {
   getProductsByCategory
 } from '../data/products';
 
+const CATEGORY_SEO = {
+  'dips-sauce-cups': {
+    title: 'Disposable Dip & Sauce Cups with Lids | VAULT KHAZANA',
+    description:
+      'Shop 30ml, 60ml and 90ml disposable dip and sauce cups with attached lids. Packs of 50 for takeaway, restaurants and food businesses in Rawalpindi and Islamabad.',
+    introduction:
+      'Choose 30ml, 60ml or 90ml disposable dip and sauce cups with attached lids. Each pack contains 50 cups for takeaway sauces, dips and condiments. Orders served in Rawalpindi and Islamabad.'
+  }
+};
+
 function CategoryPage() {
   const { slug } = useParams();
   const category = getCategoryBySlug(slug);
@@ -13,16 +23,24 @@ function CategoryPage() {
     ? getProductsByCategory(category.id)
     : [];
 
-  // Unique per-category SEO: title, meta description and canonical URL,
-  // so each category ranks for its own products instead of sharing the
-  // site-wide homepage metadata.
-  useSEO({
-    title: category
+  const seo = CATEGORY_SEO[slug];
+
+  const pageTitle = seo?.title ||
+    (category
       ? `${category.name} | VAULT KHAZANA`
-      : 'Category Not Found | VAULT KHAZANA',
-    description:
-      category?.description ||
-      'Browse packaging and food-service supplies at VAULT KHAZANA.',
+      : 'Category Not Found | VAULT KHAZANA');
+
+  const pageDescription = seo?.description ||
+    category?.description ||
+    'Browse packaging and food-service supplies at VAULT KHAZANA.';
+
+  const introduction = seo?.introduction ||
+    category?.description ||
+    '';
+
+  useSEO({
+    title: pageTitle,
+    description: pageDescription,
     path: `/category/${slug}`
   });
 
@@ -43,42 +61,21 @@ function CategoryPage() {
   }
 
   const getDisplayPrice = (product) => {
-    // Always show the selling-unit price (pack, roll, piece, set, etc.).
-    // Do not convert pack prices into a per-piece figure on category cards.
     return Number(product.pricePerUnit) || 0;
   };
 
   const getDisplayUnit = (product) => {
     const sellingUnit = product.sellingUnit || 'piece';
-    const packSize = product.packSize
-      ? Number(product.packSize)
-      : null;
 
     if (sellingUnit === 'kg' || sellingUnit === 'weight') {
       return 'kg';
     }
 
-    // Custom unit for Everyday Shopping Bags
-    if (sellingUnit === '250g') {
-      return '250g';
-    }
-
-    // Pack products: always show "per pack" (full pack price)
-    if (sellingUnit === 'pack') {
-      return 'pack';
-    }
-
-    if (sellingUnit === 'pair') {
-      return 'pair';
-    }
-
-    if (sellingUnit === 'set') {
-      return 'set';
-    }
-
-    if (sellingUnit === 'roll') {
-      return 'roll';
-    }
+    if (sellingUnit === '250g') return '250g';
+    if (sellingUnit === 'pack') return 'pack';
+    if (sellingUnit === 'pair') return 'pair';
+    if (sellingUnit === 'set') return 'set';
+    if (sellingUnit === 'roll') return 'roll';
 
     return 'piece';
   };
@@ -92,9 +89,11 @@ function CategoryPage() {
 
     if (sellingUnit === 'pack') {
       const packWord = moq === 1 ? 'pack' : 'packs';
+
       if (packSize) {
         return `Minimum ${moq} ${packWord} (${packSize} pieces each)`;
       }
+
       return `Minimum ${moq} ${packWord}`;
     }
 
@@ -129,8 +128,11 @@ function CategoryPage() {
             <span className="category-icon">
               {category.icon}
             </span>
+
             <h1>{category.name}</h1>
-            <p>{category.description}</p>
+
+            <p>{introduction}</p>
+
             <span className="product-count">
               {products.length} product
               {products.length !== 1 ? 's' : ''}
@@ -172,17 +174,12 @@ function CategoryPage() {
 
                       <p className="product-price">
                         Rs{' '}
-                        {displayPrice.toLocaleString(
-                          'en-PK',
-                          {
-                            minimumFractionDigits:
-                              displayUnit === 'piece' ? 2 : 0,
-                            maximumFractionDigits: 2
-                          }
-                        )}{' '}
-                        <span>
-                          per {displayUnit}
-                        </span>
+                        {displayPrice.toLocaleString('en-PK', {
+                          minimumFractionDigits:
+                            displayUnit === 'piece' ? 2 : 0,
+                          maximumFractionDigits: 2
+                        })}{' '}
+                        <span>per {displayUnit}</span>
                       </p>
 
                       <p className="product-pack">
