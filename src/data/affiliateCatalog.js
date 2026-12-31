@@ -3,8 +3,8 @@
  * VAULT KHAZANA
  * Flexible Global Affiliate Catalogue
  *
- * Products and niches will be added only after research
- * and approval. Do not add sample or placeholder products.
+ * Products and niches are added only after research and approval.
+ * No sample or placeholder products.
  */
 
 export const AFFILIATE_MARKETS = [
@@ -18,43 +18,16 @@ export const AFFILIATE_MARKETS = [
   { id: 'pakistan', name: 'Pakistan', currency: 'PKR' }
 ];
 
-/**
- * Intentionally empty.
- * Categories will be generated from approved products.
- */
 export const AFFILIATE_CATEGORIES = [];
-
-/**
- * Product data structure for future approved listings:
- *
- * {
- *   id: 'unique-product-id',
- *   slug: 'search-friendly-product-name',
- *   name: 'Accurate product name',
- *   categoryId: 'approved-niche-id',
- *   categoryName: 'Approved niche',
- *   subcategory: 'Approved micro-niche',
- *   retailer: 'Retailer name',
- *   affiliateNetwork: 'Affiliate network',
- *   affiliateUrl: 'https://verified-tracking-url',
- *   imageUrl: 'https://permitted-image-url',
- *   description: 'Original product description',
- *   priceLabel: 'Verified displayed price',
- *   priceNote: 'Price checked date',
- *   shippingNote: 'Verified shipping information',
- *   markets: ['usa', 'international'],
- *   specifications: [],
- *   featured: false,
- *   verified: true,
- *   lastChecked: 'YYYY-MM-DD'
- * }
- */
 
 export const AFFILIATE_PRODUCTS = [];
 
 /**
- * Verify an affiliate destination.
+ * Backward compatibility for existing App.jsx metadata.
+ * No fixed categories are returned.
  */
+export const getAffiliateCategoryBySlug = () => null;
+
 export const hasValidAffiliateDestination = (product) => {
   if (!product || product.verified !== true) {
     return false;
@@ -70,18 +43,12 @@ export const hasValidAffiliateDestination = (product) => {
   try {
     const url = new URL(product.affiliateUrl);
 
-    return (
-      url.protocol === 'https:' &&
-      Boolean(url.hostname)
-    );
+    return url.protocol === 'https:' && Boolean(url.hostname);
   } catch {
     return false;
   }
 };
 
-/**
- * Validate the minimum required product information.
- */
 export const isValidAffiliateProduct = (product) => {
   return Boolean(
     product &&
@@ -104,9 +71,6 @@ export const isValidAffiliateProduct = (product) => {
   );
 };
 
-/**
- * Get verified products for a selected destination.
- */
 export const getAffiliateProductsByMarket = (
   marketId = 'all'
 ) => {
@@ -126,9 +90,6 @@ export const getAffiliateProductsByMarket = (
   });
 };
 
-/**
- * Find one product by ID.
- */
 export const getAffiliateProductById = (productId) => {
   return (
     AFFILIATE_PRODUCTS.find(
@@ -137,30 +98,21 @@ export const getAffiliateProductById = (productId) => {
   );
 };
 
-/**
- * Find one product by SEO-friendly slug.
- */
 export const getAffiliateProductBySlug = (slug) => {
   return (
     AFFILIATE_PRODUCTS.find(
-      (product) =>
-        (product.slug || product.id) === slug
+      (product) => (product.slug || product.id) === slug
     ) || null
   );
 };
 
-/**
- * Generate niches dynamically from approved products.
- */
 export const getAffiliateCategoriesFromProducts = (
   products = AFFILIATE_PRODUCTS
 ) => {
   const categories = new Map();
 
   products.forEach((product) => {
-    if (!product.categoryId) {
-      return;
-    }
+    if (!product.categoryId) return;
 
     if (!categories.has(product.categoryId)) {
       categories.set(product.categoryId, {
@@ -175,20 +127,12 @@ export const getAffiliateCategoriesFromProducts = (
   );
 };
 
-/**
- * Get products by niche.
- */
-export const getAffiliateProductsByCategory = (
-  categoryId
-) => {
+export const getAffiliateProductsByCategory = (categoryId) => {
   return getAffiliateProductsByMarket('all').filter(
     (product) => product.categoryId === categoryId
   );
 };
 
-/**
- * Get products by niche and destination.
- */
 export const getAffiliateProductsForCategoryAndMarket = (
   categoryId,
   marketId = 'all'
@@ -198,9 +142,6 @@ export const getAffiliateProductsForCategoryAndMarket = (
   );
 };
 
-/**
- * Get featured verified products.
- */
 export const getFeaturedAffiliateProducts = (
   marketId = 'all'
 ) => {
