@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from 'react';
 import {
   BrowserRouter as Router,
@@ -29,6 +28,7 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 import GuidesPage from './pages/GuidesPage';
 import SmartKitchenGadgetsGuide from './pages/SmartKitchenGadgetsGuide';
+import ImmersionBlendersGuide from './pages/ImmersionBlendersGuide';
 import AffiliateDisclosurePage from './pages/AffiliateDisclosurePage';
 import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -174,6 +174,19 @@ function getPageMetadata(pathname) {
         'Smart Kitchen Gadgets for Solo Cooks: What Is Worth Buying? | VAULT KHAZANA',
       description:
         'Research-based comparison of the Ninja Crispi, AROMA mini rice cooker and CHEF iQ Sense, including limitations, model details and international buying considerations.',
+      indexable: true
+    };
+  }
+
+  if (
+    pathname ===
+    '/guides/immersion-blenders-for-solo-cooks'
+  ) {
+    return {
+      title:
+        'Immersion Blenders for Solo Cooks: Braun or KitchenAid? | VAULT KHAZANA',
+      description:
+        'A research-based comparison of the Braun MultiQuick 7 MQ7035X and KitchenAid Classic 5KHBV53, with practical buying considerations, limitations and regional model differences.',
       indexable: true
     };
   }
@@ -609,6 +622,11 @@ function AppContent() {
           <Route
             path="/guides/smart-kitchen-gadgets-for-solo-cooks"
             element={<SmartKitchenGadgetsGuide />}
+          />
+
+          <Route
+            path="/guides/immersion-blenders-for-solo-cooks"
+            element={<ImmersionBlendersGuide />}
           />
 
           <Route
