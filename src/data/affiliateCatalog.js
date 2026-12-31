@@ -1,41 +1,55 @@
-
 /**
  * VAULT KHAZANA — AFFILIATE CATALOGUE
  *
- * Product prices, discounts and delivery availability can change.
- * Always check the retailer's final checkout page.
+ * Publishing rule:
+ * A product must have a verified HTTPS affiliate URL and confirmed
+ * eligible markets before it can appear in the public shop.
+ *
+ * Never enter estimated prices, unverified shipping claims or
+ * ordinary retailer URLs as affiliate links.
  */
 
 export const AFFILIATE_MARKETS = [
   {
-    id: 'pakistan',
-    name: 'Pakistan',
-    currency: 'PKR',
-    currencySymbol: 'Rs',
-    description: 'Products and retailers serving customers in Pakistan.'
+    id: 'international',
+    name: 'International',
+    description: 'Products verified for selected international destinations.'
+  },
+  {
+    id: 'usa',
+    name: 'United States',
+    currency: 'USD',
+    symbol: '$'
+  },
+  {
+    id: 'uk',
+    name: 'United Kingdom',
+    currency: 'GBP',
+    symbol: '£'
+  },
+  {
+    id: 'europe',
+    name: 'Europe',
+    currency: 'EUR',
+    symbol: '€'
   },
   {
     id: 'uae',
     name: 'United Arab Emirates',
-    shortName: 'UAE',
     currency: 'AED',
-    currencySymbol: 'AED',
-    description: 'Shopping opportunities for customers in the UAE.'
+    symbol: 'AED'
   },
   {
     id: 'saudi-arabia',
     name: 'Saudi Arabia',
-    shortName: 'Saudi Arabia',
     currency: 'SAR',
-    currencySymbol: 'SAR',
-    description: 'Shopping opportunities for customers in Saudi Arabia.'
+    symbol: 'SAR'
   },
   {
-    id: 'international',
-    name: 'International',
-    currency: 'USD',
-    currencySymbol: '$',
-    description: 'International retailers and eligible shipping destinations.'
+    id: 'pakistan',
+    name: 'Pakistan',
+    currency: 'PKR',
+    symbol: 'Rs'
   }
 ];
 
@@ -44,122 +58,178 @@ export const AFFILIATE_CATEGORIES = [
     id: 'home-appliances',
     slug: 'home-appliances',
     name: 'Home Appliances',
-    description: 'Large and small home appliances, kitchen appliances and modern household equipment.',
-    image: '/images/affiliate-home-appliances.jpg',
+    description: 'Useful appliances and equipment for modern homes.',
     subcategories: [
-      'Refrigerators',
-      'Washing Machines',
-      'Dishwashers',
-      'Air Conditioners',
-      'Ovens & Microwaves',
-      'Cooking Appliances',
+      'Kitchen Appliances',
       'Coffee Machines',
-      'Vacuum Cleaners'
+      'Vacuum Cleaners',
+      'Air Treatment',
+      'Laundry Appliances'
     ]
   },
   {
     id: 'kitchen-gadgets',
     slug: 'kitchen-gadgets',
     name: 'Kitchen Gadgets',
-    description: 'Useful kitchen tools, food preparation gadgets, slicers, peelers and everyday cooking accessories.',
+    description: 'Practical kitchen tools and food preparation products.',
     subcategories: [
       'Choppers & Slicers',
-      'Peelers & Graters',
       'Food Preparation',
       'Kitchen Utensils',
-      'Cooking Accessories'
+      'Cooking Accessories',
+      'Storage Solutions'
     ]
   },
   {
     id: 'crockery-dining',
     slug: 'crockery-dining',
     name: 'Crockery & Dining',
-    description: 'Dinner sets, tableware, serving collections, cookware and dining essentials.',
-    image: '/images/affiliate-crockery-dining.jpg',
+    description: 'Tableware, serving collections and dining essentials.',
     subcategories: [
       'Dinner Sets',
-      'Porcelain & Bone China',
-      'Ceramic Crockery',
       'Glassware',
       'Serving Sets',
       'Cookware',
-      'Cutlery',
-      'Table Accessories'
+      'Cutlery'
     ]
   },
   {
     id: 'electronics',
     slug: 'electronics',
     name: 'Electronics & Technology',
-    description: 'Consumer electronics, smart devices, entertainment and useful technology.',
-    image: '/images/affiliate-electronics.jpg',
+    description: 'Consumer electronics, smart devices and technology.',
     subcategories: [
-      'Televisions',
-      'Laptops & Computers',
-      'Tablets',
+      'Computers',
       'Audio & Speakers',
       'Smart Home',
-      'Cameras',
-      'Monitors',
-      'Home Entertainment'
+      'Accessories',
+      'Monitors'
     ]
   },
   {
     id: 'furniture-living',
     slug: 'furniture-living',
     name: 'Furniture & Home Living',
-    description: 'Furniture, lighting, home décor, storage and comfortable living solutions.',
-    image: '/images/affiliate-furniture-living.jpg',
+    description: 'Furniture, lighting, storage and home improvement.',
     subcategories: [
-      'Living Room Furniture',
-      'Bedroom Furniture',
-      'Dining Furniture',
+      'Home Furniture',
       'Office Furniture',
       'Lighting',
       'Home Décor',
-      'Storage Solutions',
-      'Outdoor Furniture'
+      'Storage'
     ]
   },
   {
     id: 'business-equipment',
     slug: 'business-equipment',
-    name: 'Business & Food Equipment',
-    description: 'Commercial kitchen equipment, restaurant supplies and machinery for businesses.',
-    image: '/images/affiliate-business-equipment.jpg',
+    name: 'Business & Commercial Equipment',
+    description: 'Equipment and tools for businesses and professionals.',
     subcategories: [
-      'Commercial Ovens',
-      'Food Processing Equipment',
       'Restaurant Equipment',
-      'Refrigeration Equipment',
-      'Coffee Shop Equipment',
-      'Food Preparation',
-      'Commercial Dishwashing',
+      'Food Processing',
+      'Printing Equipment',
+      'Office Equipment',
       'Packaging Machinery'
     ]
   },
   {
     id: 'lifestyle',
     slug: 'lifestyle',
-    name: 'Lifestyle & More',
-    description: 'Selected household, personal lifestyle and everyday-use products.',
-    image: '/images/affiliate-lifestyle.jpg',
+    name: 'Lifestyle & Everyday Products',
+    description: 'Useful products for everyday life.',
     subcategories: [
-      'Home Organization',
-      'Cleaning Equipment',
-      'Garden & Outdoor',
       'Travel',
       'Fitness',
       'Personal Accessories',
-      'Pet Supplies',
-      'Everyday Essentials'
+      'Home Organization',
+      'Outdoor'
+    ]
+  },
+  {
+    id: 'office-productivity',
+    slug: 'office-productivity',
+    name: 'Office & Productivity',
+    description: 'Products that improve workspaces and productivity.',
+    subcategories: [
+      'Office Accessories',
+      'Printers',
+      'Desk Equipment',
+      'Storage',
+      'Workstation Accessories'
+    ]
+  },
+  {
+    id: 'travel-outdoors',
+    slug: 'travel-outdoors',
+    name: 'Travel & Outdoors',
+    description: 'Practical equipment for travel and outdoor activities.',
+    subcategories: [
+      'Travel Accessories',
+      'Camping',
+      'Outdoor Equipment',
+      'Luggage',
+      'Outdoor Living'
+    ]
+  },
+  {
+    id: 'personal-care',
+    slug: 'personal-care',
+    name: 'Personal Care & Beauty',
+    description: 'Everyday personal care and beauty equipment.',
+    subcategories: [
+      'Personal Care Devices',
+      'Grooming',
+      'Beauty Tools',
+      'Accessories'
+    ]
+  },
+  {
+    id: 'pet-supplies',
+    slug: 'pet-supplies',
+    name: 'Pet Supplies',
+    description: 'Useful products and accessories for pets.',
+    subcategories: [
+      'Pet Accessories',
+      'Feeding',
+      'Grooming',
+      'Pet Travel'
     ]
   }
 ];
 
-// No products are currently published.
-// Add products only after checking their affiliate links,
-// target-market eligibility and delivery details.
+/**
+ * ADD A PRODUCT ONLY AFTER VERIFYING:
+ *
+ * 1. The product exists and is available.
+ * 2. The affiliate network generated the tracking URL.
+ * 3. The retailer serves the selected markets.
+ * 4. Product specifications and displayed price are checked.
+ * 5. The product image is permitted for publisher use.
+ *
+ * Product structure:
+ *
+ * {
+ *   id: 'unique-product-id',
+ *   name: 'Product name',
+ *   categoryId: 'electronics',
+ *   subcategory: 'Accessories',
+ *   retailer: 'Retailer name',
+ *   affiliateNetwork: 'CJ',
+ *   affiliateUrl: 'https://verified-tracking-link',
+ *   imageUrl: 'https://permitted-product-image',
+ *   description: 'Accurate product description.',
+ *   priceLabel: '$49.99',
+ *   priceNote: 'Price checked 31 December 2026.',
+ *   shippingNote: 'Check delivery availability at retailer.',
+ *   markets: ['usa', 'international'],
+ *   featured: false,
+ *   verified: true,
+ *   lastChecked: '2026-12-31'
+ * }
+ *
+ * Do not publish example or placeholder products.
+ */
+
 export const AFFILIATE_PRODUCTS = [];
 
 export const getAffiliateCategoryBySlug = (slug) =>
@@ -182,16 +252,52 @@ export const getAffiliateProductBySlug = (slug) =>
     (product) => product.slug === slug
   ) || null;
 
-export const getAffiliateProductsByCategory = (categoryId) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) => product.categoryId === categoryId
+export const hasValidAffiliateDestination = (product) => {
+  if (!product || product.verified !== true) return false;
+
+  if (
+    typeof product.affiliateUrl !== 'string' ||
+    !/^https:\/\//i.test(product.affiliateUrl)
+  ) {
+    return false;
+  }
+
+  try {
+    const url = new URL(product.affiliateUrl);
+    return Boolean(url.hostname && url.protocol === 'https:');
+  } catch {
+    return false;
+  }
+};
+
+export const isValidAffiliateProduct = (product) => {
+  return Boolean(
+    product &&
+    product.id &&
+    product.name &&
+    product.categoryId &&
+    product.retailer &&
+    Array.isArray(product.markets) &&
+    product.markets.length > 0 &&
+    hasValidAffiliateDestination(product)
   );
+};
 
 export const getAffiliateProductsByMarket = (marketId) =>
   AFFILIATE_PRODUCTS.filter(
     (product) =>
-      Array.isArray(product.markets) &&
-      product.markets.includes(marketId)
+      isValidAffiliateProduct(product) &&
+      (
+        marketId === 'all' ||
+        product.markets.includes(marketId)
+      )
+  );
+
+export const getAffiliateProductsByCategory = (categoryId) =>
+  AFFILIATE_PRODUCTS.filter(
+    (product) =>
+      isValidAffiliateProduct(product) &&
+      product.categoryId === categoryId
   );
 
 export const getAffiliateProductsForCategoryAndMarket = (
@@ -200,22 +306,15 @@ export const getAffiliateProductsForCategoryAndMarket = (
 ) =>
   AFFILIATE_PRODUCTS.filter(
     (product) =>
+      isValidAffiliateProduct(product) &&
       product.categoryId === categoryId &&
-      Array.isArray(product.markets) &&
-      product.markets.includes(marketId)
+      (
+        marketId === 'all' ||
+        product.markets.includes(marketId)
+      )
   );
 
 export const getFeaturedAffiliateProducts = (marketId) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      product.featured === true &&
-      Array.isArray(product.markets) &&
-      product.markets.includes(marketId)
-  );
-
-export const hasValidAffiliateDestination = (product) =>
-  Boolean(
-    product &&
-    typeof product.affiliateUrl === 'string' &&
-    /^https:\/\//i.test(product.affiliateUrl)
+  getAffiliateProductsByMarket(marketId).filter(
+    (product) => product.featured === true
   );
