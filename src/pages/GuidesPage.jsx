@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -144,7 +143,7 @@ const styles = {
     borderRadius: 12,
     padding: 22,
     background: '#F5F7FA',
-    margin: '28px 0 38px'
+    margin: '28px 0 20px'
   },
   featuredTitle: {
     color: '#1F3A5C',
@@ -266,7 +265,6 @@ function GuidesPage() {
         and applicable local requirements before purchasing.
       </p>
 
-      {/* Featured international editorial article */}
       <section style={styles.featured}>
         <span style={styles.category}>
           FEATURED · KITCHEN &amp; COOKING
@@ -287,6 +285,32 @@ function GuidesPage() {
 
         <Link
           to="/guides/smart-kitchen-gadgets-for-solo-cooks"
+          style={styles.link}
+        >
+          Read the full buying guide →
+        </Link>
+      </section>
+
+      <section style={styles.featured}>
+        <span style={styles.category}>
+          KITCHEN &amp; COOKING · BUYING GUIDE
+        </span>
+
+        <h2 style={styles.featuredTitle}>
+          Immersion Blenders for Solo Cooks: What Should You Look
+          for Before Buying?
+        </h2>
+
+        <p style={styles.p}>
+          A practical, research-based look at two different corded
+          immersion blenders: the Braun MultiQuick 7 MQ7035X and
+          KitchenAid Classic 5KHBV53. Compare their features,
+          accessories, independent review findings and limitations
+          before deciding which type suits your kitchen.
+        </p>
+
+        <Link
+          to="/guides/immersion-blenders-for-solo-cooks"
           style={styles.link}
         >
           Read the full buying guide →
