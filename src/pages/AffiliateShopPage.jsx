@@ -1,14 +1,15 @@
+
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AFFILIATE_MARKETS,
-  AFFILIATE_CATEGORIES,
   getAffiliateProductsByMarket,
+  getAffiliateCategoriesFromProducts,
   hasValidAffiliateDestination
 } from '../data/affiliateCatalog';
 
 function AffiliateShopPage() {
-  const [market, setMarket] = useState('international');
+  const [market, setMarket] = useState('all');
   const [category, setCategory] = useState('all');
   const [search, setSearch] = useState('');
 
@@ -17,7 +18,7 @@ function AffiliateShopPage() {
 
     if (category !== 'all') {
       result = result.filter(
-        (product) => product.category === category
+        (product) => product.categoryId === category
       );
     }
 
@@ -29,7 +30,8 @@ function AffiliateShopPage() {
           product.name,
           product.description,
           product.retailer,
-          product.category
+          product.categoryName,
+          product.subcategory
         ]
           .filter(Boolean)
           .join(' ')
@@ -39,10 +41,20 @@ function AffiliateShopPage() {
     }
 
     return [...result].sort(
-      (a, b) => Number(b.featured === true) -
+      (a, b) =>
+        Number(b.featured === true) -
         Number(a.featured === true)
     );
   }, [market, category, search]);
+
+  const categories = useMemo(
+    () => getAffiliateCategoriesFromProducts(products),
+    [products]
+  );
+
+  const availableMarkets = AFFILIATE_MARKETS.filter(
+    (item) => item.id !== 'all'
+  );
 
   return (
     <main className="vk-affiliate">
@@ -79,7 +91,7 @@ function AffiliateShopPage() {
             <p className="vk-affiliate-eyebrow">OUR COLLECTION</p>
             <h2>Shop Online</h2>
             <p>
-              Browse products by destination and category.
+              Browse verified products by shopping destination.
               Availability and delivery are confirmed by each retailer.
             </p>
           </div>
@@ -90,10 +102,13 @@ function AffiliateShopPage() {
             <span>Shopping destination</span>
             <select
               value={market}
-              onChange={(event) => setMarket(event.target.value)}
+              onChange={(event) => {
+                setMarket(event.target.value);
+                setCategory('all');
+              }}
             >
               <option value="all">All destinations</option>
-              {AFFILIATE_MARKETS.map((item) => (
+              {availableMarkets.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name}
                 </option>
@@ -108,7 +123,7 @@ function AffiliateShopPage() {
               onChange={(event) => setCategory(event.target.value)}
             >
               <option value="all">All categories</option>
-              {AFFILIATE_CATEGORIES.map((item) => (
+              {categories.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name}
                 </option>
@@ -127,110 +142,143 @@ function AffiliateShopPage() {
           </label>
         </div>
 
-        <div className="vk-affiliate-categories">
-          <button
-            type="button"
-            className={category === 'all' ? 'active' : ''}
-            onClick={() => setCategory('all')}
-          >
-            All products
-          </button>
-
-          {AFFILIATE_CATEGORIES.map((item) => (
+        {categories.length > 0 && (
+          <div className="vk-affiliate-categories">
             <button
               type="button"
-              key={item.id}
-              className={category === item.id ? 'active' : ''}
-              onClick={() => setCategory(item.id)}
+              className={category === 'all' ? 'active' : ''}
+              onClick={() => setCategory('all')}
             >
-              {item.name}
+              All products
             </button>
-          ))}
-        </div>
+
+            {categories.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                className={category === item.id ? 'active' : ''}
+                onClick={() => setCategory(item.id)}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         {products.length > 0 ? (
           <div className="vk-affiliate-grid">
-            {products.map((product) => (
-              <article
-                className="vk-affiliate-card"
-                key={product.id}
-              >
-                {product.image && (
-                  <div className="vk-affiliate-image">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                    />
+            {products.map((product) => {
+              const image = product.imageUrl || product.image;
+              const price = product.priceLabel || product.price;
+              const categoryName =
+                product.categoryName || product.category;
+
+              return (
+                <article
+                  className="vk-affiliate-card"
+                  key={product.id}
+                >
+                  {image && (
+                    <div className="vk-affiliate-image">
+                      <img
+                        src={image}
+                        alt={product.name}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+
+                  <div className="vk-affiliate-card-body">
+                    {categoryName && (
+                      <p className="vk-affiliate-category">
+                        {categoryName}
+                      </p>
+                    )}
+
+                    <h3>{product.name}</h3>
+
+                    {product.description && (
+                      <p className="vk-affiliate-description">
+                        {product.description}
+                      </p>
+                    )}
+
+                    {price && (
+                      <p className="vk-affiliate-price">
+                        {price}
+                      </p>
+                    )}
+
+                    {product.priceNote && (
+                      <p className="vk-affiliate-note">
+                        {product.priceNote}
+                      </p>
+                    )}
+
+                    {product.shippingNote && (
+                      <p className="vk-affiliate-note">
+                        {product.shippingNote}
+                      </p>
+                    )}
+
+                    {product.retailer && (
+                      <p className="vk-affiliate-retailer">
+                        Retailer: {product.retailer}
+                      </p>
+                    )}
+
+                    {product.markets?.length > 0 && (
+                      <p className="vk-affiliate-note">
+                        Eligible destinations:{' '}
+                        {product.markets
+                          .map((id) =>
+                            AFFILIATE_MARKETS.find(
+                              (item) => item.id === id
+                            )?.name || id
+                          )
+                          .join(', ')}
+                      </p>
+                    )}
+
+                    {hasValidAffiliateDestination(product) && (
+                      <a
+                        className="vk-affiliate-product-link"
+                        href={product.affiliateUrl}
+                        target="_blank"
+                        rel="sponsored nofollow noopener noreferrer"
+                        onClick={() => {
+                          if (typeof window.gtag === 'function') {
+                            window.gtag('event', 'affiliate_click', {
+                              event_category: 'affiliate',
+                              event_label: product.name,
+                              retailer: product.retailer || ''
+                            });
+                          }
+                        }}
+                      >
+                        View at retailer
+                      </a>
+                    )}
                   </div>
-                )}
-
-                <div className="vk-affiliate-card-body">
-                  <p className="vk-affiliate-category">
-                    {product.categoryName || product.category}
-                  </p>
-
-                  <h3>{product.name}</h3>
-
-                  <p className="vk-affiliate-description">
-                    {product.description}
-                  </p>
-
-                  {product.price && (
-                    <p className="vk-affiliate-price">
-                      {product.price}
-                    </p>
-                  )}
-
-                  {product.priceNote && (
-                    <p className="vk-affiliate-note">
-                      {product.priceNote}
-                    </p>
-                  )}
-
-                  {product.shippingNote && (
-                    <p className="vk-affiliate-note">
-                      {product.shippingNote}
-                    </p>
-                  )}
-
-                  {product.retailer && (
-                    <p className="vk-affiliate-retailer">
-                      Retailer: {product.retailer}
-                    </p>
-                  )}
-
-                  {product.markets?.length > 0 && (
-                    <p className="vk-affiliate-note">
-                      Eligible destinations: {product.markets.join(', ')}
-                    </p>
-                  )}
-
-                  {hasValidAffiliateDestination(product) && (
-                    <a
-                      className="vk-affiliate-product-link"
-                      href={product.affiliateUrl}
-                      target="_blank"
-                      rel="sponsored nofollow noopener noreferrer"
-                    >
-                      View at retailer
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         ) : (
           <div className="vk-affiliate-empty">
             <div className="vk-affiliate-empty-icon">✦</div>
+
             <h3>No products listed yet</h3>
+
             <p>
-              We are reviewing products and affiliate offers for
-              different markets. Verified products will appear here
-              once their links and destination eligibility are confirmed.
+              We are researching products and affiliate opportunities
+              for different markets. Products will appear here only
+              after their information, affiliate links and destination
+              eligibility have been checked.
             </p>
+
             <p>
-              We will not display invented prices, unverified offers
+              We do not display invented prices, unverified offers
               or ordinary retailer links as affiliate links.
             </p>
           </div>
@@ -238,11 +286,13 @@ function AffiliateShopPage() {
 
         <div className="vk-affiliate-disclosure">
           <strong>Affiliate disclosure</strong>
+
           <p>
             Some links on this website may be affiliate links.
             We may earn a commission from qualifying purchases
             at no additional cost to you.
           </p>
+
           <Link to="/affiliate-disclosure">
             Read our full affiliate disclosure →
           </Link>
@@ -250,11 +300,16 @@ function AffiliateShopPage() {
 
         <div className="vk-affiliate-packaging">
           <h3>Looking for packaging and food-service supplies?</h3>
+
           <p>
             Explore our packaging products for businesses in
             Rawalpindi and Islamabad.
           </p>
-          <Link to="/categories">
+
+          <Link
+            to="/"
+            state={{ scrollTo: 'shop-by-category' }}
+          >
             Visit our Packaging Department →
           </Link>
         </div>
