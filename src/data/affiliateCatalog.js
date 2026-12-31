@@ -1,259 +1,64 @@
+
 /**
- * VAULT KHAZANA — AFFILIATE CATALOGUE
+ * VAULT KHAZANA
+ * Flexible Global Affiliate Catalogue
  *
- * Publishing rule:
- * A product must have a verified HTTPS affiliate URL and confirmed
- * eligible markets before it can appear in the public shop.
- *
- * Never enter estimated prices, unverified shipping claims or
- * ordinary retailer URLs as affiliate links.
+ * Products and niches will be added only after research
+ * and approval. Do not add sample or placeholder products.
  */
 
 export const AFFILIATE_MARKETS = [
-  {
-    id: 'international',
-    name: 'International',
-    description: 'Products verified for selected international destinations.'
-  },
-  {
-    id: 'usa',
-    name: 'United States',
-    currency: 'USD',
-    symbol: '$'
-  },
-  {
-    id: 'uk',
-    name: 'United Kingdom',
-    currency: 'GBP',
-    symbol: '£'
-  },
-  {
-    id: 'europe',
-    name: 'Europe',
-    currency: 'EUR',
-    symbol: '€'
-  },
-  {
-    id: 'uae',
-    name: 'United Arab Emirates',
-    currency: 'AED',
-    symbol: 'AED'
-  },
-  {
-    id: 'saudi-arabia',
-    name: 'Saudi Arabia',
-    currency: 'SAR',
-    symbol: 'SAR'
-  },
-  {
-    id: 'pakistan',
-    name: 'Pakistan',
-    currency: 'PKR',
-    symbol: 'Rs'
-  }
-];
-
-export const AFFILIATE_CATEGORIES = [
-  {
-    id: 'home-appliances',
-    slug: 'home-appliances',
-    name: 'Home Appliances',
-    description: 'Useful appliances and equipment for modern homes.',
-    subcategories: [
-      'Kitchen Appliances',
-      'Coffee Machines',
-      'Vacuum Cleaners',
-      'Air Treatment',
-      'Laundry Appliances'
-    ]
-  },
-  {
-    id: 'kitchen-gadgets',
-    slug: 'kitchen-gadgets',
-    name: 'Kitchen Gadgets',
-    description: 'Practical kitchen tools and food preparation products.',
-    subcategories: [
-      'Choppers & Slicers',
-      'Food Preparation',
-      'Kitchen Utensils',
-      'Cooking Accessories',
-      'Storage Solutions'
-    ]
-  },
-  {
-    id: 'crockery-dining',
-    slug: 'crockery-dining',
-    name: 'Crockery & Dining',
-    description: 'Tableware, serving collections and dining essentials.',
-    subcategories: [
-      'Dinner Sets',
-      'Glassware',
-      'Serving Sets',
-      'Cookware',
-      'Cutlery'
-    ]
-  },
-  {
-    id: 'electronics',
-    slug: 'electronics',
-    name: 'Electronics & Technology',
-    description: 'Consumer electronics, smart devices and technology.',
-    subcategories: [
-      'Computers',
-      'Audio & Speakers',
-      'Smart Home',
-      'Accessories',
-      'Monitors'
-    ]
-  },
-  {
-    id: 'furniture-living',
-    slug: 'furniture-living',
-    name: 'Furniture & Home Living',
-    description: 'Furniture, lighting, storage and home improvement.',
-    subcategories: [
-      'Home Furniture',
-      'Office Furniture',
-      'Lighting',
-      'Home Décor',
-      'Storage'
-    ]
-  },
-  {
-    id: 'business-equipment',
-    slug: 'business-equipment',
-    name: 'Business & Commercial Equipment',
-    description: 'Equipment and tools for businesses and professionals.',
-    subcategories: [
-      'Restaurant Equipment',
-      'Food Processing',
-      'Printing Equipment',
-      'Office Equipment',
-      'Packaging Machinery'
-    ]
-  },
-  {
-    id: 'lifestyle',
-    slug: 'lifestyle',
-    name: 'Lifestyle & Everyday Products',
-    description: 'Useful products for everyday life.',
-    subcategories: [
-      'Travel',
-      'Fitness',
-      'Personal Accessories',
-      'Home Organization',
-      'Outdoor'
-    ]
-  },
-  {
-    id: 'office-productivity',
-    slug: 'office-productivity',
-    name: 'Office & Productivity',
-    description: 'Products that improve workspaces and productivity.',
-    subcategories: [
-      'Office Accessories',
-      'Printers',
-      'Desk Equipment',
-      'Storage',
-      'Workstation Accessories'
-    ]
-  },
-  {
-    id: 'travel-outdoors',
-    slug: 'travel-outdoors',
-    name: 'Travel & Outdoors',
-    description: 'Practical equipment for travel and outdoor activities.',
-    subcategories: [
-      'Travel Accessories',
-      'Camping',
-      'Outdoor Equipment',
-      'Luggage',
-      'Outdoor Living'
-    ]
-  },
-  {
-    id: 'personal-care',
-    slug: 'personal-care',
-    name: 'Personal Care & Beauty',
-    description: 'Everyday personal care and beauty equipment.',
-    subcategories: [
-      'Personal Care Devices',
-      'Grooming',
-      'Beauty Tools',
-      'Accessories'
-    ]
-  },
-  {
-    id: 'pet-supplies',
-    slug: 'pet-supplies',
-    name: 'Pet Supplies',
-    description: 'Useful products and accessories for pets.',
-    subcategories: [
-      'Pet Accessories',
-      'Feeding',
-      'Grooming',
-      'Pet Travel'
-    ]
-  }
+  { id: 'all', name: 'All destinations' },
+  { id: 'international', name: 'International' },
+  { id: 'usa', name: 'United States', currency: 'USD' },
+  { id: 'uk', name: 'United Kingdom', currency: 'GBP' },
+  { id: 'europe', name: 'Europe', currency: 'EUR' },
+  { id: 'uae', name: 'United Arab Emirates', currency: 'AED' },
+  { id: 'saudi-arabia', name: 'Saudi Arabia', currency: 'SAR' },
+  { id: 'pakistan', name: 'Pakistan', currency: 'PKR' }
 ];
 
 /**
- * ADD A PRODUCT ONLY AFTER VERIFYING:
- *
- * 1. The product exists and is available.
- * 2. The affiliate network generated the tracking URL.
- * 3. The retailer serves the selected markets.
- * 4. Product specifications and displayed price are checked.
- * 5. The product image is permitted for publisher use.
- *
- * Product structure:
+ * Intentionally empty.
+ * Categories will be generated from approved products.
+ */
+export const AFFILIATE_CATEGORIES = [];
+
+/**
+ * Product data structure for future approved listings:
  *
  * {
  *   id: 'unique-product-id',
- *   name: 'Product name',
- *   categoryId: 'electronics',
- *   subcategory: 'Accessories',
+ *   slug: 'search-friendly-product-name',
+ *   name: 'Accurate product name',
+ *   categoryId: 'approved-niche-id',
+ *   categoryName: 'Approved niche',
+ *   subcategory: 'Approved micro-niche',
  *   retailer: 'Retailer name',
- *   affiliateNetwork: 'CJ',
- *   affiliateUrl: 'https://verified-tracking-link',
- *   imageUrl: 'https://permitted-product-image',
- *   description: 'Accurate product description.',
- *   priceLabel: '$49.99',
- *   priceNote: 'Price checked 31 December 2026.',
- *   shippingNote: 'Check delivery availability at retailer.',
+ *   affiliateNetwork: 'Affiliate network',
+ *   affiliateUrl: 'https://verified-tracking-url',
+ *   imageUrl: 'https://permitted-image-url',
+ *   description: 'Original product description',
+ *   priceLabel: 'Verified displayed price',
+ *   priceNote: 'Price checked date',
+ *   shippingNote: 'Verified shipping information',
  *   markets: ['usa', 'international'],
+ *   specifications: [],
  *   featured: false,
  *   verified: true,
- *   lastChecked: '2026-12-31'
+ *   lastChecked: 'YYYY-MM-DD'
  * }
- *
- * Do not publish example or placeholder products.
  */
 
 export const AFFILIATE_PRODUCTS = [];
 
-export const getAffiliateCategoryBySlug = (slug) =>
-  AFFILIATE_CATEGORIES.find(
-    (category) => category.slug === slug
-  ) || null;
-
-export const getAffiliateCategoryById = (categoryId) =>
-  AFFILIATE_CATEGORIES.find(
-    (category) => category.id === categoryId
-  ) || null;
-
-export const getAffiliateProductById = (productId) =>
-  AFFILIATE_PRODUCTS.find(
-    (product) => product.id === productId
-  ) || null;
-
-export const getAffiliateProductBySlug = (slug) =>
-  AFFILIATE_PRODUCTS.find(
-    (product) => product.slug === slug
-  ) || null;
-
+/**
+ * Verify an affiliate destination.
+ */
 export const hasValidAffiliateDestination = (product) => {
-  if (!product || product.verified !== true) return false;
+  if (!product || product.verified !== true) {
+    return false;
+  }
 
   if (
     typeof product.affiliateUrl !== 'string' ||
@@ -264,57 +69,142 @@ export const hasValidAffiliateDestination = (product) => {
 
   try {
     const url = new URL(product.affiliateUrl);
-    return Boolean(url.hostname && url.protocol === 'https:');
+
+    return (
+      url.protocol === 'https:' &&
+      Boolean(url.hostname)
+    );
   } catch {
     return false;
   }
 };
 
+/**
+ * Validate the minimum required product information.
+ */
 export const isValidAffiliateProduct = (product) => {
   return Boolean(
     product &&
-    product.id &&
-    product.name &&
-    product.categoryId &&
-    product.retailer &&
+    typeof product.id === 'string' &&
+    product.id.trim() &&
+    typeof product.name === 'string' &&
+    product.name.trim() &&
+    typeof product.description === 'string' &&
+    product.description.trim() &&
+    typeof product.retailer === 'string' &&
+    product.retailer.trim() &&
+    typeof product.affiliateNetwork === 'string' &&
+    product.affiliateNetwork.trim() &&
     Array.isArray(product.markets) &&
     product.markets.length > 0 &&
+    product.markets.every(
+      (market) => typeof market === 'string'
+    ) &&
     hasValidAffiliateDestination(product)
   );
 };
 
-export const getAffiliateProductsByMarket = (marketId) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      isValidAffiliateProduct(product) &&
+/**
+ * Get verified products for a selected destination.
+ */
+export const getAffiliateProductsByMarket = (
+  marketId = 'all'
+) => {
+  return AFFILIATE_PRODUCTS.filter((product) => {
+    if (!isValidAffiliateProduct(product)) {
+      return false;
+    }
+
+    return (
+      marketId === 'all' ||
+      product.markets.includes(marketId) ||
       (
-        marketId === 'all' ||
-        product.markets.includes(marketId)
+        marketId !== 'international' &&
+        product.markets.includes('international')
       )
-  );
+    );
+  });
+};
 
-export const getAffiliateProductsByCategory = (categoryId) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      isValidAffiliateProduct(product) &&
-      product.categoryId === categoryId
+/**
+ * Find one product by ID.
+ */
+export const getAffiliateProductById = (productId) => {
+  return (
+    AFFILIATE_PRODUCTS.find(
+      (product) => product.id === productId
+    ) || null
   );
+};
 
+/**
+ * Find one product by SEO-friendly slug.
+ */
+export const getAffiliateProductBySlug = (slug) => {
+  return (
+    AFFILIATE_PRODUCTS.find(
+      (product) =>
+        (product.slug || product.id) === slug
+    ) || null
+  );
+};
+
+/**
+ * Generate niches dynamically from approved products.
+ */
+export const getAffiliateCategoriesFromProducts = (
+  products = AFFILIATE_PRODUCTS
+) => {
+  const categories = new Map();
+
+  products.forEach((product) => {
+    if (!product.categoryId) {
+      return;
+    }
+
+    if (!categories.has(product.categoryId)) {
+      categories.set(product.categoryId, {
+        id: product.categoryId,
+        name: product.categoryName || product.categoryId
+      });
+    }
+  });
+
+  return Array.from(categories.values()).sort(
+    (a, b) => a.name.localeCompare(b.name)
+  );
+};
+
+/**
+ * Get products by niche.
+ */
+export const getAffiliateProductsByCategory = (
+  categoryId
+) => {
+  return getAffiliateProductsByMarket('all').filter(
+    (product) => product.categoryId === categoryId
+  );
+};
+
+/**
+ * Get products by niche and destination.
+ */
 export const getAffiliateProductsForCategoryAndMarket = (
   categoryId,
-  marketId
-) =>
-  AFFILIATE_PRODUCTS.filter(
-    (product) =>
-      isValidAffiliateProduct(product) &&
-      product.categoryId === categoryId &&
-      (
-        marketId === 'all' ||
-        product.markets.includes(marketId)
-      )
+  marketId = 'all'
+) => {
+  return getAffiliateProductsByMarket(marketId).filter(
+    (product) => product.categoryId === categoryId
   );
+};
 
-export const getFeaturedAffiliateProducts = (marketId) =>
-  getAffiliateProductsByMarket(marketId).filter(
+/**
+ * Get featured verified products.
+ */
+export const getFeaturedAffiliateProducts = (
+  marketId = 'all'
+) => {
+  return getAffiliateProductsByMarket(marketId).filter(
     (product) => product.featured === true
   );
+};
