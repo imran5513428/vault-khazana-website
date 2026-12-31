@@ -1,4 +1,3 @@
-
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -172,6 +171,7 @@ function AffiliateShopPage() {
               const price = product.priceLabel || product.price;
               const categoryName =
                 product.categoryName || product.category;
+              const detailSlug = product.slug || product.id;
 
               return (
                 <article
@@ -196,6 +196,13 @@ function AffiliateShopPage() {
                     )}
 
                     <h3>{product.name}</h3>
+
+                    <Link
+                      className="vk-affiliate-details-link"
+                      to={`/affiliate-product/${encodeURIComponent(detailSlug)}`}
+                    >
+                      View product details →
+                    </Link>
 
                     {product.description && (
                       <p className="vk-affiliate-description">
@@ -471,6 +478,19 @@ function AffiliateShopPage() {
         .vk-affiliate-card h3 {
           font-size: 19px;
           margin: 8px 0;
+        }
+
+        .vk-affiliate-details-link {
+          display: inline-block;
+          color: #B85D1B;
+          font-size: 14px;
+          font-weight: 750;
+          text-decoration: none;
+          margin: 3px 0 10px;
+        }
+
+        .vk-affiliate-details-link:hover {
+          text-decoration: underline;
         }
 
         .vk-affiliate-description,
