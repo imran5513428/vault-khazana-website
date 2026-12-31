@@ -1,20 +1,55 @@
-
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AFFILIATE_MARKETS,
+  AFFILIATE_CATEGORIES,
   getAffiliateProductsByMarket,
   hasValidAffiliateDestination
 } from '../data/affiliateCatalog';
 
 function AffiliateShopPage() {
-  const products = getAffiliateProductsByMarket('pakistan');
+  const [market, setMarket] = useState('international');
+  const [category, setCategory] = useState('all');
+  const [search, setSearch] = useState('');
+
+  const products = useMemo(() => {
+    let result = getAffiliateProductsByMarket(market);
+
+    if (category !== 'all') {
+      result = result.filter(
+        (product) => product.category === category
+      );
+    }
+
+    const term = search.trim().toLowerCase();
+
+    if (term) {
+      result = result.filter((product) =>
+        [
+          product.name,
+          product.description,
+          product.retailer,
+          product.category
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+          .includes(term)
+      );
+    }
+
+    return [...result].sort(
+      (a, b) => Number(b.featured === true) -
+        Number(a.featured === true)
+    );
+  }, [market, category, search]);
 
   return (
-    <main className="vk-shop-page">
-      <section className="vk-shop-hero">
-        <div className="vk-shop-hero-inner">
-          <p className="vk-shop-eyebrow">
-            VAULT KHAZANA ONLINE SHOPPING
+    <main className="vk-affiliate">
+      <section className="vk-affiliate-hero">
+        <div className="vk-affiliate-container">
+          <p className="vk-affiliate-eyebrow">
+            VAULT KHAZANA · GLOBAL DISCOVERY
           </p>
 
           <h1>
@@ -24,71 +59,161 @@ function AffiliateShopPage() {
           </h1>
 
           <p>
-            Explore useful kitchen gadgets, home essentials,
-            electronics and interesting products from online
-            shopping platforms around the world.
+            Explore useful products from retailers around the
+            world. We focus on worthwhile finds, clear information
+            and shopping options that match your destination.
           </p>
+
+          <a href="#affiliate-products" className="vk-affiliate-cta">
+            EXPLORE PRODUCTS
+          </a>
         </div>
       </section>
 
-      <section className="vk-shop-content">
-        <div className="vk-shop-heading">
-          <p className="vk-shop-label">EXPLORE OUR COLLECTION</p>
-          <h2>Shop Online</h2>
-          <p>
-            Discover selected products from different shopping
-            platforms. Check product details, prices and delivery
-            availability with the retailer before ordering.
-          </p>
+      <section
+        className="vk-affiliate-container vk-affiliate-content"
+        id="affiliate-products"
+      >
+        <div className="vk-affiliate-heading">
+          <div>
+            <p className="vk-affiliate-eyebrow">OUR COLLECTION</p>
+            <h2>Shop Online</h2>
+            <p>
+              Browse products by destination and category.
+              Availability and delivery are confirmed by each retailer.
+            </p>
+          </div>
+        </div>
+
+        <div className="vk-affiliate-filters">
+          <label>
+            <span>Shopping destination</span>
+            <select
+              value={market}
+              onChange={(event) => setMarket(event.target.value)}
+            >
+              <option value="all">All destinations</option>
+              {AFFILIATE_MARKETS.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            <span>Product category</span>
+            <select
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
+              <option value="all">All categories</option>
+              {AFFILIATE_CATEGORIES.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="vk-affiliate-search">
+            <span>Search products</span>
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search products or retailers..."
+            />
+          </label>
+        </div>
+
+        <div className="vk-affiliate-categories">
+          <button
+            type="button"
+            className={category === 'all' ? 'active' : ''}
+            onClick={() => setCategory('all')}
+          >
+            All products
+          </button>
+
+          {AFFILIATE_CATEGORIES.map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              className={category === item.id ? 'active' : ''}
+              onClick={() => setCategory(item.id)}
+            >
+              {item.name}
+            </button>
+          ))}
         </div>
 
         {products.length > 0 ? (
-          <div className="vk-shop-grid">
+          <div className="vk-affiliate-grid">
             {products.map((product) => (
-              <article className="vk-product-card" key={product.id}>
-                <div className="vk-product-image-placeholder">
-                  <span className="vk-product-image-icon">✦</span>
-                  <span>Product image coming soon</span>
-                </div>
+              <article
+                className="vk-affiliate-card"
+                key={product.id}
+              >
+                {product.image && (
+                  <div className="vk-affiliate-image">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
 
-                <div className="vk-product-details">
-                  <p className="vk-product-category">
-                    {product.subcategory}
+                <div className="vk-affiliate-card-body">
+                  <p className="vk-affiliate-category">
+                    {product.categoryName || product.category}
                   </p>
 
                   <h3>{product.name}</h3>
 
-                  <p className="vk-product-description">
-                    {product.shortDescription || product.description}
+                  <p className="vk-affiliate-description">
+                    {product.description}
                   </p>
 
-                  <div className="vk-product-price">
-                    <strong>
-                      Rs. {Number(product.price).toLocaleString('en-PK')}
-                    </strong>
-                    <span>Indicative coupon price</span>
-                  </div>
+                  {product.price && (
+                    <p className="vk-affiliate-price">
+                      {product.price}
+                    </p>
+                  )}
 
-                  <p className="vk-product-note">
-                    {product.priceNote}
-                  </p>
+                  {product.priceNote && (
+                    <p className="vk-affiliate-note">
+                      {product.priceNote}
+                    </p>
+                  )}
 
-                  <p className="vk-product-shipping">
-                    {product.shippingNote}
-                  </p>
+                  {product.shippingNote && (
+                    <p className="vk-affiliate-note">
+                      {product.shippingNote}
+                    </p>
+                  )}
 
-                  <p className="vk-product-retailer">
-                    Retailer: <strong>{product.retailer}</strong>
-                  </p>
+                  {product.retailer && (
+                    <p className="vk-affiliate-retailer">
+                      Retailer: {product.retailer}
+                    </p>
+                  )}
+
+                  {product.markets?.length > 0 && (
+                    <p className="vk-affiliate-note">
+                      Eligible destinations: {product.markets.join(', ')}
+                    </p>
+                  )}
 
                   {hasValidAffiliateDestination(product) && (
                     <a
-                      className="vk-product-buy"
+                      className="vk-affiliate-product-link"
                       href={product.affiliateUrl}
                       target="_blank"
                       rel="sponsored nofollow noopener noreferrer"
                     >
-                      Buy on {product.retailer} ↗
+                      View at retailer
                     </a>
                   )}
                 </div>
@@ -96,338 +221,308 @@ function AffiliateShopPage() {
             ))}
           </div>
         ) : (
-          <div className="vk-shop-empty">
-            <h3>New Finds Are on the Way</h3>
+          <div className="vk-affiliate-empty">
+            <div className="vk-affiliate-empty-icon">✦</div>
+            <h3>No products listed yet</h3>
             <p>
-              We are reviewing products from selected retailers.
-              New products will appear here as they are added
-              to our collection.
+              We are reviewing products and affiliate offers for
+              different markets. Verified products will appear here
+              once their links and destination eligibility are confirmed.
+            </p>
+            <p>
+              We will not display invented prices, unverified offers
+              or ordinary retailer links as affiliate links.
             </p>
           </div>
         )}
 
-        <p className="vk-shop-disclosure">
-          Some links on this website are affiliate links. We may
-          earn a commission from qualifying purchases at no
-          additional cost to you.
-          {' '}
-          <Link to="/affiliate-disclosure">
-            Learn more
-          </Link>
-        </p>
-
-        <div className="vk-shop-packaging-link">
+        <div className="vk-affiliate-disclosure">
+          <strong>Affiliate disclosure</strong>
           <p>
-            Looking for packaging and food-service supplies
-            in Rawalpindi or Islamabad?
+            Some links on this website may be affiliate links.
+            We may earn a commission from qualifying purchases
+            at no additional cost to you.
           </p>
-          <Link to="/">
+          <Link to="/affiliate-disclosure">
+            Read our full affiliate disclosure →
+          </Link>
+        </div>
+
+        <div className="vk-affiliate-packaging">
+          <h3>Looking for packaging and food-service supplies?</h3>
+          <p>
+            Explore our packaging products for businesses in
+            Rawalpindi and Islamabad.
+          </p>
+          <Link to="/categories">
             Visit our Packaging Department →
           </Link>
         </div>
       </section>
+
+      <style>{`
+        .vk-affiliate {
+          color: #1F3A5C;
+          background: #F5F7FA;
+          min-height: 70vh;
+        }
+
+        .vk-affiliate-container {
+          width: min(1160px, calc(100% - 36px));
+          margin: 0 auto;
+        }
+
+        .vk-affiliate-hero {
+          background: linear-gradient(125deg, #1F3A5C, #294D73);
+          color: #fff;
+          padding: 76px 0 82px;
+        }
+
+        .vk-affiliate-hero h1 {
+          font-size: clamp(34px, 5vw, 58px);
+          line-height: 1.12;
+          margin: 14px 0;
+          letter-spacing: -1.5px;
+        }
+
+        .vk-affiliate-hero p:not(.vk-affiliate-eyebrow) {
+          max-width: 650px;
+          line-height: 1.8;
+          color: #E4EAF1;
+          font-size: 16px;
+        }
+
+        .vk-affiliate-eyebrow {
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: 2px;
+          color: #E67E22;
+          margin: 0 0 10px;
+        }
+
+        .vk-affiliate-cta,
+        .vk-affiliate-product-link {
+          display: inline-block;
+          background: #E67E22;
+          color: #fff;
+          text-decoration: none;
+          font-weight: 800;
+          border-radius: 7px;
+          padding: 13px 19px;
+          margin-top: 18px;
+        }
+
+        .vk-affiliate-content {
+          padding-top: 55px;
+          padding-bottom: 65px;
+        }
+
+        .vk-affiliate-heading h2 {
+          font-size: 32px;
+          margin: 5px 0 8px;
+        }
+
+        .vk-affiliate-heading p:not(.vk-affiliate-eyebrow) {
+          color: #657386;
+          line-height: 1.7;
+        }
+
+        .vk-affiliate-filters {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1.4fr;
+          gap: 15px;
+          margin: 28px 0 20px;
+        }
+
+        .vk-affiliate-filters label {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          font-weight: 700;
+          font-size: 13px;
+        }
+
+        .vk-affiliate-filters select,
+        .vk-affiliate-filters input {
+          width: 100%;
+          min-height: 46px;
+          border: 1px solid #D5DDE6;
+          border-radius: 7px;
+          padding: 10px 12px;
+          background: #fff;
+          color: #1F3A5C;
+          font: inherit;
+          box-sizing: border-box;
+        }
+
+        .vk-affiliate-categories {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 9px;
+          margin: 20px 0 28px;
+        }
+
+        .vk-affiliate-categories button {
+          border: 1px solid #D5DDE6;
+          background: #fff;
+          color: #1F3A5C;
+          border-radius: 30px;
+          padding: 9px 14px;
+          cursor: pointer;
+          font-weight: 650;
+        }
+
+        .vk-affiliate-categories button.active {
+          background: #1F3A5C;
+          border-color: #1F3A5C;
+          color: #fff;
+        }
+
+        .vk-affiliate-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 22px;
+        }
+
+        .vk-affiliate-card {
+          background: #fff;
+          border: 1px solid #E1E6EC;
+          border-radius: 12px;
+          overflow: hidden;
+        }
+
+        .vk-affiliate-image {
+          height: 220px;
+          background: #EDF1F5;
+        }
+
+        .vk-affiliate-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        .vk-affiliate-card-body {
+          padding: 19px;
+        }
+
+        .vk-affiliate-category {
+          color: #C16A20;
+          font-size: 12px;
+          font-weight: 800;
+          text-transform: uppercase;
+        }
+
+        .vk-affiliate-card h3 {
+          font-size: 19px;
+          margin: 8px 0;
+        }
+
+        .vk-affiliate-description,
+        .vk-affiliate-note {
+          color: #657386;
+          line-height: 1.6;
+          font-size: 14px;
+        }
+
+        .vk-affiliate-price {
+          font-size: 20px;
+          font-weight: 800;
+          margin-bottom: 4px;
+        }
+
+        .vk-affiliate-retailer {
+          font-size: 13px;
+          font-weight: 700;
+        }
+
+        .vk-affiliate-product-link {
+          margin-top: 12px;
+        }
+
+        .vk-affiliate-empty {
+          text-align: center;
+          background: #fff;
+          border: 1px solid #DDE4EC;
+          border-radius: 12px;
+          padding: 48px 22px;
+          max-width: 760px;
+          margin: 25px auto;
+        }
+
+        .vk-affiliate-empty-icon {
+          color: #E67E22;
+          font-size: 35px;
+        }
+
+        .vk-affiliate-empty h3 {
+          font-size: 24px;
+          margin: 12px 0;
+        }
+
+        .vk-affiliate-empty p {
+          max-width: 610px;
+          margin: 10px auto;
+          line-height: 1.7;
+          color: #657386;
+        }
+
+        .vk-affiliate-disclosure,
+        .vk-affiliate-packaging {
+          margin-top: 28px;
+          padding: 23px;
+          background: #fff;
+          border: 1px solid #DDE4EC;
+          border-radius: 10px;
+          line-height: 1.7;
+        }
+
+        .vk-affiliate-disclosure p,
+        .vk-affiliate-packaging p {
+          color: #657386;
+        }
+
+        .vk-affiliate-disclosure a,
+        .vk-affiliate-packaging a {
+          color: #B85D1B;
+          font-weight: 750;
+        }
+
+        @media (max-width: 760px) {
+          .vk-affiliate-hero {
+            padding: 55px 0 60px;
+          }
+
+          .vk-affiliate-filters {
+            grid-template-columns: 1fr;
+          }
+
+          .vk-affiliate-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .vk-affiliate-card-body {
+            padding: 13px;
+          }
+
+          .vk-affiliate-image {
+            height: 155px;
+          }
+
+          .vk-affiliate-card h3 {
+            font-size: 16px;
+          }
+        }
+
+        @media (max-width: 420px) {
+          .vk-affiliate-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </main>
   );
 }
 
-const shopStyles = `
-.vk-shop-page {
-  width: 100%;
-  overflow: hidden;
-  background: #FFFFFF;
-  color: #253247;
-}
-
-.vk-shop-hero {
-  width: 100%;
-  padding: 52px 20px 48px;
-  background: linear-gradient(135deg, #1F3A5C 0%, #294D73 100%);
-  color: #FFFFFF;
-  text-align: center;
-}
-
-.vk-shop-hero-inner {
-  max-width: 820px;
-  margin: 0 auto;
-}
-
-.vk-shop-eyebrow {
-  margin: 0 0 14px;
-  color: #FFD39B;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
-}
-
-.vk-shop-hero h1 {
-  margin: 0 0 16px;
-  color: #FFFFFF;
-  font-size: clamp(30px, 5vw, 48px);
-  font-weight: 800;
-  line-height: 1.12;
-}
-
-.vk-shop-hero-inner > p:last-child {
-  max-width: 700px;
-  margin: 0 auto;
-  color: #E5EDF5;
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.vk-shop-content {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 38px 22px 48px;
-}
-
-.vk-shop-heading {
-  max-width: 760px;
-  margin: 0 auto 30px;
-  text-align: center;
-}
-
-.vk-shop-label {
-  margin: 0 0 8px;
-  color: #D66E17;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-}
-
-.vk-shop-heading h2 {
-  margin: 0 0 10px;
-  color: #1F3A5C;
-  font-size: clamp(26px, 4vw, 34px);
-}
-
-.vk-shop-heading > p:last-child {
-  color: #687789;
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.vk-shop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.vk-product-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #E1E7EF;
-  border-radius: 13px;
-  background: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(31, 58, 92, 0.06);
-}
-
-.vk-product-image-placeholder {
-  min-height: 210px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  background: #F5F7FA;
-  color: #7A8795;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.vk-product-image-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #E8EDF3;
-  color: #1F3A5C;
-  font-size: 27px;
-}
-
-.vk-product-details {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 19px;
-}
-
-.vk-product-category {
-  margin: 0 0 8px;
-  color: #D66E17;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.vk-product-details h3 {
-  margin: 0 0 10px;
-  color: #1F3A5C;
-  font-size: 19px;
-  line-height: 1.35;
-}
-
-.vk-product-description {
-  margin: 0 0 16px;
-  color: #687789;
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.vk-product-price {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin-bottom: 10px;
-}
-
-.vk-product-price strong {
-  color: #1F3A5C;
-  font-size: 25px;
-}
-
-.vk-product-price span {
-  color: #7A8795;
-  font-size: 11px;
-}
-
-.vk-product-note,
-.vk-product-shipping {
-  margin: 0 0 9px;
-  color: #687789;
-  font-size: 11px;
-  line-height: 1.55;
-}
-
-.vk-product-retailer {
-  margin: 8px 0 16px;
-  color: #687789;
-  font-size: 12px;
-}
-
-.vk-product-retailer strong {
-  color: #1F3A5C;
-}
-
-.vk-product-buy {
-  display: block;
-  margin-top: auto;
-  padding: 13px 16px;
-  border-radius: 7px;
-  background: #E67E22;
-  color: #FFFFFF;
-  font-size: 14px;
-  font-weight: 800;
-  text-align: center;
-  text-decoration: none;
-}
-
-.vk-product-buy:hover {
-  background: #C96816;
-  color: #FFFFFF;
-}
-
-.vk-shop-empty {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 25px 22px;
-  border: 1px solid #E1E7EF;
-  border-radius: 12px;
-  background: #F8FAFC;
-  text-align: center;
-}
-
-.vk-shop-empty h3 {
-  color: #1F3A5C;
-}
-
-.vk-shop-empty p {
-  color: #687789;
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.vk-shop-disclosure {
-  max-width: 780px;
-  margin: 20px auto 0;
-  color: #687789;
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.vk-shop-disclosure a {
-  color: #C56A19;
-  font-weight: 700;
-}
-
-.vk-shop-packaging-link {
-  max-width: 780px;
-  margin: 28px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid #E8ECF1;
-  text-align: center;
-}
-
-.vk-shop-packaging-link p {
-  color: #687789;
-  font-size: 13px;
-}
-
-.vk-shop-packaging-link a {
-  color: #1F3A5C;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-@media (max-width: 850px) {
-  .vk-shop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .vk-shop-hero {
-    padding: 34px 18px 32px;
-  }
-
-  .vk-shop-hero h1 {
-    font-size: clamp(29px, 8vw, 36px);
-  }
-
-  .vk-shop-hero-inner > p:last-child {
-    font-size: 14px;
-  }
-
-  .vk-shop-content {
-    padding: 28px 17px 34px;
-  }
-
-  .vk-shop-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .vk-product-image-placeholder {
-    min-height: 190px;
-  }
-
-  .vk-product-details {
-    padding: 17px;
-  }
-}
-`;
-
-function StyledAffiliateShopPage() {
-  return (
-    <>
-      <style>{shopStyles}</style>
-      <AffiliateShopPage />
-    </>
-  );
-}
-
-export default StyledAffiliateShopPage;
+export default AffiliateShopPage;
