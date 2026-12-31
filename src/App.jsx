@@ -28,6 +28,7 @@ import ShippingPolicyPage from './pages/ShippingPolicyPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 import GuidesPage from './pages/GuidesPage';
+import SmartKitchenGadgetsGuide from './pages/SmartKitchenGadgetsGuide';
 import AffiliateDisclosurePage from './pages/AffiliateDisclosurePage';
 import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -160,6 +161,19 @@ function getPageMetadata(pathname) {
       title: `Shop Online | VAULT KHAZANA`,
       description:
         'Discover selected products from online shopping platforms, with useful finds for homes and businesses.',
+      indexable: true
+    };
+  }
+
+  if (
+    pathname ===
+    '/guides/smart-kitchen-gadgets-for-solo-cooks'
+  ) {
+    return {
+      title:
+        'Smart Kitchen Gadgets for Solo Cooks: What Is Worth Buying? | VAULT KHAZANA',
+      description:
+        'Research-based comparison of the Ninja Crispi, AROMA mini rice cooker and CHEF iQ Sense, including limitations, model details and international buying considerations.',
       indexable: true
     };
   }
@@ -590,6 +604,11 @@ function AppContent() {
           <Route
             path="/guides"
             element={<GuidesPage />}
+          />
+
+          <Route
+            path="/guides/smart-kitchen-gadgets-for-solo-cooks"
+            element={<SmartKitchenGadgetsGuide />}
           />
 
           <Route
