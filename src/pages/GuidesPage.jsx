@@ -88,7 +88,11 @@ const styles = {
   eyebrow: { color: '#B66A20', fontWeight: 700, letterSpacing: '.12em', fontSize: 12, textTransform: 'uppercase' },
   title: { color: '#1F3A5C', fontSize: 'clamp(30px, 5vw, 46px)', lineHeight: 1.12, margin: '10px 0 14px' },
   intro: { maxWidth: 780, fontSize: 18, lineHeight: 1.7, color: '#526174' },
-  notice: { background: '#F5F7FA', borderLeft: '4px solid #E67E22', padding: '14px 18px', borderRadius: 8, lineHeight: 1.65, margin: '24px 0 30px' },
+  standards: { background: '#F5F7FA', border: '1px solid #DCE3EB', borderLeft: '4px solid #E67E22', padding: '20px 22px', borderRadius: 8, lineHeight: 1.7, margin: '26px 0 18px' },
+  standardsTitle: { color: '#1F3A5C', fontSize: 20, margin: '0 0 10px' },
+  standardsText: { color: '#455468', margin: '9px 0' },
+  policyLink: { color: '#1F5A83', fontWeight: 700, textDecoration: 'none' },
+  notice: { color: '#647184', fontSize: 14, lineHeight: 1.65, margin: '0 0 30px' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 14, margin: '24px 0 44px' },
   card: { border: '1px solid #DCE3EB', borderRadius: 12, padding: 18, background: '#fff' },
   category: { color: '#A45A18', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em' },
@@ -104,14 +108,43 @@ function GuidesPage() {
   return (
     <main style={styles.page}>
       <p style={styles.eyebrow}>VAULT KHAZANA · PRACTICAL BUYING ADVICE</p>
+
       <h1 style={styles.title}>Guides &amp; Buying Advice</h1>
+
       <p style={styles.intro}>
         Clear, practical checklists to help households, restaurants, cafés and small businesses make more informed purchasing decisions across packaging, tableware, kitchen tools and business equipment.
       </p>
-      <div style={styles.notice}>
-        <strong>How to use these guides:</strong> They are general buying guidance, not product testing or certification. Specifications and rules vary by manufacturer and country. Always verify the exact product details and applicable local requirements before purchasing.
-      </div>
+
+      <section style={styles.standards} aria-labelledby="editorial-standards-heading">
+        <h2 id="editorial-standards-heading" style={styles.standardsTitle}>
+          Our Editorial Standards
+        </h2>
+
+        <p style={styles.standardsText}>
+          Every guide published here is based on genuine research. We draw on manufacturer specifications, official product documentation, and reputable independent reviews, and we clearly separate manufacturer claims from independent findings.
+        </p>
+
+        <p style={styles.standardsText}>
+          We do not invent product tests, ratings, or reviews. If we have not personally tested a product, we say so. Where a product has a real limitation, we explain it rather than omit it.
+        </p>
+
+        <p style={styles.standardsText}>
+          Some guides link to products through affiliate partnerships, which are always disclosed. Our conclusions are not determined by commission — our goal is to help you make a better decision, not simply to promote a product.
+        </p>
+
+        <p style={styles.standardsText}>
+          <Link to="/editorial-policy" style={styles.policyLink}>
+            Read our full Editorial Policy →
+          </Link>
+        </p>
+      </section>
+
+      <p style={styles.notice}>
+        These guides provide general buying guidance, not product testing or certification. Specifications and rules vary by manufacturer and country. Always verify exact product details and applicable local requirements before purchasing.
+      </p>
+
       <h2 style={{ ...styles.h2, fontSize: 23 }}>Browse the guides</h2>
+
       <div style={styles.grid}>
         {guides.map((guide) => (
           <article key={guide.id} style={styles.card}>
@@ -122,25 +155,32 @@ function GuidesPage() {
           </article>
         ))}
       </div>
+
       {guides.map((guide) => (
         <article id={guide.id} key={guide.id} style={styles.article}>
           <span style={styles.category}>{guide.category}</span>
           <h2 style={styles.h2}>{guide.title}</h2>
           <p style={styles.p}>{guide.intro}</p>
+
           {guide.sections.map(([heading, body]) => (
             <section key={heading}>
               <h3 style={styles.h3}>{heading}</h3>
               <p style={styles.p}>{body}</p>
             </section>
           ))}
+
           <h3 style={styles.h3}>Before you buy: a quick checklist</h3>
           <ul style={styles.list}>
             {guide.checklist.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </article>
       ))}
+
       <p style={styles.p}>
-        Looking for packaging for your business in Islamabad or Rawalpindi? Explore our <Link to="/business-solutions" style={styles.link}>Business Solutions</Link> or browse the <Link to="/" style={styles.link}>Vault Khazana shop</Link>.
+        Looking for packaging for your business in Islamabad or Rawalpindi? Explore our{' '}
+        <Link to="/business-solutions" style={styles.link}>Business Solutions</Link>
+        {' '}or browse the{' '}
+        <Link to="/" style={styles.link}>Vault Khazana shop</Link>.
       </p>
     </main>
   );
