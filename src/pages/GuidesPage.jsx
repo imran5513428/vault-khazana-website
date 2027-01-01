@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -83,135 +84,34 @@ const guides = [
 ];
 
 const styles = {
-  page: {
-    maxWidth: 1120,
-    margin: '0 auto',
-    padding: '42px 20px 64px',
-    color: '#253247'
-  },
-  eyebrow: {
-    color: '#B66A20',
-    fontWeight: 700,
-    letterSpacing: '.12em',
-    fontSize: 12,
-    textTransform: 'uppercase'
-  },
-  title: {
-    color: '#1F3A5C',
-    fontSize: 'clamp(30px, 5vw, 46px)',
-    lineHeight: 1.12,
-    margin: '10px 0 14px'
-  },
-  intro: {
-    maxWidth: 780,
-    fontSize: 18,
-    lineHeight: 1.7,
-    color: '#526174'
-  },
-  standards: {
-    background: '#F5F7FA',
-    border: '1px solid #DCE3EB',
-    borderLeft: '4px solid #E67E22',
-    padding: '20px 22px',
-    borderRadius: 8,
-    lineHeight: 1.7,
-    margin: '26px 0 18px'
-  },
-  standardsTitle: {
-    color: '#1F3A5C',
-    fontSize: 20,
-    margin: '0 0 10px'
-  },
-  standardsText: {
-    color: '#455468',
-    margin: '9px 0'
-  },
-  policyLink: {
-    color: '#1F5A83',
-    fontWeight: 700,
-    textDecoration: 'none'
-  },
-  notice: {
-    color: '#647184',
-    fontSize: 14,
-    lineHeight: 1.65,
-    margin: '0 0 30px'
-  },
-  featured: {
-    border: '1px solid #DCE3EB',
-    borderLeft: '4px solid #E67E22',
-    borderRadius: 12,
-    padding: 22,
-    background: '#F5F7FA',
-    margin: '28px 0 20px'
-  },
-  featuredTitle: {
-    color: '#1F3A5C',
-    fontSize: 'clamp(21px, 3vw, 27px)',
-    lineHeight: 1.3,
-    margin: '10px 0'
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))',
-    gap: 14,
-    margin: '24px 0 44px'
-  },
-  card: {
-    border: '1px solid #DCE3EB',
-    borderRadius: 12,
-    padding: 18,
-    background: '#fff'
-  },
-  category: {
-    color: '#A45A18',
-    fontSize: 12,
-    fontWeight: 700,
-    textTransform: 'uppercase',
-    letterSpacing: '.06em'
-  },
-  article: {
-    borderTop: '1px solid #DCE3EB',
-    padding: '32px 0'
-  },
-  h2: {
-    color: '#1F3A5C',
-    fontSize: 27,
-    lineHeight: 1.25,
-    margin: '8px 0 12px'
-  },
-  h3: {
-    color: '#1F3A5C',
-    fontSize: 18,
-    margin: '22px 0 7px'
-  },
-  p: {
-    lineHeight: 1.75,
-    color: '#455468',
-    margin: '8px 0'
-  },
-  list: {
-    paddingLeft: 22,
-    lineHeight: 1.8,
-    color: '#455468'
-  },
-  link: {
-    color: '#1F5A83',
-    fontWeight: 700,
-    textDecoration: 'none'
-  }
+  page: { maxWidth: 1120, margin: '0 auto', padding: '42px 20px 64px', color: '#253247' },
+  eyebrow: { color: '#B66A20', fontWeight: 700, letterSpacing: '.12em', fontSize: 12, textTransform: 'uppercase' },
+  title: { color: '#1F3A5C', fontSize: 'clamp(30px, 5vw, 46px)', lineHeight: 1.12, margin: '10px 0 14px' },
+  intro: { maxWidth: 780, fontSize: 18, lineHeight: 1.7, color: '#526174' },
+  standards: { background: '#F5F7FA', border: '1px solid #DCE3EB', borderLeft: '4px solid #E67E22', padding: '20px 22px', borderRadius: 8, lineHeight: 1.7, margin: '26px 0 18px' },
+  standardsTitle: { color: '#1F3A5C', fontSize: 20, margin: '0 0 10px' },
+  standardsText: { color: '#455468', margin: '9px 0' },
+  policyLink: { color: '#1F5A83', fontWeight: 700, textDecoration: 'none' },
+  notice: { color: '#647184', fontSize: 14, lineHeight: 1.65, margin: '0 0 30px' },
+  featured: { border: '1px solid #DCE3EB', borderLeft: '4px solid #E67E22', borderRadius: 12, padding: 22, background: '#F5F7FA', margin: '28px 0 20px' },
+  featuredTitle: { color: '#1F3A5C', fontSize: 'clamp(21px, 3vw, 27px)', lineHeight: 1.3, margin: '10px 0' },
+  grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 14, margin: '24px 0 44px' },
+  card: { border: '1px solid #DCE3EB', borderRadius: 12, padding: 18, background: '#fff' },
+  category: { color: '#A45A18', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em' },
+  article: { borderTop: '1px solid #DCE3EB', padding: '32px 0' },
+  h2: { color: '#1F3A5C', fontSize: 27, lineHeight: 1.25, margin: '8px 0 12px' },
+  h3: { color: '#1F3A5C', fontSize: 18, margin: '22px 0 7px' },
+  p: { lineHeight: 1.75, color: '#455468', margin: '8px 0' },
+  list: { paddingLeft: 22, lineHeight: 1.8, color: '#455468' },
+  link: { color: '#1F5A83', fontWeight: 700, textDecoration: 'none' }
 };
 
 function GuidesPage() {
   return (
     <main style={styles.page}>
-      <p style={styles.eyebrow}>
-        VAULT KHAZANA · PRACTICAL BUYING ADVICE
-      </p>
+      <p style={styles.eyebrow}>VAULT KHAZANA · PRACTICAL BUYING ADVICE</p>
 
-      <h1 style={styles.title}>
-        Guides &amp; Buying Advice
-      </h1>
+      <h1 style={styles.title}>Guides &amp; Buying Advice</h1>
 
       <p style={styles.intro}>
         Clear, practical checklists to help households, restaurants,
@@ -220,37 +120,27 @@ function GuidesPage() {
         business equipment.
       </p>
 
-      <section
-        style={styles.standards}
-        aria-labelledby="editorial-standards-heading"
-      >
-        <h2
-          id="editorial-standards-heading"
-          style={styles.standardsTitle}
-        >
+      <section style={styles.standards} aria-labelledby="editorial-standards-heading">
+        <h2 id="editorial-standards-heading" style={styles.standardsTitle}>
           Our Editorial Standards
         </h2>
-
         <p style={styles.standardsText}>
           Every guide published here is based on genuine research.
           We draw on manufacturer specifications, official product
           documentation, and reputable independent reviews, and we
           clearly separate manufacturer claims from independent findings.
         </p>
-
         <p style={styles.standardsText}>
           We do not invent product tests, ratings, or reviews. If we
           have not personally tested a product, we say so. Where a
           product has a real limitation, we explain it rather than omit it.
         </p>
-
         <p style={styles.standardsText}>
           Some guides link to products through affiliate partnerships,
           which are always disclosed. Our conclusions are not determined
           by commission — our goal is to help you make a better decision,
           not simply to promote a product.
         </p>
-
         <p style={styles.standardsText}>
           <Link to="/editorial-policy" style={styles.policyLink}>
             Read our full Editorial Policy →
@@ -266,15 +156,10 @@ function GuidesPage() {
       </p>
 
       <section style={styles.featured}>
-        <span style={styles.category}>
-          FEATURED · KITCHEN &amp; COOKING
-        </span>
-
+        <span style={styles.category}>FEATURED · KITCHEN &amp; COOKING</span>
         <h2 style={styles.featuredTitle}>
-          Smart Kitchen Gadgets for Solo Cooks: What Is Actually
-          Worth the Counter Space?
+          Smart Kitchen Gadgets for Solo Cooks: What Is Actually Worth the Counter Space?
         </h2>
-
         <p style={styles.p}>
           Cooking for one has different practical needs. Explore our
           research-based comparison of a compact air fryer, mini rice
@@ -282,25 +167,16 @@ function GuidesPage() {
           limitations, model details and important considerations for
           international buyers.
         </p>
-
-        <Link
-          to="/guides/smart-kitchen-gadgets-for-solo-cooks"
-          style={styles.link}
-        >
+        <Link to="/guides/smart-kitchen-gadgets-for-solo-cooks" style={styles.link}>
           Read the full buying guide →
         </Link>
       </section>
 
       <section style={styles.featured}>
-        <span style={styles.category}>
-          KITCHEN &amp; COOKING · BUYING GUIDE
-        </span>
-
+        <span style={styles.category}>KITCHEN &amp; COOKING · BUYING GUIDE</span>
         <h2 style={styles.featuredTitle}>
-          Immersion Blenders for Solo Cooks: What Should You Look
-          for Before Buying?
+          Immersion Blenders for Solo Cooks: What Should You Look for Before Buying?
         </h2>
-
         <p style={styles.p}>
           A practical, research-based look at two different corded
           immersion blenders: the Braun MultiQuick 7 MQ7035X and
@@ -308,38 +184,36 @@ function GuidesPage() {
           accessories, independent review findings and limitations
           before deciding which type suits your kitchen.
         </p>
-
-        <Link
-          to="/guides/immersion-blenders-for-solo-cooks"
-          style={styles.link}
-        >
+        <Link to="/guides/immersion-blenders-for-solo-cooks" style={styles.link}>
           Read the full buying guide →
         </Link>
       </section>
 
-      <h2 style={{ ...styles.h2, fontSize: 23 }}>
-        Browse the guides
-      </h2>
+      <section style={styles.featured}>
+        <span style={styles.category}>KITCHEN &amp; COOKING · BUYING GUIDE</span>
+        <h2 style={styles.featuredTitle}>
+          Small Electric Pressure Cookers for Solo Cooks: What a 3-Quart Instant Pot Can—and Cannot—Do
+        </h2>
+        <p style={styles.p}>
+          A research-based look at the 3-quart Instant Pot Duo Mini:
+          its practical cooking capacity, strengths, limitations,
+          safety considerations and the important electrical differences
+          international buyers should check before purchasing.
+        </p>
+        <Link to="/guides/small-electric-pressure-cookers-for-solo-cooks" style={styles.link}>
+          Read the full buying guide →
+        </Link>
+      </section>
+
+      <h2 style={{ ...styles.h2, fontSize: 23 }}>Browse the guides</h2>
 
       <div style={styles.grid}>
         {guides.map((guide) => (
           <article key={guide.id} style={styles.card}>
-            <span style={styles.category}>
-              {guide.category}
-            </span>
-
-            <h3 style={{ ...styles.h3, marginTop: 9 }}>
-              {guide.title}
-            </h3>
-
-            <p style={styles.p}>
-              {guide.intro}
-            </p>
-
-            <a
-              href={`#${guide.id}`}
-              style={styles.link}
-            >
+            <span style={styles.category}>{guide.category}</span>
+            <h3 style={{ ...styles.h3, marginTop: 9 }}>{guide.title}</h3>
+            <p style={styles.p}>{guide.intro}</p>
+            <a href={`#${guide.id}`} style={styles.link}>
               Read this guide ↓
             </a>
           </article>
@@ -347,43 +221,21 @@ function GuidesPage() {
       </div>
 
       {guides.map((guide) => (
-        <article
-          id={guide.id}
-          key={guide.id}
-          style={styles.article}
-        >
-          <span style={styles.category}>
-            {guide.category}
-          </span>
-
-          <h2 style={styles.h2}>
-            {guide.title}
-          </h2>
-
-          <p style={styles.p}>
-            {guide.intro}
-          </p>
+        <article id={guide.id} key={guide.id} style={styles.article}>
+          <span style={styles.category}>{guide.category}</span>
+          <h2 style={styles.h2}>{guide.title}</h2>
+          <p style={styles.p}>{guide.intro}</p>
 
           {guide.sections.map(([heading, body]) => (
             <section key={heading}>
-              <h3 style={styles.h3}>
-                {heading}
-              </h3>
-
-              <p style={styles.p}>
-                {body}
-              </p>
+              <h3 style={styles.h3}>{heading}</h3>
+              <p style={styles.p}>{body}</p>
             </section>
           ))}
 
-          <h3 style={styles.h3}>
-            Before you buy: a quick checklist
-          </h3>
-
+          <h3 style={styles.h3}>Before you buy: a quick checklist</h3>
           <ul style={styles.list}>
-            {guide.checklist.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+            {guide.checklist.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </article>
       ))}
@@ -395,9 +247,7 @@ function GuidesPage() {
           Business Solutions
         </Link>
         {' '}or browse the{' '}
-        <Link to="/" style={styles.link}>
-          Vault Khazana shop
-        </Link>.
+        <Link to="/" style={styles.link}>Vault Khazana shop</Link>.
       </p>
     </main>
   );
