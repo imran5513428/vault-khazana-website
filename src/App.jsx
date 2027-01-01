@@ -32,6 +32,7 @@ import SmartKitchenGadgetsGuide from './pages/SmartKitchenGadgetsGuide';
 import ImmersionBlendersGuide from './pages/ImmersionBlendersGuide';
 import SmallPressureCookersGuide from './pages/SmallPressureCookersGuide';
 import CoffeeBrewingForOneGuide from './pages/CoffeeBrewingForOneGuide';
+import CookwareBuyingGuide from './pages/CookwareBuyingGuide';
 import AffiliateDisclosurePage from './pages/AffiliateDisclosurePage';
 import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -216,6 +217,19 @@ function getPageMetadata(pathname) {
         'Coffee Makers for Solo Cooks: AeroPress, Hario V60 or Ratio Four? | VAULT KHAZANA',
       description:
         'A research-based comparison of the AeroPress Original, Hario V60 Plastic Dripper 02 and Ratio Four, covering independent testing, owner feedback, practical differences and electrical safety.',
+      indexable: true
+    };
+  }
+
+  if (
+    pathname ===
+    '/guides/cookware-buying-guide'
+  ) {
+    return {
+      title:
+        'Cookware Buying Guide: How to Choose the Right Pots and Pans | VAULT KHAZANA',
+      description:
+        'Compare stainless steel, ceramic nonstick, cast iron and carbon steel cookware. Learn about induction compatibility, warranties, care and independent product testing.',
       indexable: true
     };
   }
@@ -666,6 +680,11 @@ function AppContent() {
           <Route
             path="/guides/coffee-makers-for-solo-cooks"
             element={<CoffeeBrewingForOneGuide />}
+          />
+
+          <Route
+            path="/guides/cookware-buying-guide"
+            element={<CookwareBuyingGuide />}
           />
 
           <Route
