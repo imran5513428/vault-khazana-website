@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -156,7 +157,24 @@ function GuidesPage() {
 
       {/* Latest guide first */}
       <section className="featured-guide" style={styles.featured}>
-        <span style={styles.category}>LATEST · COFFEE &amp; BREWING</span>
+        <span style={styles.category}>LATEST · COOKWARE &amp; KITCHEN</span>
+        <h2 style={styles.featuredTitle}>
+          Cookware Buying Guide: How to Choose the Right Pots and Pans for Your Kitchen
+        </h2>
+        <p style={styles.p}>
+          Stainless steel, ceramic nonstick, cast iron or carbon steel?
+          Understand the differences between cookware materials, when
+          individual pieces make more sense than a large set, and what
+          to check about cooktop compatibility, safety, care and warranties.
+          Includes researched examples and independent testing context.
+        </p>
+        <Link to="/guides/cookware-buying-guide" style={styles.link}>
+          Read the full buying guide →
+        </Link>
+      </section>
+
+      <section className="featured-guide" style={styles.featured}>
+        <span style={styles.category}>COFFEE &amp; BREWING · BUYING GUIDE</span>
         <h2 style={styles.featuredTitle}>
           Coffee Makers for Solo Cooks: AeroPress, Hario V60 or Ratio Four?
         </h2>
