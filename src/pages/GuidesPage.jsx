@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -157,7 +156,24 @@ function GuidesPage() {
 
       {/* Latest guide first */}
       <section className="featured-guide" style={styles.featured}>
-        <span style={styles.category}>LATEST · KITCHEN &amp; COOKING</span>
+        <span style={styles.category}>LATEST · COFFEE &amp; BREWING</span>
+        <h2 style={styles.featuredTitle}>
+          Coffee Makers for Solo Cooks: AeroPress, Hario V60 or Ratio Four?
+        </h2>
+        <p style={styles.p}>
+          A research-based comparison of three different coffee routines:
+          the portable AeroPress Original, manual Hario V60 pour-over
+          and automated Ratio Four. Explore independent testing,
+          owner feedback, practical differences and electrical
+          compatibility before choosing.
+        </p>
+        <Link to="/guides/coffee-makers-for-solo-cooks" style={styles.link}>
+          Read the full buying guide →
+        </Link>
+      </section>
+
+      <section className="featured-guide" style={styles.featured}>
+        <span style={styles.category}>KITCHEN &amp; COOKING · BUYING GUIDE</span>
         <h2 style={styles.featuredTitle}>
           Small Electric Pressure Cookers for Solo Cooks: What a 3-Quart Instant Pot Can—and Cannot—Do
         </h2>
