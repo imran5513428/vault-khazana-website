@@ -29,6 +29,7 @@ import TermsOfServicePage from './pages/TermsOfServicePage';
 import GuidesPage from './pages/GuidesPage';
 import SmartKitchenGadgetsGuide from './pages/SmartKitchenGadgetsGuide';
 import ImmersionBlendersGuide from './pages/ImmersionBlendersGuide';
+import SmallPressureCookersGuide from './pages/SmallPressureCookersGuide';
 import AffiliateDisclosurePage from './pages/AffiliateDisclosurePage';
 import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -187,6 +188,19 @@ function getPageMetadata(pathname) {
         'Immersion Blenders for Solo Cooks: Braun or KitchenAid? | VAULT KHAZANA',
       description:
         'A research-based comparison of the Braun MultiQuick 7 MQ7035X and KitchenAid Classic 5KHBV53, with practical buying considerations, limitations and regional model differences.',
+      indexable: true
+    };
+  }
+
+  if (
+    pathname ===
+    '/guides/small-electric-pressure-cookers-for-solo-cooks'
+  ) {
+    return {
+      title:
+        'Small Electric Pressure Cookers for Solo Cooks: What a 3-Quart Instant Pot Can—and Cannot—Do | VAULT KHAZANA',
+      description:
+        'A researched guide to the Instant Pot Duo Mini, including independent testing, regional voltage differences, capacity limits, owner feedback and essential pressure-cooker safety.',
       indexable: true
     };
   }
@@ -627,6 +641,11 @@ function AppContent() {
           <Route
             path="/guides/immersion-blenders-for-solo-cooks"
             element={<ImmersionBlendersGuide />}
+          />
+
+          <Route
+            path="/guides/small-electric-pressure-cookers-for-solo-cooks"
+            element={<SmallPressureCookersGuide />}
           />
 
           <Route
