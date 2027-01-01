@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 import {
   BrowserRouter as Router,
@@ -30,7 +31,7 @@ import GuidesPage from './pages/GuidesPage';
 import SmartKitchenGadgetsGuide from './pages/SmartKitchenGadgetsGuide';
 import ImmersionBlendersGuide from './pages/ImmersionBlendersGuide';
 import SmallPressureCookersGuide from './pages/SmallPressureCookersGuide';
-import CoffeeMakersForSoloCooksGuide from './pages/CoffeeMakersForSoloCooksGuide';
+import CoffeeBrewingForOneGuide from './pages/CoffeeBrewingForOneGuide';
 import AffiliateDisclosurePage from './pages/AffiliateDisclosurePage';
 import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -664,7 +665,7 @@ function AppContent() {
 
           <Route
             path="/guides/coffee-makers-for-solo-cooks"
-            element={<CoffeeMakersForSoloCooksGuide />}
+            element={<CoffeeBrewingForOneGuide />}
           />
 
           <Route
