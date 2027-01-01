@@ -30,6 +30,7 @@ import GuidesPage from './pages/GuidesPage';
 import SmartKitchenGadgetsGuide from './pages/SmartKitchenGadgetsGuide';
 import ImmersionBlendersGuide from './pages/ImmersionBlendersGuide';
 import SmallPressureCookersGuide from './pages/SmallPressureCookersGuide';
+import CoffeeMakersForSoloCooksGuide from './pages/CoffeeMakersForSoloCooksGuide';
 import AffiliateDisclosurePage from './pages/AffiliateDisclosurePage';
 import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -201,6 +202,19 @@ function getPageMetadata(pathname) {
         'Small Electric Pressure Cookers for Solo Cooks: What a 3-Quart Instant Pot Can—and Cannot—Do | VAULT KHAZANA',
       description:
         'A researched guide to the Instant Pot Duo Mini, including independent testing, regional voltage differences, capacity limits, owner feedback and essential pressure-cooker safety.',
+      indexable: true
+    };
+  }
+
+  if (
+    pathname ===
+    '/guides/coffee-makers-for-solo-cooks'
+  ) {
+    return {
+      title:
+        'Coffee Makers for Solo Cooks: AeroPress, Hario V60 or Ratio Four? | VAULT KHAZANA',
+      description:
+        'A research-based comparison of the AeroPress Original, Hario V60 Plastic Dripper 02 and Ratio Four, covering independent testing, owner feedback, practical differences and electrical safety.',
       indexable: true
     };
   }
@@ -646,6 +660,11 @@ function AppContent() {
           <Route
             path="/guides/small-electric-pressure-cookers-for-solo-cooks"
             element={<SmallPressureCookersGuide />}
+          />
+
+          <Route
+            path="/guides/coffee-makers-for-solo-cooks"
+            element={<CoffeeMakersForSoloCooksGuide />}
           />
 
           <Route
