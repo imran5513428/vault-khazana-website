@@ -155,24 +155,24 @@ function GuidesPage() {
         and applicable local requirements before purchasing.
       </p>
 
-      <section style={styles.featured}>
-        <span style={styles.category}>FEATURED · KITCHEN &amp; COOKING</span>
+      {/* Latest guide first */}
+      <section className="featured-guide" style={styles.featured}>
+        <span style={styles.category}>LATEST · KITCHEN &amp; COOKING</span>
         <h2 style={styles.featuredTitle}>
-          Smart Kitchen Gadgets for Solo Cooks: What Is Actually Worth the Counter Space?
+          Small Electric Pressure Cookers for Solo Cooks: What a 3-Quart Instant Pot Can—and Cannot—Do
         </h2>
         <p style={styles.p}>
-          Cooking for one has different practical needs. Explore our
-          research-based comparison of a compact air fryer, mini rice
-          cooker and smart wireless meat thermometer — including their
-          limitations, model details and important considerations for
-          international buyers.
+          A research-based look at the 3-quart Instant Pot Duo Mini:
+          its practical cooking capacity, strengths, limitations,
+          safety considerations and the important electrical differences
+          international buyers should check before purchasing.
         </p>
-        <Link to="/guides/smart-kitchen-gadgets-for-solo-cooks" style={styles.link}>
+        <Link to="/guides/small-electric-pressure-cookers-for-solo-cooks" style={styles.link}>
           Read the full buying guide →
         </Link>
       </section>
 
-      <section style={styles.featured}>
+      <section className="featured-guide" style={styles.featured}>
         <span style={styles.category}>KITCHEN &amp; COOKING · BUYING GUIDE</span>
         <h2 style={styles.featuredTitle}>
           Immersion Blenders for Solo Cooks: What Should You Look for Before Buying?
@@ -189,18 +189,19 @@ function GuidesPage() {
         </Link>
       </section>
 
-      <section style={styles.featured}>
+      <section className="featured-guide" style={styles.featured}>
         <span style={styles.category}>KITCHEN &amp; COOKING · BUYING GUIDE</span>
         <h2 style={styles.featuredTitle}>
-          Small Electric Pressure Cookers for Solo Cooks: What a 3-Quart Instant Pot Can—and Cannot—Do
+          Smart Kitchen Gadgets for Solo Cooks: What Is Actually Worth the Counter Space?
         </h2>
         <p style={styles.p}>
-          A research-based look at the 3-quart Instant Pot Duo Mini:
-          its practical cooking capacity, strengths, limitations,
-          safety considerations and the important electrical differences
-          international buyers should check before purchasing.
+          Cooking for one has different practical needs. Explore our
+          research-based comparison of a compact air fryer, mini rice
+          cooker and smart wireless meat thermometer — including their
+          limitations, model details and important considerations for
+          international buyers.
         </p>
-        <Link to="/guides/small-electric-pressure-cookers-for-solo-cooks" style={styles.link}>
+        <Link to="/guides/smart-kitchen-gadgets-for-solo-cooks" style={styles.link}>
           Read the full buying guide →
         </Link>
       </section>
